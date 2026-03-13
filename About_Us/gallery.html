@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Matoshree Fleet &amp; Events Gallery</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#32557D",
+                        secondary: "#80B1D8",
+                        "background-light": "#EEF0EE",
+                        "background-dark": "#1A1D21",
+                        accent: "#FBBF24"
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .city-silhouette {
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDQeq802VF1GXjZP9QZ1-0HEe0NyAIfyqHqinyzLwpYNBjD-xZQ5zntGYI2w197awLJw5fLExBuHuxYcQQj-fIfaPz1KN-3cBRxET_sQCYk2yEt1CVpXe9z-Uz-R-4nqpqZd8e2DzfZi2R1AoBiJCRCgr-32tIVtvobDmf2s-9diuUbwNMq4oHT2SJ71tOr2FTCfNeDVwApOcMC6DnY376wHPlHbABMo18PffqyzLpCMD2LMdLLKM-uuJnmLeXK0v05F7Uy6mwlefSm);
+            background-size: cover;
+            background-position: bottom;
+            position: relative
+        }
+
+        .city-silhouette::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8))
+        }
+
+        .gallery-card:hover .card-overlay {
+            background-color: rgba(50, 85, 125, 0.4)
+        }
+
+        .gallery-card:hover .border-frame {
+            border-color: #FBBF24;
+            transform: scale(1.05)
+        }
+
+        .nav-link:hover {
+            color: #FBBF24
+        }
+    </style>
+</head>
+
+<body
+    class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 transition-colors duration-300">
+    <!-- Header placeholder -->
+    <div id="header"></div>
+    <section class="relative h-[450px] flex items-center justify-center overflow-hidden">
+        <img alt="Corporate Fleet Gathering"
+            class="absolute inset-0 w-full h-full object-cover blur-[2px] scale-105 brightness-50"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHsFpQzKiCbkcD8hjHp6EIXoNPQN-iwUWiyQ3_YoL1MbV3TeRHqnEwiRBPbjP5TsjmpGBOO30MI5OGAC-vyCXPNpZZKsmatra_gAPXFXaUDiMgD2z6AEar8DPuyqPab52XwvCAtAai79K6GmMlxaR4V3A3zOQlglfYz9ggjcs6vaqtAH9NtbV3uYFXp17CiF4ppGXYwizPIT6GupsDA-xmM7hCQETy1zDZ81J7HKxBsfNZ3EcQ-53778tBT1FUbL0JB4x3qfk744mg" />
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tighter">
+                OUR <span class="text-accent">GALLERY</span>
+            </h1>
+            <p class="mt-4 text-slate-200 max-w-2xl mx-auto text-lg font-light">
+                Explore our journey, our state-of-the-art fleet, and the professional community that drives our success.
+            </p>
+        </div>
+    </section>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div
+                class="gallery-card relative group cursor-pointer overflow-hidden rounded-xl h-[400px] shadow-2xl transition-all duration-500">
+                <img alt="Driver's Training Session"
+                    class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKS4ExkP--fJVKttSxnhDjUg6kJ1F8mqYPj_wMTIoFCWK0xR1TMbhLHcD9yaz-wivIduxqrsJ2spON0BKLHu_QLHaLzOE-Vdb6SutH5CKjjoUbK642WY_pT-fDyNVHBh55eXQNE_XNGLHIME89dLTXppMcLyXyuiYdt4DLjYm9Pb3pPn5_qZV8wvhpszyzvn6fue9mxVGsGHPcT8XgelstIMwIGI3FMuvpEJe5ruvs_C-P7hR5I_Y4tqOMvTTuCCxM4TZry7us5l9M" />
+                <div
+                    class="card-overlay absolute inset-0 bg-black/40 transition-colors duration-500 flex items-center justify-center">
+                    <div
+                        class="border-frame border-[1px] border-secondary p-8 md:p-12 transition-all duration-500 text-center">
+                        <h3 class="text-white text-2xl md:text-3xl font-bold uppercase leading-tight tracking-wide">
+                            Driver's<br /><span class="text-accent">Training</span>
+                        </h3>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="gallery-card relative group cursor-pointer overflow-hidden rounded-xl h-[400px] shadow-2xl transition-all duration-500">
+                <img alt="Corporate Fleet Cars"
+                    class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYQl_IQBELGluxDBbvEAIB5iM3uuOKbj_pc8EJ9_y0ECb3rqetswMHZmtC1c45lo8ABTCK9Dlyhfii0vLgdT5VIsR0h4kCodtvVs26kvZax2nLYJRjcLD-woDAQ0jCyDeqr71jcwB3oyvZR6oAx5fp5GFLZ0h1AAIhwOytX3sMEJss5VlWX8kJPTE7VD-B2JYkF-iZrDYz1RDlbxZQQvbJ9UMxD91r5XsRxnqf8MAa7XOLwjtPcEXSQ67q7_Buq42As6yv8Y81SGhV" />
+                <div
+                    class="card-overlay absolute inset-0 bg-black/40 transition-colors duration-500 flex items-center justify-center">
+                    <div
+                        class="border-frame border-[1px] border-secondary p-8 md:p-12 transition-all duration-500 text-center">
+                        <h3 class="text-white text-2xl md:text-3xl font-bold uppercase leading-tight tracking-wide">
+                            Corporate<br /><span class="text-accent">Fleet</span>
+                        </h3>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="gallery-card relative group cursor-pointer overflow-hidden rounded-xl h-[400px] shadow-2xl transition-all duration-500">
+                <img alt="CSR Events"
+                    class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuD58m6yD0a_W3pBOHjRCVhHWaL8ZRlQ3I_rC62MsFRQnfmmQQp-8j1viQUYNsRPo2e_AMo3LsMFlcIAQE6g2iW59lInlWQFmKsGFmEHSUJOtiTGmWVdhSGrPaRgbSKXDmJGYlpDJMJnBjsx7Of86E1DyNn113N5s6m01g5qjNSKBUfuUHk1qEHnNQ0Mf7xWqpnBYFib44NYfKsqqZYsGkJnf7xNNax5-I-sT-h7_U7eSEv_bl6P9Fn2CpjI16fKU3LqJLmbVte5FsDo" />
+                <div
+                    class="card-overlay absolute inset-0 bg-black/40 transition-colors duration-500 flex items-center justify-center">
+                    <div
+                        class="border-frame border-[1px] border-secondary p-8 md:p-12 transition-all duration-500 text-center px-4">
+                        <h3 class="text-white text-2xl md:text-3xl font-bold uppercase leading-tight tracking-wide">
+                            Social<br /><span class="text-accent">Responsibility</span>
+                        </h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-16 text-center">
+            <button class="inline-flex items-center space-x-2 text-primary dark:text-secondary font-bold group">
+                <span class="text-lg">Click any category to view full gallery</span>
+                <span class="material-icons group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </button>
+        </div>
+    </main>
+    <!-- Footer placeholder -->
+    <div id="footer"></div>
+
+    <!-- Include our component loader -->
+    <script src="/js/include.js"></script>
+    <script>
+        // Simple dark mode toggle logic (if needed, but defaults to configured behavior)
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+</body>
+
+</html>

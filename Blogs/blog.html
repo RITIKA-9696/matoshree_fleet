@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Matoshree Insights &amp; Blog | Fleet Solutions</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Poppins:wght@600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#32557D",
+                        secondary: "#EAB308", // Yellow for accent like 'Read More'
+                        "background-light": "#EEF0EE",
+                        "background-dark": "#0F172A",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                        display: ["Poppins", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "8px",
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .blog-card-shadow {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-overlay {
+            background: linear-gradient(rgba(50, 85, 125, 0.8), rgba(50, 85, 125, 0.8));
+        }
+
+        @keyframes slide {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        .animate-city {
+            animation: slide 60s linear infinite;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 font-sans transition-colors duration-300">
+     <!-- Header placeholder -->
+    <div id="header"></div>
+    <section class="relative h-[300px] flex items-center justify-center overflow-hidden">
+        <img alt="Corporate Office" class="absolute inset-0 w-full h-full object-cover"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDC2pmghbsdk-WSnxuRDfcnn_rM4WssL23hQT1KObscFcJHaYFblJITLdGbEl2hfmGkNoCD45h2e6XUh4PDzu7a0KZdHEhtlgTKKXm7wi2C3d224D1f3AT9y4LUHtyebpRk7Y0PWvk4Impws_uHvg_8drCsA9hKY_S6N_cUmoV6l5ax76-T3TBdi4PUpqvbX0BkMvJrYlI-StDro83A18xWzlrpzESp8R4tzQLOiZ79q5_U0swcqRaPoe_MEXfnOAuUYTpzQroneVu7" />
+        <div class="absolute inset-0 hero-overlay opacity-90"></div>
+        <div class="relative z-10 text-center">
+            <h1 class="font-display text-5xl md:text-6xl text-white font-bold">
+                Our <span class="text-secondary">Blog</span>
+            </h1>
+        </div>
+    </section>
+    <div class="py-16 text-center max-w-2xl mx-auto px-4">
+        <p class="text-primary font-bold uppercase tracking-[0.2em] text-sm mb-2">Latest Posts!</p>
+        <h2 class="text-3xl md:text-4xl font-display font-bold text-primary dark:text-blue-400">News and Insights!</h2>
+        <div class="h-1 w-20 bg-secondary mx-auto mt-4"></div>
+    </div>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 pb-24">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <article class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden blog-card-shadow group flex flex-col">
+                <div class="relative h-48 overflow-hidden">
+                    <img alt="Corporate transportation"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU0b37kFQqP45LoiHA7Gy9gfWaQRK382pgIJdsumOq_8lu_JpmuuIlQyg9SBnythyvw9d2lwFpCzgszITG1D3j34SXFwmrS-8wbbRJtUJuk625F8tQ0k0RSdQgPl0_ftdOcLpcGaSzQlBoHnGqKHBze57rwmnkH8Mhgo9xia-uozCL-m1Okg-QWL8E14sCy1WKNPWsPpVw6D2n6VUtw5r2vHmoJN7t8vMU5zKb1Glts15OIiThaGDsrVDlskRT0wsEVcdM7_PvnUQE" />
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-bold mb-3 text-slate-800 dark:text-white leading-tight">Reliable Employee
+                        Transportation: Boosting Indian Workforce Productivity</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">Discover how seamless commute
+                        solutions reduce stress and enhance employee retention across major tech hubs.</p>
+                    <a class="text-secondary font-bold uppercase text-xs flex items-center hover:translate-x-2 transition-transform"
+                        href="/Blogs/blog1.html">
+                        Read More <span class="material-icons text-sm ml-1">double_arrow</span>
+                    </a>
+                </div>
+            </article>
+            <article class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden blog-card-shadow group flex flex-col">
+                <div class="relative h-48 overflow-hidden">
+                    <img alt="Traffic in India"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAA-Ro9pgrYKl2lerwKaUaE4mqpFybdSN-bt2P3ivEY6sHIXegxfJrvlycTNWI3QM-PPBEeUUUyGhmU-a-Dw5qpdG10a6XLiWjT8mzbqh_PDpAzBQ54QMqea1kl7P3HshBY_ToVJR6j_tASJ_ZdumoO4sOLgS2JBgi41WqDs6L5Sfo6oq7KhKqUKgrwnm7BUo27WN8XmQDQDwm1N5J8jaGovO5bMtHJ4mT9XYsn_FAOXVbb9ZDdl2-QqG5HeV17UuCYbFojDjFlEZZp" />
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-bold mb-3 text-slate-800 dark:text-white leading-tight">Festive Season Fleet
+                        Strategy: Navigating Commute Challenges</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">Learn how Matoshree manages
+                        peak holiday traffic to ensure your staff always reaches home safely and on time.</p>
+                    <a class="text-secondary font-bold uppercase text-xs flex items-center hover:translate-x-2 transition-transform"
+                        href="/Blogs/blog2.html">
+                        Read More <span class="material-icons text-sm ml-1">double_arrow</span>
+                    </a>
+                </div>
+            </article>
+            <article class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden blog-card-shadow group flex flex-col">
+                <div class="relative h-48 overflow-hidden">
+                    <img alt="Premium Fleet"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDG82KeXdVyYajHk54-WQdP9mD3eOfKpxmZYgvoqyeOYCtx5W1AhErwre5EE8-awyJTOGkTRGagvtkg0hroFmg2dW-V_vAs8sX6IAVZDRiKJQCjAvic6sbr7jJ6pCDn6qwM8aDMV2SaNgwIj2q1RjoTzrEwFtSxP2DqXe5U4t4Ys6tDmY5BhCpUuJaAzTZUha1V0KgUuyrm3bb4yoGC-pFDAH9MdgZRIDQHQmgpogbSDMtLMvCeVZwdQfyMgzFEJLXD5imMtVJ1sLTr" />
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-bold mb-3 text-slate-800 dark:text-white leading-tight">Corporate Taxi
+                        Services: A Smarter Alternative to Ride-Hailing</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">Why dedicated fleet services
+                        offer superior security, accountability, and cost-efficiency compared to retail apps.</p>
+                    <a class="text-secondary font-bold uppercase text-xs flex items-center hover:translate-x-2 transition-transform"
+                        href="/Blogs/blog3.html">
+                        Read More <span class="material-icons text-sm ml-1">double_arrow</span>
+                    </a>
+                </div>
+            </article>
+            <article class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden blog-card-shadow group flex flex-col">
+                <div class="relative h-48 overflow-hidden">
+                    <img alt="Shuttle Bus"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuASR6pL1Bazmsp7Gz2ik5ydPkK4e7ImlLSaQrTjaYQfAbcVKW-SnjJCmQvzijeqtAK4yb2zx-jl_urS8U13JIlCaePlrFeUS1Gv_a0Zt0vUybYDBNe5OU2JhSooByCVKifuW9H6SDQQeUiKiXFDcHnWtJ3vi-1bjHHpCFgTdK9xddcSd0tle-E1oXv1-tg9jguxhf88GWX-EhmWD6kROfaKa9YsVGrotpGoZi1cssTqOoZ__AWbQMrHoyUJNUdV_Q_u0M4jZQO2EoP0" />
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-bold mb-3 text-slate-800 dark:text-white leading-tight">Shuttle Solutions:
+                        Optimizing Urban Mobility for Modern Workforces</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">High-capacity transit solutions
+                        designed to solve the 'last mile' problem in expanding business districts.</p>
+                    <a class="text-secondary font-bold uppercase text-xs flex items-center hover:translate-x-2 transition-transform"
+                        href="/Blogs/blog4.html">
+                        Read More <span class="material-icons text-sm ml-1">double_arrow</span>
+                    </a>
+                </div>
+            </article>
+            <article class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden blog-card-shadow group flex flex-col">
+                <div class="relative h-48 overflow-hidden">
+                    <img alt="GPS Tracking"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaeKvS6MfLM4RwvGN-wji4QH-i_zoHlnNPeed4waeOnAX2g4nbmHo0YSpaRzSdMQPR84wZpa_WF50Jg9bgPekND1YVYT2MOCy3h4Kri8LJ8NVEtcqMD1ekftTGUxx0wHedVDwkeQ6n3G-3QzBvzdM5ximBdoKcNEpu7yiIUhO26Hkb-cf0bVc8EP8_Um_aVGZFpNnLd9Vrg_LfEd2PEE6cnXoleIrP5HgTUEVyTvxt_MdE2LJwjkQsMJXTYvNWNcFfrllxJt5x2SJ4" />
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-bold mb-3 text-slate-800 dark:text-white leading-tight">The Power of
+                        Real-Time Tracking in Employee Logistics</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">How data-driven insights and
+                        GPS visibility transform fleet safety and administrative oversight.</p>
+                    <a class="text-secondary font-bold uppercase text-xs flex items-center hover:translate-x-2 transition-transform"
+                        href="/Blogs/blog5.html">
+                        Read More <span class="material-icons text-sm ml-1">double_arrow</span>
+                    </a>
+                </div>
+            </article>
+            <article class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden blog-card-shadow group flex flex-col">
+                <div class="relative h-48 overflow-hidden">
+                    <img alt="Monsoon Rain"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuClcjStm5pOxoY7Pr-1f5F55NilofO7a-GzaxQiQpPetmgOKuJVu3eEbVapjpUlw0hkOeNvuM14upF6Yd6xX9tPyUfJDZI6CFqzFariIIr-WWLdeBGtqFGmZwZk7uo2w5F1egfuKdNprmAYcnm0ZFH__3sKm5whrdM-ZCOcStZr0OfC1eJ6zsqAc4qATbRQ2vWBEWj-RMeprTjJ4y4OJ20YggNQXFcocvpKRG7Iyr1VqirOqqlQqNdq19530P-yqvd9UB7Jz58fxc1h" />
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-bold mb-3 text-slate-800 dark:text-white leading-tight">Monsoon-Proof Your
+                        Commute: Expert Monsoon Safety Strategies</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">Our specialized rain-ready
+                        protocols ensure business continuity even during India's toughest weather.</p>
+                    <a class="text-secondary font-bold uppercase text-xs flex items-center hover:translate-x-2 transition-transform"
+                        href="/Blogs/blog6.html">
+                        Read More <span class="material-icons text-sm ml-1">double_arrow</span>
+                    </a>
+                </div>
+            </article>
+        </div>
+    </main>
+   <!-- Footer placeholder -->
+    <div id="footer"></div>
+
+    <!-- Include our component loader -->
+    <script src="/js/include.js"></script>
+    <button
+        class="fixed bottom-6 right-6 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform z-[60]"
+        onclick="document.documentElement.classList.toggle('dark')">
+        <span class="material-icons">dark_mode</span>
+    </button>
+
+</body>
+
+</html>

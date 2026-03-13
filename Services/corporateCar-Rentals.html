@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAY Fleet Solutions | Corporate Car Rental</title>
+  <!-- Tailwind + Font Awesome for icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* logo colors: deep navy (#0a2540) as primary, gold/amber accent (#d4a02b) */
+    :root {
+      --navy: #0a2540;
+      --gold: #d4a02b;
+      --light-gold: #f5e7c8;
+    }
+    body { background: #f9fafc; font-family: 'Inter', system-ui, sans-serif; }
+    .bg-navy { background-color: var(--navy); }
+    .text-navy { color: var(--navy); }
+    .border-gold { border-color: var(--gold); }
+    .bg-gold { background-color: var(--gold); }
+    .text-gold { color: var(--gold); }
+    .hover-gold:hover { color: var(--gold); transition: 0.2s; }
+
+    /* logo animation */
+    .logo-mark {
+      animation: float 3s ease-in-out infinite;
+      filter: drop-shadow(0 8px 12px rgba(10,37,64,0.1));
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* mobile menu slide */
+    .mobile-nav { max-height: 0; opacity: 0; visibility: hidden; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .mobile-nav.open { max-height: 300px; opacity: 1; visibility: visible; }
+
+    /* card hover */
+    .feature-card { transition: 0.25s; border-left: 4px solid transparent; }
+    .feature-card:hover { border-left-color: var(--gold); transform: translateX(6px) scale(1.01); box-shadow: 0 20px 25px -12px rgba(10,37,64,0.15); }
+
+    /* city card extra */
+    .city-extra { max-height: 0; opacity: 0; overflow: hidden; transition: 0.3s; }
+    .city-extra.show { max-height: 120px; opacity: 1; margin-top: 12px; }
+
+    /* accordion */
+    .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+    .accordion-content.open { max-height: 200px; }
+    .accordion-toggle i { transition: transform 0.2s; }
+    .accordion-toggle.open i { transform: rotate(45deg); color: var(--gold); }
+
+    /* client pulse */
+    .client-badge { transition: 0.2s; background: white; border: 1px solid #eef2f6; }
+    .client-badge:hover { border-color: var(--gold); transform: scale(1.03); box-shadow: 0 12px 20px -12px var(--navy); }
+
+    /* button style */
+    .btn-gold { background: var(--gold); color: var(--navy); font-weight: 600; padding: 0.5rem 1.5rem; border-radius: 40px; transition: 0.2s; }
+    .btn-gold:hover { background: #b8861c; transform: scale(1.02); color: white; box-shadow: 0 8px 14px -6px #d4a02b; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- header with navy + gold accents (logo exactly as provided) -->
+  <header class="bg-navy text-white sticky top-0 z-30 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- logo area with animation and colors -->
+        <div class="flex items-center space-x-3 logo-mark">
+          <!-- custom logo representation using MAY and text, color matched -->
+          <div class="flex items-baseline">
+            <span class="text-4xl font-black tracking-tighter" style="color: var(--gold);">MAY</span>
+            <span class="text-white text-xl font-light ml-1 hidden sm:inline">⏤</span>
+          </div>
+          <div class="flex flex-col leading-tight">
+            <span class="text-sm font-medium tracking-widest text-gray-300">Fleet Solutions</span>
+            <span class="text-lg font-bold" style="color: var(--gold);">Pvt. Ltd.</span>
+          </div>
+        </div>
+
+        <!-- desktop nav with gold hover -->
+        <nav class="hidden md:flex items-center space-x-8 font-medium">
+          <a href="#" class="hover:text-gold transition flex items-center gap-1"><i class="fas fa-home text-sm"></i> Home</a>
+          <a href="#" class="text-gold border-b-2 border-gold pb-1 flex items-center gap-1"><i class="fas fa-building"></i> Corporate</a>
+          <a href="#" class="hover:text-gold transition flex items-center gap-1"><i class="fas fa-car"></i> Fleet</a>
+          <a href="#" class="hover:text-gold transition flex items-center gap-1"><i class="fas fa-phone-alt"></i> Contact</a>
+        </nav>
+
+        <!-- contact & mobile button -->
+        <div class="flex items-center space-x-4">
+          <a href="tel:+919999644907" class="hidden lg:flex items-center gap-2 bg-white/10 px-5 py-2 rounded-full text-sm font-semibold hover:bg-gold hover:text-navy transition">
+            <i class="fas fa-phone-alt"></i> +91-9999-644-907
+          </a>
+          <button id="menuToggle" class="md:hidden p-2 rounded-md text-white hover:bg-white/20 focus:outline-none">
+            <i class="fas fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- mobile menu (hidden by default) -->
+      <div id="mobileMenu" class="mobile-nav md:hidden pb-4">
+        <div class="flex flex-col space-y-3 pt-2 text-base border-t border-white/10">
+          <a href="#" class="block px-3 py-2 rounded hover:bg-white/10"><i class="fas fa-home mr-2"></i>Home</a>
+          <a href="#" class="block px-3 py-2 rounded bg-gold text-navy font-semibold"><i class="fas fa-building mr-2"></i>Corporate</a>
+          <a href="#" class="block px-3 py-2 rounded hover:bg-white/10"><i class="fas fa-car mr-2"></i>Fleet</a>
+          <a href="#" class="block px-3 py-2 rounded hover:bg-white/10"><i class="fas fa-phone-alt mr-2"></i>Contact</a>
+          <a href="tel:+919999644907" class="block px-3 py-2 text-gold font-semibold"><i class="fas fa-phone-alt mr-2"></i>+91-9999-644-907</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+
+    <!-- hero / main heading with gold streak -->
+    <div class="text-center mb-12">
+      <h1 class="text-5xl md:text-6xl font-black text-navy tracking-tight">CORPORATE CAR RENTAL</h1>
+      <div class="w-28 h-1.5 bg-gold mx-auto my-6 rounded-full"></div>
+      <h2 class="text-3xl md:text-4xl font-semibold text-gray-800 max-w-4xl mx-auto leading-tight">EXPERIENCE THE BEST CAR RENTAL SERVICES FOR CORPORATES</h2>
+      <p class="text-xl text-gray-600 mt-4 max-w-3xl mx-auto">Looking for premium corporate car rental services? MAY Fleet offers luxury chauffeur-driven solutions for seamless business travel!</p>
+    </div>
+
+    <!-- description card with subtle gold border -->
+    <section class="prose max-w-none bg-white p-8 md:p-12 rounded-3xl shadow-sm border-l-8 border-gold mb-20">
+      <p class="text-lg leading-relaxed text-gray-700">Finding the perfect partner for your corporate car rental needs is now easier than ever with MAY Fleet Solutions. With over 25 years of expertise and a proven track record of delivering excellence, we’ve established ourselves as a leading pan India car rental company for corporates.</p>
+      <p class="text-lg leading-relaxed mt-5">Whether you require short-term assistance or long-term commitment, our tailor-made corporate car rental services are designed to meet the diverse needs of businesses, professionals, expatriates, and high-end organizations. With a premium fleet of over 5,000 Luxury and electric vehicles, driven by professional chauffeurs, we ensure a seamless and comfortable travel experience. We take pride in delivering cost-effective, reliable, and high-quality transportation solutions that redefine corporate mobility across India.</p>
+      <p class="text-xl font-medium mt-6 flex items-center gap-2" style="color: var(--navy);"><i class="fas fa-star text-gold"></i> Ready to elevate your corporate travel? Partner with MAY Fleet for premium corporate car rental solutions tailored to your business needs. Connect with us today and experience the difference!</p>
+    </section>
+
+    <!-- why choose section (navy / gold theme) -->
+    <section class="mb-20">
+      <h2 class="text-4xl font-bold text-navy mb-4 border-l-8 border-gold pl-5">Why Choose MAY For Corporate Cab Services?</h2>
+      <p class="text-lg text-gray-600 mb-8 max-w-4xl">MAY Fleet stands out as a premium provider of corporate cab services, designed to ensure seamless and reliable transportation for your VIPs, guests and employees. Whether it's a conference, client meeting, airport transfer, or daily employee commute, MAY caters to all your corporate mobility needs. Here’s what makes MAY an industry leader in corporate car rentals across India:</p>
+
+      <!-- features grid with gold accent on hover -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="feature-card bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-start space-x-4"><i class="fas fa-crown text-2xl text-gold"></i><span class="font-semibold text-navy">Luxury Fleet with Diverse Vehicle Options</span></div>
+        <div class="feature-card bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-start space-x-4"><i class="fas fa-user-tie text-2xl text-gold"></i><span class="font-semibold text-navy">Trained Professional Chauffeurs</span></div>
+        <div class="feature-card bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-start space-x-4"><i class="fas fa-headset text-2xl text-gold"></i><span class="font-semibold text-navy">24x7 Control Room Facility</span></div>
+        <div class="feature-card bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-start space-x-4"><i class="fas fa-user-tag text-2xl text-gold"></i><span class="font-semibold text-navy">Dedicated Account Manager</span></div>
+        <div class="feature-card bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-start space-x-4"><i class="fas fa-balance-scale text-2xl text-gold"></i><span class="font-semibold text-navy">Compliance with Transportation Regulations</span></div>
+        <div class="feature-card bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-start space-x-4"><i class="fas fa-map-marked-alt text-2xl text-gold"></i><span class="font-semibold text-navy">Pan India Corporate Car Rental</span></div>
+      </div>
+
+      <p class="mt-8 text-gray-700 bg-blue-50/80 p-5 rounded-xl italic border-l-4 border-gold"><i class="fas fa-info-circle text-gold mr-2"></i>Currently, MAY provides exceptional corporate cab services in Delhi, Gurugram, Noida, Mumbai, Pune, Bengaluru, Hyderabad, Chennai, Indore and Kolkata. With a focus on efficiency, safety, and reliability, we ensure your employees a smooth and hassle-free commute experience.</p>
+    </section>
+
+    <!-- Pan India section – flip on hover (CSS only, no click) -->
+<section class="mb-20">
+  <h2 class="text-3xl font-bold text-navy mb-4">Pan India Corporate Car Rental Service</h2>
+  <p class="text-gray-600 mb-10 text-lg">MAY Fleet proudly delivers top-notch corporate car rental solutions across Delhi, Gurugram, Noida, Mumbai, Pune, Bengaluru, Hyderabad, Chennai, Indore and Kolkata. Our services emphasize dependability, safety, and efficiency, ensuring your team enjoys a smooth and effortless travel experience.</p>
+
+  <style>
+    /* hover flip card styles – only for this section */
+    .hover-flip-card {
+      background-color: transparent;
+      height: 320px;              /* fixed height for consistency */
+      perspective: 1600px;
+    }
+    .hover-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 25px -5px rgba(10, 37, 64, 0.1);
+    }
+    .hover-flip-card:hover .hover-flip-inner {
+      transform: rotateY(180deg);
+    }
+    .hover-flip-front, .hover-flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      background: white;
+      border-top: 4px solid #d4a02b; /* gold */
+      overflow-y: auto;
+      box-shadow: 0 8px 20px -6px rgba(0,0,0,0.1);
+    }
+    .hover-flip-front {
+      transform: rotateY(0deg);
+    }
+    .hover-flip-back {
+      transform: rotateY(180deg);
+      background-color: #fefcf5;
+      border-top: 4px solid #0a2540; /* navy */
+    }
+    /* small hint */
+    .flip-hint {
+      font-size: 0.75rem;
+      color: #d4a02b;
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      opacity: 0.8;
+    }
+  </style>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+    <!-- Delhi NCR hover flip card -->
+    <div class="hover-flip-card">
+      <div class="hover-flip-inner">
+        <!-- front -->
+        <div class="hover-flip-front">
+          <h3 class="text-2xl font-bold text-navy mb-2"><i class="fas fa-map-pin text-gold mr-2"></i>Corporate Car Rental in Delhi NCR</h3>
+          <p class="text-gray-600">Sea Hawk Travels offers dependable corporate cab services in Delhi NCR, covering Delhi, Gurgaon and Noida. Ensure smooth, safe commutes that align perfectly with your business operations.</p>
+          <div class="flip-hint"><i class="fas fa-mouse-pointer text-xs"></i> hover to flip → additional info</div>
+        </div>
+        <!-- back (extra) -->
+        <div class="hover-flip-back">
+          <i class="fas fa-info-circle text-gold text-xl mb-2 block"></i>
+          <h4 class="font-bold text-navy text-lg mb-1">Additional details</h4>
+          <p class="text-gray-600 text-sm">Our fleet includes sedans, SUVs, and electric vehicles with GPS-enabled tracking. 24x7 support available. Dedicated account manager on request.</p>
+          <div class="flip-hint mt-3"><i class="fas fa-undo-alt"></i> hover out to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mumbai hover flip card -->
+    <div class="hover-flip-card">
+      <div class="hover-flip-inner">
+        <div class="hover-flip-front">
+          <h3 class="text-2xl font-bold text-navy mb-2"><i class="fas fa-map-pin text-gold mr-2"></i>Corporate Car Rental in Mumbai</h3>
+          <p class="text-gray-600">Simplify corporate commutes with MAY Fleet's corporate cab services in Mumbai, offering punctuality, comfort, and efficiency to ensure smooth, hassle-free travel.</p>
+          <div class="flip-hint"><i class="fas fa-mouse-pointer text-xs"></i> hover to flip</div>
+        </div>
+        <div class="hover-flip-back">
+          <i class="fas fa-info-circle text-gold text-xl mb-2"></i>
+          <h4 class="font-bold text-navy">Additional information</h4>
+          <p class="text-gray-600 text-sm">Dedicated account managers for corporate clients. Well-maintained luxury cars with trained chauffeurs. Real-time tracking and priority support.</p>
+          <div class="flip-hint mt-3"><i class="fas fa-undo-alt"></i> hover out</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pune hover flip card -->
+    <div class="hover-flip-card">
+      <div class="hover-flip-inner">
+        <div class="hover-flip-front">
+          <h3 class="text-2xl font-bold text-navy mb-2"><i class="fas fa-map-pin text-gold mr-2"></i>Corporate Car Rental in Pune</h3>
+          <p class="text-gray-600">MAY Fleet ensures reliable corporate mobility with our well-designed corporate cab services in Pune, ensuring timely, comfortable commutes.</p>
+          <div class="flip-hint"><i class="fas fa-mouse-pointer"></i> hover to flip</div>
+        </div>
+        <div class="hover-flip-back">
+          <i class="fas fa-info-circle text-gold text-xl mb-2"></i>
+          <h4 class="font-bold text-navy">Additional information</h4>
+          <p class="text-gray-600 text-sm">Flexible packages for IT parks and industrial areas. Real-time ride tracking, electric vehicle options, and professional chauffeurs.</p>
+          <div class="flip-hint mt-3"><i class="fas fa-undo-alt"></i> hover out</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bangalore hover flip card -->
+    <div class="hover-flip-card">
+      <div class="hover-flip-inner">
+        <div class="hover-flip-front">
+          <h3 class="text-2xl font-bold text-navy mb-2"><i class="fas fa-map-pin text-gold mr-2"></i>Corporate Car Rental in Bangalore</h3>
+          <p class="text-gray-600">MAY Fleet provides seamless corporate cab services in Bangalore, catering to your team’s needs with experienced drivers, prompt service.</p>
+          <div class="flip-hint"><i class="fas fa-mouse-pointer"></i> hover to flip</div>
+        </div>
+        <div class="hover-flip-back">
+          <i class="fas fa-info-circle text-gold text-xl mb-2"></i>
+          <h4 class="font-bold text-navy">Additional information</h4>
+          <p class="text-gray-600 text-sm">Special corporate plans for tech companies. Electric cabs available, 24x7 control room, and dedicated account managers.</p>
+          <div class="flip-hint mt-3"><i class="fas fa-undo-alt"></i> hover out</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hyderabad hover flip card -->
+    <div class="hover-flip-card">
+      <div class="hover-flip-inner">
+        <div class="hover-flip-front">
+          <h3 class="text-2xl font-bold text-navy mb-2"><i class="fas fa-map-pin text-gold mr-2"></i>Corporate Car Rental in Hyderabad</h3>
+          <p class="text-gray-600">Simplify daily corporate commute with MAY Fleet’s corporate cab services in Hyderabad. Enjoy hassle-free travel with well-maintained vehicles.</p>
+          <div class="flip-hint"><i class="fas fa-mouse-pointer"></i> hover to flip</div>
+        </div>
+        <div class="hover-flip-back">
+          <i class="fas fa-info-circle text-gold text-xl mb-2"></i>
+          <h4 class="font-bold text-navy">Additional information</h4>
+          <p class="text-gray-600 text-sm">Customized billing and reports for corporate accounts. Airport transfers prioritized, and premium fleet with chauffeurs.</p>
+          <div class="flip-hint mt-3"><i class="fas fa-undo-alt"></i> hover out</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chennai hover flip card -->
+    <div class="hover-flip-card">
+      <div class="hover-flip-inner">
+        <div class="hover-flip-front">
+          <h3 class="text-2xl font-bold text-navy mb-2"><i class="fas fa-map-pin text-gold mr-2"></i>Corporate Car Rental in Chennai</h3>
+          <p class="text-gray-600">MAY delivers customized corporate cab services car rental solutions in Chennai, ensuring timely, flexible, and reliable transport options.</p>
+          <div class="flip-hint"><i class="fas fa-mouse-pointer"></i> hover to flip</div>
+        </div>
+        <div class="hover-flip-back">
+          <i class="fas fa-info-circle text-gold text-xl mb-2"></i>
+          <h4 class="font-bold text-navy">Additional information</h4>
+          <p class="text-gray-600 text-sm">Fleet includes luxury sedans and coaches for events. 24x7 control room support, trained drivers, and compliances.</p>
+          <div class="flip-hint mt-3"><i class="fas fa-undo-alt"></i> hover out</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indore hover flip card -->
+    <div class="hover-flip-card">
+      <div class="hover-flip-inner">
+        <div class="hover-flip-front">
+          <h3 class="text-2xl font-bold text-navy mb-2"><i class="fas fa-map-pin text-gold mr-2"></i>Corporate Car Rental in Indore</h3>
+          <p class="text-gray-600">MAY Fleet provides punctual and trustworthy corporate cab services in Indore enabling smooth workforce commutes.</p>
+          <div class="flip-hint"><i class="fas fa-mouse-pointer"></i> hover to flip</div>
+        </div>
+        <div class="hover-flip-back">
+          <i class="fas fa-info-circle text-gold text-xl mb-2"></i>
+          <h4 class="font-bold text-navy">Additional information</h4>
+          <p class="text-gray-600 text-sm">Affordable long-term contracts for local businesses. Trained chauffeurs, real-time tracking, and flexible billing.</p>
+          <div class="flip-hint mt-3"><i class="fas fa-undo-alt"></i> hover out</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kolkata hover flip card -->
+    <div class="hover-flip-card">
+      <div class="hover-flip-inner">
+        <div class="hover-flip-front">
+          <h3 class="text-2xl font-bold text-navy mb-2"><i class="fas fa-map-pin text-gold mr-2"></i>Corporate Car Rental in Kolkata</h3>
+          <p class="text-gray-600">MAY blends tradition and modernity through our corporate cab services in Kolkata, ensuring efficient workforce commutes.</p>
+          <div class="flip-hint"><i class="fas fa-mouse-pointer"></i> hover to flip</div>
+        </div>
+        <div class="hover-flip-back">
+          <i class="fas fa-info-circle text-gold text-xl mb-2"></i>
+          <h4 class="font-bold text-navy">Additional information</h4>
+          <p class="text-gray-600 text-sm">Services for saline zone and major commercial hubs. Dedicated relationship manager and premium vehicle selection.</p>
+          <div class="flip-hint mt-3"><i class="fas fa-undo-alt"></i> hover out</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- trusted clients animated -->
+    <section class="mb-20 bg-white py-12 px-6 rounded-3xl shadow-sm">
+      <h2 class="text-3xl font-bold text-center text-navy mb-10">Some of Our Trusted Clients</h2>
+      <div class="flex flex-wrap justify-center items-center gap-6 md:gap-10">
+        <span class="client-badge px-8 py-4 rounded-2xl text-2xl font-medium text-navy shadow-sm"><i class="fab fa-accenture text-gold mr-2"></i>Accenture</span>
+        <span class="client-badge px-8 py-4 rounded-2xl text-2xl font-medium text-navy shadow-sm"><i class="fas fa-camera text-gold mr-2"></i>Canon</span>
+        <span class="client-badge px-8 py-4 rounded-2xl text-2xl font-medium text-navy shadow-sm"><i class="fas fa-chart-line text-gold mr-2"></i>Capgemini</span>
+        <span class="client-badge px-8 py-4 rounded-2xl text-2xl font-medium text-navy shadow-sm"><i class="fab fa-amazon text-gold mr-2"></i>Amazon</span>
+      </div>
+    </section>
+
+    <!-- FAQ with animated accordion (plus/minus gold) -->
+    <section class="mb-20">
+      <h2 class="text-3xl font-bold text-navy mb-6">Corporate Car Rental FAQs</h2>
+      <div class="bg-white rounded-2xl divide-y divide-gray-200 border border-gray-200">
+        <div class="p-5">
+          <button class="accordion-toggle flex w-full justify-between items-center text-left font-semibold text-navy text-lg" data-faq="1"><span>Sea Hawk Travels stands out with over 25+ years of expertise ...?</span> <i class="fas fa-plus-circle text-2xl text-gold"></i></button>
+          <div class="accordion-content text-gray-600" id="faq1"><p class="pt-3">MAY Fleet stands out with over 25+ years of expertise in the industry, offering premium chauffeur-driven corporate car rental services. Our commitment to safety, reliability, and customer satisfaction, combined with a diverse fleet of vehicles, makes us a trusted partner for businesses across India.</p></div>
+        </div>
+        <div class="p-5">
+          <button class="accordion-toggle flex w-full justify-between items-center text-left font-semibold text-navy text-lg" data-faq="2"><span>What types of vehicles does MAY Fleet provide?</span> <i class="fas fa-plus-circle text-2xl text-gold"></i></button>
+          <div class="accordion-content text-gray-600" id="faq2"><p class="pt-3">MAY Fleet provides a variety of chauffeur-driven vehicles, including luxury sedans, SUVs, travellers, and coach buses, ensuring a safe and comfortable travel experience for your all-corporate needs.</p></div>
+        </div>
+        <div class="p-5">
+          <button class="accordion-toggle flex w-full justify-between items-center text-left font-semibold text-navy text-lg" data-faq="3"><span>In which cities do you offer corporate cab services?</span> <i class="fas fa-plus-circle text-2xl text-gold"></i></button>
+          <div class="accordion-content text-gray-600" id="faq3"><p class="pt-3">We offer corporate cab services in Delhi NCR, Mumbai, Pune, Bengaluru, Hyderabad, Chennai, Indore, Kolkata, and more across India.</p></div>
+        </div>
+        <div class="p-5">
+          <button class="accordion-toggle flex w-full justify-between items-center text-left font-semibold text-navy text-lg" data-faq="4"><span>Do you offer flexible rental plans for short-term and long-term?</span> <i class="fas fa-plus-circle text-2xl text-gold"></i></button>
+          <div class="accordion-content text-gray-600" id="faq4"><p class="pt-3">Absolutely! We offer flexible rental plans to suit both short-term trips for airport transfers, meetings and events and long-term commitments for regular employee or executive transportation. Our corporate car rental services are customized to meet the unique needs and budgets of businesses.</p></div>
+        </div>
+        <div class="p-5">
+          <button class="accordion-toggle flex w-full justify-between items-center text-left font-semibold text-navy text-lg" data-faq="5"><span>How can I book a corporate cab?</span> <i class="fas fa-plus-circle text-2xl text-gold"></i></button>
+          <div class="accordion-content text-gray-600" id="faq5"><p class="pt-3">Booking is easy! Simply reach out to us via our website, customer service line (+91-9999-644-907), or email us at info@mayfleet.in, and our team will help you choose the best package for your needs.</p></div>
+        </div>
+        <div class="p-5">
+          <button class="accordion-toggle flex w-full justify-between items-center text-left font-semibold text-navy text-lg" data-faq="6"><span>Do you provide 24/7 customer support?</span> <i class="fas fa-plus-circle text-2xl text-gold"></i></button>
+          <div class="accordion-content text-gray-600" id="faq6"><p class="pt-3">Yes, we provide round-the-clock support through our control room to assist with scheduling, routing, and any other requirements.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- callout / contact strip with gold & navy -->
+    <div class="bg-navy text-white rounded-3xl p-10 text-center shadow-2xl flex flex-col md:flex-row justify-center items-center gap-6">
+      <div class="text-3xl font-bold flex items-center gap-3"><i class="fas fa-phone-alt text-gold"></i> +91-9999-644-907</div>
+      <span class="text-white/40 text-3xl hidden md:inline">|</span>
+      <div class="text-2xl flex items-center gap-3"><i class="fas fa-envelope text-gold"></i> info@mayfleet.in</div>
+      <a href="#" class="btn-gold ml-4">Connect now</a>
+    </div>
+  </main>
+
+  <footer class="bg-navy border-t border-white/10 py-8 text-center text-gray-300 text-sm">
+    <div class="max-w-7xl mx-auto px-4">© 2025 MAY Fleet Solutions Pvt. Ltd. — Premium corporate car rental since 1998. All rights reserved.</div>
+  </footer>
+
+  <!-- enhanced js: mobile toggle, read more, accordion with icon toggle -->
+  <script>
+    (function() {
+      // mobile menu
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+      }
+
+      // city read more (toggle extra div)
+      const readMoreBtns = document.querySelectorAll('.city-readmore');
+      readMoreBtns.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.dataset.target;
+          const extraDiv = document.getElementById(targetId);
+          if (extraDiv) {
+            extraDiv.classList.toggle('show');
+            const span = this.querySelector('span') || this;
+            const icon = this.querySelector('i');
+            if (extraDiv.classList.contains('show')) {
+              span.textContent = 'Show less';
+              if (icon) icon.className = 'fas fa-chevron-up text-sm';
+            } else {
+              span.textContent = 'Read More';
+              if (icon) icon.className = 'fas fa-chevron-down text-sm';
+            }
+          }
+        });
+      });
+
+      // FAQ accordion with plus/minus
+      const toggles = document.querySelectorAll('.accordion-toggle');
+      toggles.forEach(toggle => {
+        toggle.addEventListener('click', function() {
+          const content = this.nextElementSibling;
+          const icon = this.querySelector('i');
+          if (content && content.classList.contains('accordion-content')) {
+            content.classList.toggle('open');
+            if (content.classList.contains('open')) {
+              icon.classList.remove('fa-plus-circle');
+              icon.classList.add('fa-minus-circle');
+            } else {
+              icon.classList.remove('fa-minus-circle');
+              icon.classList.add('fa-plus-circle');
+            }
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

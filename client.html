@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Our Clients | Matoshree Fleet Solutions</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#32557D",
+                        secondary: "#80B1D8",
+                        "background-light": "#EEF0EE",
+                        "background-dark": "#121212",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .world-map-bg {
+            background-image: linear-gradient(rgba(50, 85, 125, 0.92), rgba(50, 85, 125, 0.92)), url(https://lh3.googleusercontent.com/aida-public/AB6AXuDxukynJzzytUXU23lqyvbokFBHhbuoGgQr7d-VewUY394ojzKzRy2e21MKv26FofphtwM3AL-TS7LBL1p_InGpCtv9lHNKDu30mn3qzb82FLLni-mIRstSGKZnM1rCkEsEfIb6NZmZ6Wzyi5-7_mogoXQIq7YYeZF8V9RqT5JpxYlitpMZvKtD9JT5T7ArYv5EiYgDEBPu2yOM-bBTEKkGhWcAqO9hST3GGlHIcGJNMDiJEsYQyl0p-ry78ibO4BL2OYXRM1nH49NX);
+            background-size: cover;
+            background-position: center
+        }
+
+        .city-silhouette {
+            background: linear-gradient(to bottom, transparent 0%, #1a1a1a 100%)
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease
+        }
+
+        .card-hover:hover {
+            transform: translatey(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2)
+        }
+    </style>
+</head>
+
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200">
+    <!-- Header placeholder -->
+    <div id="header"></div>
+    <header class="world-map-bg h-[300px] flex items-center justify-center relative overflow-hidden">
+        <div
+            class="absolute inset-0 opacity-20 bg-[radial-gradient(circle,_#ffffff_1px,_transparent_1px)] bg-[size:40px_40px]">
+        </div>
+        <div class="text-center relative z-10">
+            <h2
+                class="text-white text-5xl font-black tracking-tight flex flex-col sm:flex-row gap-4 items-center justify-center">
+                OUR <span class="text-secondary">CLIENTS</span>
+            </h2>
+            <div class="w-24 h-1 bg-secondary mx-auto mt-4 rounded-full"></div>
+        </div>
+    </header>
+    <section class="max-w-7xl mx-auto py-16 px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            <script>
+                const clients = [
+                    "Accenture", "Amdocs", "Amazon", "Air India", "Arietis Health", "Brillio",
+                    "British Telecom", "Canon", "Capgemini", "Carelon", "Ciena", "Clifford Chance",
+                    "Denso", "Denso International", "Dell", "Dentsply", "Ernst & Young", "Gartner",
+                    "Google", "IDFC First Bank", "Lite Bite Foods", "Microsoft", "Midland Credit", "Nagarro",
+                    "Orange Business", "Osttra", "Prime Garment", "PrismHR", "Qualcomm", "Rice People",
+                    "Schneider Electric", "Signant Health", "S&P Global", "Sun Life", "Starwood", "UBS",
+                    "US Technology", "WNS", "Wunderman Thompson", "Zinnia", "Tech Mahindra", "Infosys"
+                ];
+                const container = document.currentScript.parentElement;
+                clients.forEach((name, index) => {
+                    const isEvenRow = Math.floor(index / 6) % 2 === 0;
+                    const isEvenCol = index % 2 === 0;
+                    // Logic to create a checkerboard pattern
+                    const usePrimary = (isEvenRow && isEvenCol) || (!isEvenRow && !isEvenCol);
+                    const card = document.createElement('div');
+                    card.className = `aspect-square flex items-center justify-center p-4 text-center text-white font-bold text-sm uppercase tracking-wide rounded shadow-lg card-hover cursor-pointer ${usePrimary ? 'bg-primary' : 'bg-secondary'}`;
+                    card.innerHTML = `<span>${name}</span>`;
+                    container.appendChild(card);
+                });
+            </script>
+        </div>
+    </section>
+     <!-- Footer placeholder -->
+    <div id="footer"></div>
+
+    <!-- Include our component loader -->
+    <script src="/js/include.js"></script>
+
+</body>
+
+</html>

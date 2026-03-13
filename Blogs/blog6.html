@@ -1,0 +1,275 @@
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#32557D", // Navy Blue
+                        secondary: "#80B1D8", // Sky Blue
+                        "background-light": "#EEF0EE", // Light Grey
+                        "background-dark": "#0f172a",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                        body: ["Roboto", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Roboto:wght@300;400;500&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200 font-body transition-colors duration-200">
+    <!-- Header placeholder -->
+    <div id="header"></div>
+    <section class="relative h-[400px] overflow-hidden">
+        <img alt="Vehicle driving in heavy rain" class="w-full h-full object-cover"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-41D-uasFnTHzNhb3pVA1rv5CwJv6RXS-TjMURHAR09YPOYrR8KnQG-12mgeMW2j1CHS16sd8fNo1FPeAgYyjVwokXMx07RJHGpSrcPJofOdPcBf6JCf48fNFeMhNSU3k6JF_pEev2i0SSxIRp7bQcof2dEzi8rMsq4m5L6RB_cze_C4jWIrZEiAiZYJJ3Zpn2e2xzztWRwB9Gcht4tvjv8SBtRZiicc2_TjX1S1xMY6Du4y4J71bB9K-9Xb99ZWcSHX0coMFb0Ej" />
+        <div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent flex items-center">
+            <div class="max-w-7xl mx-auto px-4 w-full">
+                <div class="max-w-2xl text-white">
+                    <span
+                        class="bg-secondary text-primary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4 inline-block">Fleet
+                        Management</span>
+                    <h1 class="text-4xl md:text-5xl font-display font-bold mb-4 leading-tight">Monsoon-Proof Your Office
+                        Commutes: Expert Strategies</h1>
+                    <p class="text-lg text-slate-100 opacity-90 mb-6">Ensuring safety and reliability for employee
+                        transport during India's heavy rainy season.</p>
+                    <div class="flex items-center gap-4 text-sm opacity-80">
+                        <span class="flex items-center gap-1"><span class="material-icons text-sm">person</span> By
+                            Matoshree Editorial</span>
+                        <span class="flex items-center gap-1"><span class="material-icons text-sm">calendar_today</span>
+                            July 12, 2024</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <main class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <article class="lg:col-span-8 space-y-8">
+            <section class="prose prose-slate dark:prose-invert max-w-none">
+                <p class="lead text-lg italic text-slate-600 dark:text-slate-400 border-l-4 border-primary pl-4 py-2">
+                    Monsoon season brings unique challenges to corporate mobility. Matoshree Fleet Solutions shares
+                    proven strategies to ensure your workforce remains mobile and safe.
+                </p>
+                <h2 class="text-2xl font-bold flex items-center gap-2 text-primary dark:text-secondary">
+                    <span class="material-icons">warning</span> Key Monsoon Challenges
+                </h2>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-white dark:bg-slate-800 p-4 rounded shadow-sm border-l-4 border-red-500">
+                        <h3 class="text-lg font-bold mb-2 flex items-center gap-2"><span
+                                class="material-icons text-red-500">water_drop</span> Waterlogging</h3>
+                        <p class="text-sm">Strategic route mapping to avoid flooded areas and low-lying bypasses.</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800 p-4 rounded shadow-sm border-l-4 border-orange-500">
+                        <h3 class="text-lg font-bold mb-2 flex items-center gap-2"><span
+                                class="material-icons text-orange-500">construction</span> Vehicle Breakdowns</h3>
+                        <p class="text-sm">Rigorous preventive maintenance checks for wipers, brakes, and electrical
+                            systems.</p>
+                    </div>
+                </div>
+                <h2 class="text-2xl font-bold mt-10 flex items-center gap-2 text-primary dark:text-secondary">
+                    <span class="material-icons">verified</span> Our Proven Strategies
+                </h2>
+                <ul class="space-y-4">
+                    <li class="flex gap-4">
+                        <div class="bg-secondary/20 p-2 h-fit rounded text-primary">
+                            <span class="material-icons">map</span>
+                        </div>
+                        <div>
+                            <strong class="block text-lg">Dynamic Route Mapping</strong>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">Real-time adjustments based on live
+                                traffic data and flood alerts to minimize delays.</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-4">
+                        <div class="bg-secondary/20 p-2 h-fit rounded text-primary">
+                            <span class="material-icons">track_changes</span>
+                        </div>
+                        <div>
+                            <strong class="block text-lg">Live Fleet Tracking</strong>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">24/7 monitoring through our central
+                                command center to ensure every employee is accounted for.</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-4">
+                        <div class="bg-secondary/20 p-2 h-fit rounded text-primary">
+                            <span class="material-icons">support_agent</span>
+                        </div>
+                        <div>
+                            <strong class="block text-lg">Communication Hub</strong>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">Automated SMS and App notifications
+                                for any schedule or route changes.</p>
+                        </div>
+                    </li>
+                </ul>
+                <h2 class="text-2xl font-bold mt-10 text-primary dark:text-secondary">Technology as a Resilience
+                    Multiplier</h2>
+                <p>Our proprietary transport management system integrates weather feeds directly into our dispatch
+                    logic. This allows us to preemptively reroute vehicles 30-60 minutes before a storm peak hits,
+                    ensuring your employees stay dry and safe.</p>
+            </section>
+            <section class="mt-12">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><span
+                        class="material-icons text-primary">quiz</span> Frequently Asked Questions</h2>
+                <div class="space-y-4">
+                    <details
+                        class="group bg-white dark:bg-slate-800 rounded p-4 shadow-sm border border-slate-200 dark:border-slate-700">
+                        <summary class="list-none flex justify-between items-center cursor-pointer font-bold">
+                            When should we start monsoon planning?
+                            <span class="material-icons group-open:rotate-180 transition">expand_more</span>
+                        </summary>
+                        <p class="mt-4 text-sm text-slate-600 dark:text-slate-400">Ideally 6-8 weeks before the expected
+                            onset to allow for full route mapping and vehicle inspections.</p>
+                    </details>
+                    <details
+                        class="group bg-white dark:bg-slate-800 rounded p-4 shadow-sm border border-slate-200 dark:border-slate-700">
+                        <summary class="list-none flex justify-between items-center cursor-pointer font-bold">
+                            What tech does Matoshree use for tracking?
+                            <summary class="list-none flex justify-between items-center cursor-pointer font-bold">
+                                What tech does Matoshree use for tracking?
+                                <span class="material-icons group-open:rotate-180 transition">expand_more</span>
+                            </summary>
+                            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400">We use a custom-built GPS suite
+                                with real-time ETA alerts and centralized communication dashobards.</p>
+                        </summary>
+                    </details>
+                    <details
+                        class="group bg-white dark:bg-slate-800 rounded p-4 shadow-sm border border-slate-200 dark:border-slate-700">
+                        <summary class="list-none flex justify-between items-center cursor-pointer font-bold">
+                            How do you handle emergency flood situations?
+                            <span class="material-icons group-open:rotate-180 transition">expand_more</span>
+                        </summary>
+                        <p class="mt-4 text-sm text-slate-600 dark:text-slate-400">We have dedicated emergency response
+                            teams and backup vehicles stationed at strategic higher-ground locations.</p>
+                    </details>
+                </div>
+            </section>
+        </article>
+        <aside class="lg:col-span-4 space-y-8">
+            <div class="bg-white dark:bg-slate-800 p-6 rounded shadow-sm border border-slate-200 dark:border-slate-700">
+                <h3 class="font-display font-bold text-lg mb-4 border-b pb-2">Recent Posts</h3>
+                <div class="space-y-6">
+                    <a class="flex gap-4 group" href="#">
+                        <img alt="Recent post 1" class="w-20 h-20 object-cover rounded shrink-0"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAycSSSwiQFtziu2K-K7Hs1_gkCwv2tMwpqOeGIg5Xj-aKzjapN6xnuTA9io2z1rLTAGAjZsTwpclUWU6uHqOYh-ZR_n-dXwHVAMUW1D-uTlg__ltqwNAZgVTi6_ukuLTDXJU4ULIyHBHOPd-7b4_HPvbKXHbzZArzgn-m04o6IHOXGTQPDHieIwtvl4a0i7mkHe8AN2LIqB_w8cfK9nk0rbJW7MBgUri37Fb6PWgqaK-YiToS_Lm1nWx71BwaRaCoWIIPBscJS3WFk" />
+                        <div class="space-y-1">
+                            <h4 class="text-sm font-bold group-hover:text-primary transition leading-tight">Improving
+                                Employee Productivity in Indian Tech Hubs</h4>
+                            <span class="text-xs text-slate-500">June 20, 2024</span>
+                        </div>
+                    </a>
+                    <a class="flex gap-4 group" href="#">
+                        <img alt="Recent post 2" class="w-20 h-20 object-cover rounded shrink-0"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPhaRF88USnFOqcFmaHNzUve9RAcCvA_qdQWcBR9VuNDiNl8n2KM6hKuVqc_-_arqOYdtNBZz9o9yLoXN_7gFCUcxD1-67AkVHxto4aST2oz8Jde8l0DpSQlisQOQzy31j5wMHjSARK5RCF1rkW3_DylHsdes8-hlnv7UXY1S9YMY--Gn5qhbmQ9OO-PSYCgpRfiich3PuxptYwF2FyhmnbEVRDOLS4ivg-mMQfviSxorL8k6xCYjl7aJFXdV9cjOeSWMxY8H7ELCA" />
+                        <div class="space-y-1">
+                            <h4 class="text-sm font-bold group-hover:text-primary transition leading-tight">Festive
+                                Season Fleet Readiness Guide</h4>
+                            <span class="text-xs text-slate-500">June 15, 2024</span>
+                        </div>
+                    </a>
+                    <a class="flex gap-4 group" href="#">
+                        <img alt="Recent post 3" class="w-20 h-20 object-cover rounded shrink-0"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHF6C0s0PloUMGHxrb8hay3Zq-ody4CyHTPfGNZCS7hkamY8aWvvfMn3fdxVLTVPyAvFDfshhS7y1dxFbl7QevadUFIU8QXgF7y72yp7SA0CCxyP6YLLQsA-ryLjdywhMzIFehcUAxFI4ilDZXRGPIAnRqysAoHASWsim1_0xUr5GzjvezmCfeNNABxHnXLz9Ie6UnFlXIVcnIwjNGAoeAGIrjaBLf0zJavkQafLtbnKdkROXJMBfh2nAZlyNpJ4So0FNKqJwcz2gn" />
+                        <div class="space-y-1">
+                            <h4 class="text-sm font-bold group-hover:text-primary transition leading-tight">The Smarter
+                                Alternative to Ride-Hailing</h4>
+                            <span class="text-xs text-slate-500">June 10, 2024</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="bg-primary text-white p-6 rounded shadow-lg text-center">
+                <h3 class="font-display font-bold text-xl mb-2">Ready for the Rain?</h3>
+                <p class="text-sm opacity-90 mb-6">Get a custom monsoon-readiness consultation for your workforce today.
+                </p>
+                <button
+                    class="bg-secondary text-primary font-bold px-6 py-3 rounded w-full hover:bg-white transition">Get a
+                    Free Quote</button>
+            </div>
+        </aside>
+    </main>
+    <section class="bg-slate-100 dark:bg-slate-900/50 py-12 border-t border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-2xl font-bold mb-8 text-center">More From Our Blog</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div
+                    class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition group">
+                    <img alt="Electric vehicle"
+                        class="w-full h-48 object-cover group-hover:scale-105 transition duration-300"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn-I4BOjM8TSRcEZ6shiQWt_gTfg9QBD8MQgt862Fb7F57ZdyaKsZJElhcTnqKTSujZ3GXkTNj_HMilh6g1vKc0QOWjwFF-VRnfcDqKrbucaoE3cZRDioDwtw1V-UBitHdG-O25XiGCXPxJTDSuHXA295hC-U9k2VEst-vEHTiJxbVoq3MZN22SXN7E52GDHUVbZhi84rtDhold2ru8NmNJjcv6T60JxJB8UcXsirkETYahUR11coLvK9z7o8kVVIGklZIcZS-l0K8" />
+                    <div class="p-5">
+                        <h4 class="font-bold mb-2 group-hover:text-primary transition">Electric Vehicles: A Sustainable
+                            Choice for Indian Cities</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Explore why corporates are switching to EV
+                            fleets for employee daily commutes...</p>
+                    </div>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition group">
+                    <img alt="Driving" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDku9KuT6VbpPYRA0dPXzXeAfgcGW38m9MbEOFW4DDQ-SlD3Iou8mW8jQ_yw3LYVcoa_rTO4351Hm1rD2_xvaJ4DtTHMRgItTwFA7MtjJvPFs4_LiRQqRAFh4xU200GgcmIDpaFGzKiUNlNeaDw9KDFzPh2K8IoIW3BDbhSheZOATeE7lTAd1GuNK_vt_C1Eg_fbXXgNVl8gWlg6nWIyrQe56Y3Hb1I9WvNMGDfYRHtLoCene9NMysS91hnXzuiBc1B7ysyaxKERtxF" />
+                    <div class="p-5">
+                        <h4 class="font-bold mb-2 group-hover:text-primary transition">Hiring a Chauffeur Driven Car:
+                            What You Need to Know</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">The key factors to consider before
+                            choosing a professional driving service...</p>
+                    </div>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition group">
+                    <img alt="Taxi service"
+                        class="w-full h-48 object-cover group-hover:scale-105 transition duration-300"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAikLZMrWj51E6Pv3SibPBY-LIw91dxjlZf0Ggrqwgezd1UTYKxEZGjDuVwzHRxarzdvOGe05BsO8wnpYzCrKIbmCBaC7JOCWoMd3Op6kq_AkhgX_d1Xbzyi31VaOtaZmZD7RzyRL62-J8o0blMJNwMdfThgPMWeDQ88SVr74A-_cMzTViORm7P_TLLDRaRy3JcdsuWNyBVgxKwoCV00-Qg-KHB7WDzjZ2mv78_4LJGPPYJuXXpeoUEHoAb2TeNq3h3wDNGw1E7HSM4" />
+                    <div class="p-5">
+                        <h4 class="font-bold mb-2 group-hover:text-primary transition">Corporate Taxi Services vs.
+                            Ride-Hailing Apps</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">A deep dive into why contract fleet
+                            services provide more reliability than apps...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="max-w-3xl mx-auto px-4 py-16">
+        <h3 class="text-2xl font-bold mb-6">Leave a Comment</h3>
+        <form class="space-y-4">
+            <div class="grid md:grid-cols-2 gap-4">
+                <input class="w-full rounded border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    placeholder="Full Name*" required="" type="text" />
+                <input class="w-full rounded border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    placeholder="Email Address*" required="" type="email" />
+            </div>
+            <textarea class="w-full rounded border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                placeholder="Your Message*" required="" rows="4"></textarea>
+            <div class="flex items-center gap-2 mb-4">
+                <input class="rounded border-slate-300 text-primary focus:ring-primary" id="save-info"
+                    type="checkbox" />
+                <label class="text-sm text-slate-600 dark:text-slate-400" for="save-info">Save my name, email, and
+                    website in this browser for the next time I comment.</label>
+            </div>
+            <button class="bg-primary text-white font-bold px-8 py-3 rounded hover:bg-opacity-90 transition"
+                type="submit">POST COMMENT</button>
+        </form>
+    </section>
+   <!-- Footer placeholder -->
+    <div id="footer"></div>
+
+    <!-- Include our component loader -->
+    <script src="/js/include.js"></script>
+</body>
+
+</html>

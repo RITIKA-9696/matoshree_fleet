@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Corporate Fleet Management | Seahawk Travels</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#32557D", // Navy Blue
+                        accent: "#FBBF24", // Gold/Yellow accent
+                        "background-light": "#EEF0EE", // Light Grey
+                        "background-dark": "#0F172A", // Dark Slate
+                        "sky-blue": "#80B1D8",
+                        "muted-blue": "#99ACB9",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        body {
+            font-family: "Inter", sans-serif
+        }
+
+        .hero-pattern {
+            background-image: linear-gradient(rgba(50, 85, 125, 0.8), rgba(50, 85, 125, 0.6)), url(https://lh3.googleusercontent.com/aida-public/AB6AXuB7Ko05n4fS21dIhuMqdy6yPro09Jrd2YGuww8cstTPSJOwNzep-aCLBlz2iV8mPwhl6QqhT17818N36R_ico0_ZMV5TRqgQO4iwrtY5FnGKOjL7tFUsUnBqQiMBdlzydVH8Ekv3Qs2suOtCZ2odOnG3Xb3e1q7u1xrbbgvpb_bsH_302vY-qTVHfKnVZV-VIr1Gvs52XB8KH86fjQZg-Hyb1tFyn9L999zI3rDkwEnscz29ZDB_MnnaUTKgCDKCV5rNo0Bc3XR-wOY);
+            background-size: cover;
+            background-position: center
+        }
+    </style>
+</head>
+
+<body class="bg-white dark:bg-background-dark text-slate-900 dark:text-slate-100 transition-colors duration-200">
+    <!-- Header placeholder -->
+    <div id="header"></div>
+    <header class="relative h-[650px] flex items-center hero-pattern overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="md:w-1/2">
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight">
+                    Simplify Your <br />
+                    <span class="text-accent">Business Commute</span>
+                </h1>
+                <p class="text-xl text-slate-100 mb-10 max-w-lg leading-relaxed">
+                    Reliable, technology-driven corporate transportation solutions across Pan India. Elevate your
+                    corporate travel experience today.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button
+                        class="bg-accent text-slate-900 px-8 py-4 rounded-lg font-bold text-lg hover:scale-105 transition-transform">Schedule
+                        A Demo</button>
+                    <button
+                        class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/20 transition-all">Explore
+                        Services</button>
+                </div>
+            </div>
+        </div>
+        <div class="absolute right-0 bottom-10 hidden lg:block w-1/2">
+            <img alt="Premium Corporate Car" class="rounded-l-[100px] shadow-2xl border-l-8 border-accent"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuQMySRL0Jg4mP_9Pf_FLIlAB_m-4goMO27M3FxlSB9qRMj0od_ca033vcTmP4pozyzwndflnbEvsZkz3ACzCRMxM8M98JU8tUzaM2-NjtMVgV_v1Z_GdKHzCExan8JfuKvpDAfv93FEqVnL2j9EGOZHWsij2UlrijgJYHAH8EJM_5VsM0LhwzEkTQdq9rvmg3Pz7cN7BC7n-KITq_RBRGurNIn_tEYIxyY2eHEak4_dpcqmxurj5glVDHqLX5JtpoWz3djU9Uaa19" />
+        </div>
+    </header>
+    <section class="py-24 bg-background-light dark:bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="h-10 w-1.5 bg-accent"></div>
+                        <h2 class="text-3xl font-bold text-primary dark:text-white uppercase tracking-wider">We Operate
+                            Across Pan India</h2>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 text-lg mb-8">With a robust network spanning major
+                        metropolitan hubs, we ensure seamless connectivity for your employees wherever your business
+                        grows.</p>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        <div class="bg-primary p-4 rounded-lg flex items-center gap-3 text-white">
+                            <span class="material-icons-round text-accent">location_on</span>
+                            <span class="font-medium">Delhi NCR</span>
+                        </div>
+                        <div class="bg-primary p-4 rounded-lg flex items-center gap-3 text-white">
+                            <span class="material-icons-round text-accent">location_on</span>
+                            <span class="font-medium">Mumbai</span>
+                        </div>
+                        <div class="bg-primary p-4 rounded-lg flex items-center gap-3 text-white">
+                            <span class="material-icons-round text-accent">location_on</span>
+                            <span class="font-medium">Bengaluru</span>
+                        </div>
+                        <div class="bg-primary p-4 rounded-lg flex items-center gap-3 text-white">
+                            <span class="material-icons-round text-accent">location_on</span>
+                            <span class="font-medium">Hyderabad</span>
+                        </div>
+                        <div class="bg-primary p-4 rounded-lg flex items-center gap-3 text-white">
+                            <span class="material-icons-round text-accent">location_on</span>
+                            <span class="font-medium">Chennai</span>
+                        </div>
+                        <div class="bg-primary p-4 rounded-lg flex items-center gap-3 text-white">
+                            <span class="material-icons-round text-accent">location_on</span>
+                            <span class="font-medium">Pune</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 relative">
+                    <img alt="India Map Concept" class="rounded-3xl shadow-xl grayscale contrast-125 opacity-80"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFX9uWNxca_9v8v6q85mYGBEn6iFydgd6N8flyxmc2gtahiMEP40DC4pfjjEFlOatUvBTe53urePtIICAFeu5KpUhVA3d0qhXfcM9hiyTcOnAVQQzbfOePYKV-hJxGezij3O1JzRk1IRzo91IovEuq3bKLro1x98gEZlatW4RqMUnoDTKprkcaj7Hw84mK67IbcBhxzX9WH-YPdVB-LKIt-7U46JRxnkETCNLCWN1gnV5NX_3mOfX4Dt6YSZX6LGJvpgBGOpKZ3i4Y" />
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="material-icons-round text-primary text-6xl drop-shadow-lg">map</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-16 border-y border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-center text-4xl font-extrabold mb-16 dark:text-white">Our Achieved <span
+                    class="text-accent">Milestone!</span></h2>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                <div
+                    class="text-center p-8 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+                    <span class="material-icons-round text-primary text-4xl mb-4">business</span>
+                    <div class="text-4xl font-black text-primary dark:text-white mb-2">50+</div>
+                    <p class="text-slate-500 font-medium">Fortune 250 Clients</p>
+                </div>
+                <div
+                    class="text-center p-8 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+                    <span class="material-icons-round text-primary text-4xl mb-4">commute</span>
+                    <div class="text-4xl font-black text-primary dark:text-white mb-2">13500+</div>
+                    <p class="text-slate-500 font-medium">Trips Per Day</p>
+                </div>
+                <div
+                    class="text-center p-8 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+                    <span class="material-icons-round text-primary text-4xl mb-4">group</span>
+                    <div class="text-4xl font-black text-primary dark:text-white mb-2">35000+</div>
+                    <p class="text-slate-500 font-medium">Employees Served</p>
+                </div>
+                <div
+                    class="text-center p-8 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+                    <span class="material-icons-round text-primary text-4xl mb-4">speed</span>
+                    <div class="text-4xl font-black text-primary dark:text-white mb-2">200000+</div>
+                    <p class="text-slate-500 font-medium">Kms Per Day</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-24 bg-primary text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
+            <h2 class="text-4xl font-extrabold text-accent mb-4 tracking-wider uppercase">What We Offer</h2>
+            <p class="text-lg text-slate-300">Tailored transportation solutions designed for modern enterprise needs.
+            </p>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div
+                class="bg-white dark:bg-slate-900 p-8 rounded-2xl text-slate-900 dark:text-white hover:-translate-y-2 transition-transform shadow-xl">
+                <span class="material-icons-round text-primary dark:text-accent text-5xl mb-6">people_alt</span>
+                <h3 class="text-xl font-bold mb-4">Employee Transportation</h3>
+                <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Efficient shuttle services and
+                    point-to-point transfers for your workforce with real-time tracking.</p>
+            </div>
+            <div
+                class="bg-white dark:bg-slate-900 p-8 rounded-2xl text-slate-900 dark:text-white hover:-translate-y-2 transition-transform shadow-xl">
+                <span class="material-icons-round text-primary dark:text-accent text-5xl mb-6">car_rental</span>
+                <h3 class="text-xl font-bold mb-4">Corporate Car Rentals</h3>
+                <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Premium fleet of sedans and SUVs
+                    available for short-term and long-term corporate rental needs.</p>
+            </div>
+            <div
+                class="bg-white dark:bg-slate-900 p-8 rounded-2xl text-slate-900 dark:text-white hover:-translate-y-2 transition-transform shadow-xl">
+                <span class="material-icons-round text-primary dark:text-accent text-5xl mb-6">devices</span>
+                <h3 class="text-xl font-bold mb-4">Fleet Management Tech</h3>
+                <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Robust SaaS platform for automated
+                    routing, billing, and complete fleet visibility.</p>
+            </div>
+            <div
+                class="bg-white dark:bg-slate-900 p-8 rounded-2xl text-slate-900 dark:text-white hover:-translate-y-2 transition-transform shadow-xl">
+                <span class="material-icons-round text-primary dark:text-accent text-5xl mb-6">workspace_premium</span>
+                <h3 class="text-xl font-bold mb-4">Luxury Rentals</h3>
+                <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">High-end luxury vehicles for
+                    executive travel and VIP guests with trained chauffeurs.</p>
+            </div>
+        </div>
+    </section>
+    <section class="py-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+                class="bg-slate-100 dark:bg-slate-800 rounded-[3rem] overflow-hidden flex flex-col md:flex-row items-center">
+                <div class="p-12 md:p-20 md:w-1/2">
+                    <span class="inline-block bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-4">GO
+                        GREEN</span>
+                    <h2 class="text-4xl font-black text-primary dark:text-white mb-6">Electric Vehicles (EV) Fleet</h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-lg mb-8 leading-relaxed">Join the green
+                        revolution. We are rapidly expanding our EV fleet to help corporate partners achieve their ESG
+                        goals and reduce carbon footprints.</p>
+                    <button
+                        class="bg-primary text-white px-8 py-3 rounded-lg font-bold hover:bg-slate-800 transition-colors">Learn
+                        More</button>
+                </div>
+                <div class="md:w-1/2 bg-accent h-full p-12 flex justify-center items-center">
+                    <img alt="Electric Car Charging" class="rounded-2xl shadow-2xl rotate-3"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoMAvYm64Gz0Cq-_o2XyFnRalsGv8bYS6Fr_w5d_ssZ3s2agiWaN4F428rRhoDUB5oQ5fKnFhzErX-hjCGYHZBerR_Z3W1bIZYI1i7ptGOSZD21DshuMtcGKWvhPnisbarwGMDgf31kurG9CfG_KZ6n465P-eqKX3tFVVtoR-_U30yGc3rACSgXGvIjPEovglr-v45bG17itlYjftXClKElOEroTwMboNIdKJmdG34y08VyjVJ7FaxnGtM-Ni9q0nxI5DZ90J2FE7S" />
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- <section class="py-24 bg-sky-blue/10 dark:bg-sky-blue/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
+            <h2 class="text-primary dark:text-white text-3xl font-bold mb-2">End-To-End Tech Platform</h2>
+            <p class="text-slate-600 dark:text-slate-400">Streamline and automate your entire transportation ecosystem.
+            </p>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-12">
+            <div class="text-center">
+                <div
+                    class="bg-white dark:bg-slate-800 p-6 rounded-[3rem] shadow-2xl border-8 border-slate-900 mb-8 aspect-[9/18] flex flex-col items-center justify-center relative overflow-hidden">
+                    <div class="absolute top-4 w-20 h-1 bg-slate-900 rounded-full"></div>
+                    <span class="material-icons-round text-primary text-6xl mb-4">person</span>
+                    <h4 class="font-bold text-xl dark:text-white">User App</h4>
+                    <p class="text-xs text-slate-400 mt-2 px-6">Book rides, track shuttles, and manage schedules.</p>
+                    <div class="mt-10 w-full space-y-2 px-4">
+                        <div class="h-8 bg-slate-100 dark:bg-slate-700 rounded w-full"></div>
+                        <div class="h-8 bg-slate-100 dark:bg-slate-700 rounded w-3/4 mx-auto"></div>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold text-primary dark:text-white">User Application</h3>
+            </div>
+            <div class="text-center translate-y-8">
+                <div
+                    class="bg-white dark:bg-slate-800 p-6 rounded-[3rem] shadow-2xl border-8 border-slate-900 mb-8 aspect-[9/18] flex flex-col items-center justify-center relative overflow-hidden">
+                    <div class="absolute top-4 w-20 h-1 bg-slate-900 rounded-full"></div>
+                    <span class="material-icons-round text-accent text-6xl mb-4">admin_panel_settings</span>
+                    <h4 class="font-bold text-xl dark:text-white">Admin Dashboard</h4>
+                    <p class="text-xs text-slate-400 mt-2 px-6">Manage fleet, billing, and real-time operations.</p>
+                    <div class="mt-10 w-full grid grid-cols-2 gap-2 px-4">
+                        <div class="h-10 bg-accent/20 rounded"></div>
+                        <div class="h-10 bg-accent/20 rounded"></div>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold text-primary dark:text-white">Admin Portal</h3>
+            </div>
+            <div class="text-center">
+                <div
+                    class="bg-white dark:bg-slate-800 p-6 rounded-[3rem] shadow-2xl border-8 border-slate-900 mb-8 aspect-[9/18] flex flex-col items-center justify-center relative overflow-hidden">
+                    <div class="absolute top-4 w-20 h-1 bg-slate-900 rounded-full"></div>
+                    <span class="material-icons-round text-primary text-6xl mb-4">steering_wheel</span>
+                    <h4 class="font-bold text-xl dark:text-white">Driver App</h4>
+                    <p class="text-xs text-slate-400 mt-2 px-6">Route navigation, trip updates, and attendance.</p>
+                    <div class="mt-10 w-full space-y-2 px-4">
+                        <div class="h-12 bg-slate-100 dark:bg-slate-700 rounded-full w-full"></div>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold text-primary dark:text-white">Driver Application</h3>
+            </div>
+        </div>
+    </section> -->
+    <section class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <p class="text-accent font-bold tracking-widest uppercase mb-2">LATEST POSTS!</p>
+                    <h2 class="text-4xl font-extrabold text-primary dark:text-white">News and Insights!</h2>
+                </div>
+                <button
+                    class="hidden md:flex items-center text-primary dark:text-white font-bold hover:gap-2 transition-all">
+                    View All Posts <span class="material-icons-round ml-2">arrow_forward</span>
+                </button>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <article class="group">
+                    <div class="overflow-hidden rounded-2xl mb-6 aspect-video">
+                        <img alt="Millennials in workplace"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAvh2XwVw_VeyoBDy-E3NT9-6MScgdWyBcGHim-qGGc6CTaxn_-QM2n59foZ1BSUXEfBVwUTixnaOAW9ESAS2dPsMD0ofKBXnPaOc5GtLFiknk7x53e3GLnc9E9hBaq7ROwD1tz6k2UGP3V9cztfV5z_HkCwDfvLIFlD_ZcMmeZywzURpW2_4rwvxClnkDwf6ZqS70OUD8pRke6KEGdjxApKogmB2L8UtPHQHDiyfDplnFUoQ0M-bD1N5oDCBEbp8MC0fU31n2L3yk" />
+                    </div>
+                    <time class="text-slate-400 text-sm font-medium">March 23, 2024</time>
+                    <h3 class="text-xl font-bold mt-2 mb-4 group-hover:text-primary transition-colors line-clamp-2">5
+                        Perks Millennials and Gen Z Expect From Their Workplace</h3>
+                    <a class="text-primary font-bold flex items-center" href="#">Read More <span
+                            class="material-icons-round text-sm ml-1">chevron_right</span></a>
+                </article>
+                <article class="group">
+                    <div class="overflow-hidden rounded-2xl mb-6 aspect-video">
+                        <img alt="Fleet Parking"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9CachwP6m9uz1e7O5MEURNntCgUeXG3Yr3D8YDS7H9YbCraLdzvGVrdEO_F8VENO2b5TGw21YrfAu1mQWetfv1U3tpUUmOpq7JrmDVDe7S2sm6OSwcfdNfssfzipWWRpJ-CEdIOZuVGS1T-kh7BtsR9VTKCGkWYz2TC-vLLNGkcHpiEZ9Shj5MfKX9vXN7iqTJkj52rFUThAo_cWZBb0uS8gWNHkI0hRXoZiAocAt3PtiYeqIcPEKGdRd8rNvdKbV1ALJlbO6HSTM" />
+                    </div>
+                    <time class="text-slate-400 text-sm font-medium">March 18, 2024</time>
+                    <h3 class="text-xl font-bold mt-2 mb-4 group-hover:text-primary transition-colors line-clamp-2">
+                        Effective Ways To Solve Parking Issues For Modern Businesses</h3>
+                    <a class="text-primary font-bold flex items-center" href="#">Read More <span
+                            class="material-icons-round text-sm ml-1">chevron_right</span></a>
+                </article>
+                <article class="group">
+                    <div class="overflow-hidden rounded-2xl mb-6 aspect-video">
+                        <img alt="Corporate Workplace"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1pRZbWEjl208OKU2LGCL4iXGAxJ2NtDXDnU0Fx-a7Q-qGysRwaC0GMlaTqOYuW825b47fZK1E6v3QFduRlBxlCX5O9N-cMdgqeWYilqJhEja_W66KYM_zMIxiUbPVqQpSac0DW8lTpf3Zv7WR4uUJ4iL5-kTKmaoEru44TA_qk31TuWlied3n6aHFeDAKqejblV694ST0TXQdv4wzCWnuHY7WXMNUr8f6G8vxQK878nxqB77FxV9emt3ZK4958xm0dBoRDjyArFMy" />
+                    </div>
+                    <time class="text-slate-400 text-sm font-medium">March 15, 2024</time>
+                    <h3 class="text-xl font-bold mt-2 mb-4 group-hover:text-primary transition-colors line-clamp-2">Why
+                        Every Workplace Must Invest In Corporate Transportation</h3>
+                    <a class="text-primary font-bold flex items-center" href="#">Read More <span
+                            class="material-icons-round text-sm ml-1">chevron_right</span></a>
+                </article>
+            </div>
+        </div>
+    </section>
+    <!-- Footer placeholder -->
+    <div id="footer"></div>
+
+    <!-- Include our component loader -->
+    <script src="/js/include.js"></script>
+
+</body>
+
+</html>
