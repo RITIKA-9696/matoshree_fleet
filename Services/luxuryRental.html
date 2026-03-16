@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Car Rental | Sea Hawk Travels</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        .text-primary {
+            color: #1e3a5f;
+            /* Deep navy */
+        }
+
+        .bg-primary {
+            background-color: #1e3a5f;
+        }
+
+        .text-accent {
+            color: #fbbf24;
+            /* Amber/gold */
+        }
+
+        .border-accent {
+            border-color: #fbbf24;
+        }
+
+        .bg-accent-soft {
+            background-color: #fef3c7;
+        }
+
+        /* Feature card hover effect */
+        .feature-card {
+            transition: all 0.2s ease-in-out;
+            border-left: 4px solid transparent;
+        }
+
+        .feature-card:hover {
+            border-left-color: #fbbf24;
+            transform: translateX(6px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* City card hover effect */
+        .city-card {
+            transition: all 0.2s;
+        }
+
+        .city-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(30, 58, 95, 0.1);
+        }
+
+        /* FAQ Accordion */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .faq-content.open {
+            max-height: 200px;
+        }
+
+        .faq-toggle i {
+            transition: transform 0.2s;
+        }
+
+        .faq-toggle.open i {
+            transform: rotate(45deg);
+            color: #fbbf24;
+        }
+
+        .feature-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            z-index: 10;
+        }
+
+        /* Ensure cards don't overlap weirdly on hover */
+        .grid {
+            position: relative;
+            z-index: 1;
+        }
+
+        .group:hover .group-hover\:bg-accent {
+            transition: all 0.3s ease;
+        }
+
+        /* Icon container hover effect */
+        .bg-accent\/10 {
+            transition: all 0.3s ease;
+            width: 3.5rem;
+            height: 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Text hover effect */
+        .feature-card span {
+            transition: color 0.3s ease;
+        }
+
+        .perspective {
+            perspective: 1000px;
+        }
+
+        .preserve-3d {
+            transform-style: preserve-3d;
+        }
+
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        .group:hover .group-hover\:rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Custom styles for form inputs */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
+        textarea:-webkit-autofill,
+        textarea:-webkit-autofill:hover,
+        textarea:-webkit-autofill:focus,
+        select:-webkit-autofill,
+        select:-webkit-autofill:hover,
+        select:-webkit-autofill:focus {
+            -webkit-text-fill-color: white;
+            -webkit-box-shadow: 0 0 0px 1000px #1e3a5f inset;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+
+        /* Custom select option styling */
+        select option {
+            background-color: #1e3a5f;
+            color: white;
+        }
+
+        /* Loading spinner animation */
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .fa-spinner {
+            animation: spin 1s linear infinite;
+        }
+    </style>
+
+    <style>
+        * {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1280px;
+        }
+
+        /* Demo overlay styles (critical - must be in main CSS) */
+        .demo-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(3px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .demo-overlay.show {
+            display: flex !important;
+            opacity: 1 !important;
+        }
+
+        .demo-modal {
+            background: white;
+            max-width: 450px;
+            width: 90%;
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px black;
+            transform: scale(0.95);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            /* Reduced height - make it more compact */
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        /* Make the form more compact */
+        .demo-modal .p-8 {
+            padding: 1.5rem !important;
+        }
+
+        .demo-modal h3 {
+            font-size: 1.5rem !important;
+            margin-bottom: 0.25rem !important;
+        }
+
+        .demo-modal p.text-sm {
+            margin-bottom: 1rem !important;
+        }
+
+        .demo-modal .space-y-5 {
+            gap: 0.75rem !important;
+        }
+
+        .demo-modal .space-y-5>div {
+            margin-bottom: 0.5rem !important;
+        }
+
+        .demo-modal input,
+        .demo-modal select {
+            padding-top: 0.5rem !important;
+            padding-bottom: 0.5rem !important;
+        }
+
+        .demo-overlay.show .demo-modal {
+            transform: scale(1);
+        }
+
+        /* Header scroll effect */
+        .header-scrolled {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Rotate utility */
+        .rotate-180 {
+            transform: rotate(180deg);
+        }
+
+        /* Optional: make the form scrollable if content is too tall */
+        .demo-modal form {
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        /* Style the scrollbar for better appearance */
+        .demo-modal form::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .demo-modal form::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .demo-modal form::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 4px;
+        }
+
+        .demo-modal form::-webkit-scrollbar-thumb:hover {
+            background: #a0aec0;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- Header Placeholder (for your component loader) -->
+    <div id="header"></div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+
+        <!-- Hero Section with Background Image -->
+        <section class="relative h-[500px] md:h-[600px] flex items-center justify-center overflow-hidden mb-16">
+            <!-- Background Image -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1563720360172-67b8f3dce741?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+                    alt="Luxury car on road" class="w-full h-full object-cover">
+                <!-- Dark Overlay -->
+                <div class="absolute inset-0 bg-black/60"></div>
+            </div>
+
+
+
+            <!-- Content -->
+            <div class="relative z-10 text-center px-4 max-w-7xl mx-auto">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight drop-shadow-lg">
+                    LUXURY CAR RENTAL
+                </h1>
+                <div class="w-28 h-1.5 bg-accent mx-auto my-8 rounded-full"></div>
+
+
+
+            </div>
+        </section>
+        <!-- intro section -->
+
+        <section class="mb-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <!-- Left side - Image Grid - Extra Tall -->
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Main Large Image - Extra height -->
+                    <div class="col-span-2 rounded-3xl  ">
+                        <div class="relative h-[500px] md:h-[550px] lg:h-[600px]">
+                            <img src="/assets/RENTAL.png" alt="Luxury Rental Car"
+                                class="absolute inset-0 w-full h-full object-contain p-10 md:p-14">
+
+
+
+
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right side - Information (kept proportional) -->
+                <div
+                    class="bg-white p-8 md:p-10 rounded-3xl shadow-lg border-l-8 border-accent min-h-[500px] flex flex-col justify-center">
+                    <!-- VIP Tag -->
+                    <div class="inline-flex items-center gap-2 bg-accent/10 px-4 py-2 rounded-full mb-6 w-fit">
+                        <i class="fas fa-crown text-accent"></i>
+                        <span class="text-sm font-semibold text-primary uppercase tracking-wider">VIP & VVIP
+                            Services</span>
+                    </div>
+
+                    <h3 class="text-3xl font-bold text-primary mb-4">Premium Luxury Fleet</h3>
+
+                    <div class="space-y-4 text-gray-700">
+                        <p class="leading-relaxed text-lg">
+                            <span class="font-bold text-primary text-xl">25+ years</span> of expertise making Sea Hawk
+                            Travels a trusted partner in luxury car rental across India.
+                        </p>
+
+                        <p class="leading-relaxed">
+                            Our premium fleet features <span class="font-semibold text-primary">Audi, BMW,
+                                Mercedes-Benz, and Jaguar</span>, with professional chauffeurs for a seamless
+                            experience.
+                        </p>
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="mt-6 pt-6 border-t border-gray-100">
+                        <p class="text-primary font-semibold flex items-center gap-3 text-lg">
+                            <i class="fas fa-phone-alt text-accent"></i> +91-9999-644-907
+                        </p>
+                        <a href="#contact"
+                            class="inline-block mt-4 bg-accent text-primary px-8 py-3 rounded-full font-bold hover:shadow-lg transition-all">
+                            Book Your Luxury Car
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="mb-20">
+            <h2 class="text-3xl md:text-3xl font-bold text-primary mb-4 text-center pl-5">Why Choose Sea
+                Hawk For Luxury Car Rental Services?</h2>
+            <p class="text-lg text-gray-600 mb-8 max-w-7xl text-center">When you choose Sea Hawk Travels for your luxury
+                car rental
+                needs across India, you're not just renting a car – you're building a long-term relationship with a
+                trusted partner that values your comfort and satisfaction. Here's how we deliver excellence, booking
+                after booking:</p>
+
+            <!-- Features Grid - 3 cards per row with zoom hover -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 - Wide Range of Premium Cars -->
+                <div class="group relative">
+                    <div
+                        class="feature-card bg-white p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30 h-48 justify-center">
+                        <div
+                            class="bg-accent/10 p-4 rounded-full mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300">
+                            <i class="fas fa-car-side text-2xl text-accent group-hover:text-white"></i>
+                        </div>
+                        <span
+                            class="font-semibold text-primary group-hover:text-accent transition-colors duration-300">Wide
+                            Range of Premium Cars</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 - Trained Professional Chauffeurs -->
+                <div class="group relative">
+                    <div
+                        class="feature-card bg-white p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30 h-48 justify-center">
+                        <div
+                            class="bg-accent/10 p-4 rounded-full mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300">
+                            <i class="fas fa-user-tie text-2xl text-accent group-hover:text-white"></i>
+                        </div>
+                        <span
+                            class="font-semibold text-primary group-hover:text-accent transition-colors duration-300">Trained
+                            Professional Chauffeurs</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 - 24x7 Control Room Facility -->
+                <div class="group relative">
+                    <div
+                        class="feature-card bg-white p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30 h-48 justify-center">
+                        <div
+                            class="bg-accent/10 p-4 rounded-full mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300">
+                            <i class="fas fa-headset text-2xl text-accent group-hover:text-white"></i>
+                        </div>
+                        <span
+                            class="font-semibold text-primary group-hover:text-accent transition-colors duration-300">24x7
+                            Control Room Facility</span>
+                    </div>
+                </div>
+
+                <!-- Card 4 - Hassle-Free Booking -->
+                <div class="group relative">
+                    <div
+                        class="feature-card bg-white p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30 h-48 justify-center">
+                        <div
+                            class="bg-accent/10 p-4 rounded-full mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300">
+                            <i class="fas fa-calendar-check text-2xl text-accent group-hover:text-white"></i>
+                        </div>
+                        <span
+                            class="font-semibold text-primary group-hover:text-accent transition-colors duration-300">Hassle-Free
+                            Booking</span>
+                    </div>
+                </div>
+
+                <!-- Card 5 - Real-Time GPS Tracking -->
+                <div class="group relative">
+                    <div
+                        class="feature-card bg-white p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30 h-48 justify-center">
+                        <div
+                            class="bg-accent/10 p-4 rounded-full mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300">
+                            <i class="fas fa-map-marked-alt text-2xl text-accent group-hover:text-white"></i>
+                        </div>
+                        <span
+                            class="font-semibold text-primary group-hover:text-accent transition-colors duration-300">Real-Time
+                            GPS Tracking</span>
+                    </div>
+                </div>
+
+                <!-- Card 6 - Pan India Luxury Car Rental -->
+                <div class="group relative">
+                    <div
+                        class="feature-card bg-white p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30 h-48 justify-center">
+                        <div
+                            class="bg-accent/10 p-4 rounded-full mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300">
+                            <i class="fas fa-map text-2xl text-accent group-hover:text-white"></i>
+                        </div>
+                        <span
+                            class="font-semibold text-primary group-hover:text-accent transition-colors duration-300">Pan
+                            India Luxury Car Rental</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Box with enhanced styling -->
+            <div class="mt-10 relative overflow-hidden group">
+                <div
+                    class="bg-gradient-to-r from-primary/5 to-accent/5 p-6 md:p-8 rounded-xl border-l-4 border-accent transform transition-all duration-300 group-hover:scale-[1.02] group-hover:shadow-lg">
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="bg-accent/20 p-3 rounded-full group-hover:bg-accent group-hover:text-white transition-all duration-300 flex-shrink-0">
+                            <i class="fas fa-info-circle text-accent group-hover:text-white text-xl"></i>
+                        </div>
+                        <p class="text-gray-700 italic leading-relaxed">
+                            <span class="font-semibold text-primary">Whether you're in Delhi, Gurugram, Noida, Mumbai,
+                                Pune, Bengaluru, Hyderabad, Chennai, Indore, Kolkata or any other major city across
+                                India,</span> Sea Hawk Travels is here to meet your luxury car rental needs. From
+                            corporate events to any other business travel, we've been serving clients with excellence
+                            for over 25 years, and we continue to do so with the same dedication and passion. <span
+                                class="font-bold text-primary">Let us redefine your travel experience—each time.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pan India Luxury Car Rental Services -->
+        <section class="mb-20 py-8" style="background-color: #99ACB9;">
+            <h2 class="text-3xl md:text-3xl font-bold text-primary mb-4 text-center">Pan India Luxury Car Rental
+                Services</h2>
+            <p class="text-white text-center max-w-7xl mb-10 text-lg">Sea Hawk Travels takes pride in offering luxury
+                car rental services
+                in India's key cities. Whether you're in Delhi, Gurugram, Noida, Mumbai, Pune, Bengaluru, Hyderabad,
+                Chennai, Indore or Kolkata; our services guarantee sophistication, safety and reliability during the
+                high-end corporate and business-related travels.</p>
+
+            <!-- Cities Grid - 3 cards per row -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Delhi NCR Flip Card -->
+                <div class="group perspective h-80 p-4">
+                    <div class="relative preserve-3d group-hover:rotate-y-180 duration-700 w-full h-full">
+                        <!-- Front of card -->
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-white p-6 rounded-xl shadow border border-gray-100">
+                            <div class="flex flex-col h-full">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="text-xl font-bold text-primary"><i
+                                            class="fas fa-map-pin text-accent mr-2"></i>Delhi NCR</h3>
+                                    <i class="fas fa-car text-4xl text-accent opacity-20"></i>
+                                </div>
+                                <p class="text-gray-600 text-sm flex-grow">Premium luxury car rental services in Delhi
+                                    NCR, covering New Delhi, Gurgaon, and Noida.</p>
+                                <div class="mt-4 text-center">
+                                    <span class="text-accent font-semibold text-sm">Hover to Explore <i
+                                            class="fas fa-arrow-right ml-1"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Back of card -->
+                        <div
+                            class="absolute backface-hidden w-full h-full p-6 rounded-xl shadow rotate-y-180 text-white">
+                            <div class="flex flex-col h-full">
+                                <h3 class="text-xl font-bold mb-3">Luxury Car Rental in Delhi NCR</h3>
+                                <p class="text-sm text-white/90 flex-grow">Sea Hawk Travels offers premium luxury car
+                                    rental services in Delhi NCR. Enjoy smooth, safe mobility solutions designed to
+                                    align perfectly with your business needs.</p>
+                                <a href="#"
+                                    class="bg-white text-primary px-4 py-2 rounded-lg font-semibold text-sm inline-flex items-center justify-center gap-2 hover:gap-3 transition-all mt-4">
+                                    Read More <i class="fas fa-chevron-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mumbai Flip Card -->
+                <div class="group perspective h-80 p-4">
+                    <div class="relative preserve-3d group-hover:rotate-y-180 duration-700 w-full h-full">
+                        <!-- Front of card -->
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-white p-6 rounded-xl shadow border border-gray-100">
+                            <div class="flex flex-col h-full">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="text-xl font-bold text-primary"><i
+                                            class="fas fa-map-pin text-accent mr-2"></i>Mumbai</h3>
+                                    <i class="fas fa-car text-4xl text-accent opacity-20"></i>
+                                </div>
+                                <p class="text-gray-600 text-sm flex-grow">Elevate your travel experience with luxury
+                                    car rental services in Mumbai.</p>
+                                <div class="mt-4 text-center">
+                                    <span class="text-accent font-semibold text-sm">Hover to Explore <i
+                                            class="fas fa-arrow-right ml-1"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Back of card -->
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-gradient-to-br from-primary to-accent p-6 rounded-xl shadow rotate-y-180 text-white">
+                            <div class="flex flex-col h-full">
+                                <h3 class="text-xl font-bold mb-3">Luxury Car Rental in Mumbai</h3>
+                                <p class="text-sm text-white/90 flex-grow">Experience punctuality, comfort, and
+                                    sophistication with Sea Hawk Travels' luxury car rental services in Mumbai, ensuring
+                                    hassle-free journeys.</p>
+                                <a href="#"
+                                    class="bg-white text-primary px-4 py-2 rounded-lg font-semibold text-sm inline-flex items-center justify-center gap-2 hover:gap-3 transition-all mt-4">
+                                    Read More <i class="fas fa-chevron-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pune Flip Card -->
+                <div class="group perspective h-80 p-4">
+                    <div class="relative preserve-3d group-hover:rotate-y-180 duration-700 w-full h-full">
+                        <!-- Front of card -->
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-white p-6 rounded-xl shadow border border-gray-100">
+                            <div class="flex flex-col h-full">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="text-xl font-bold text-primary"><i
+                                            class="fas fa-map-pin text-accent mr-2"></i>Pune</h3>
+                                    <i class="fas fa-car text-4xl text-accent opacity-20"></i>
+                                </div>
+                                <p class="text-gray-600 text-sm flex-grow">Reliable luxury car rental services in Pune
+                                    offering timely and comfortable corporate rides.</p>
+                                <div class="mt-4 text-center">
+                                    <span class="text-accent font-semibold text-sm">Hover to Explore <i
+                                            class="fas fa-arrow-right ml-1"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Back of card -->
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-gradient-to-br from-primary to-accent p-6 rounded-xl shadow rotate-y-180 text-white">
+                            <div class="flex flex-col h-full">
+                                <h3 class="text-xl font-bold mb-3">Luxury Car Rental in Pune</h3>
+                                <p class="text-sm text-white/90 flex-grow">Sea Hawk Travels brings reliable luxury car
+                                    rental services in Pune, offering timely and comfortable corporate rides that
+                                    enhance your travel experience.</p>
+                                <a href="#"
+                                    class="bg-white text-primary px-4 py-2 rounded-lg font-semibold text-sm inline-flex items-center justify-center gap-2 hover:gap-3 transition-all mt-4">
+                                    Read More <i class="fas fa-chevron-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bangalore Flip Card -->
+                <div class="group perspective h-80 p-4">
+                    <div class="relative preserve-3d group-hover:rotate-y-180 duration-700 w-full h-full">
+                        <!-- Front of card -->
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-white p-6 rounded-xl shadow border border-gray-100">
+                            <div class="flex flex-col h-full">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="text-xl font-bold text-primary"><i
+                                            class="fas fa-map-pin text-accent mr-2"></i>Bangalore</h3>
+                                    <i class="fas fa-car text-4xl text-accent opacity-20"></i>
+                                </div>
+                                <p class="text-gray-600 text-sm flex-grow">Seamless luxury car rental services in
+                                    Bangalore with experienced drivers.</p>
+                                <div class="mt-4 text-center">
+                                    <span class="text-accent font-semibold text-sm">Hover to Explore <i
+                                            class="fas fa-arrow-right ml-1"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Back of card -->
+                        <div class="absolute backface-hidden w-full h-full p-6 rounded-xl shadow rotate-y-180 text-white"
+                            style="background-color: #32557D;">
+                            <div class="flex flex-col h-full">
+                                <h3 class="text-xl font-bold mb-3">Luxury Car Rental in Bangalore</h3>
+                                <p class="text-sm text-white/90 flex-grow">Sea Hawk Travels delivers seamless luxury car
+                                    rental services in Bangalore with experienced drivers and a premium fleet for
+                                    comfortable journeys.</p>
+                                <a href="#"
+                                    class="bg-white text-primary px-4 py-2 rounded-lg font-semibold text-sm inline-flex items-center justify-center gap-2 hover:gap-3 transition-all mt-4">
+                                    Read More <i class="fas fa-chevron-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hyderabad Flip Card -->
+                <div class="group perspective h-80 p-4">
+                    <div class="relative preserve-3d group-hover:rotate-y-180 duration-700 w-full h-full">
+                        <!-- Front of card -->
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-white p-6 rounded-xl shadow border border-gray-100">
+                            <div class="flex flex-col h-full">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="text-xl font-bold text-primary"><i
+                                            class="fas fa-map-pin text-accent mr-2"></i>Hyderabad</h3>
+                                    <i class="fas fa-car text-4xl text-accent opacity-20"></i>
+                                </div>
+                                <p class="text-gray-600 text-sm flex-grow">Simplify your travel with hassle-free,
+                                    professional transportation.</p>
+                                <div class="mt-4 text-center">
+                                    <span class="text-accent font-semibold text-sm">Hover to Explore <i
+                                            class="fas fa-arrow-right ml-1"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Back of card -->
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-gradient-to-br from-primary to-accent p-6 rounded-xl shadow rotate-y-180 text-white">
+                            <div class="flex flex-col h-full">
+                                <h3 class="text-xl font-bold mb-3">Luxury Car Rental in Hyderabad</h3>
+                                <p class="text-sm text-white/90 flex-grow">Enjoy hassle-free, professional
+                                    transportation with well-maintained premium vehicles designed for comfort and
+                                    reliability during business meetings.</p>
+                                <a href="#"
+                                    class="bg-white text-primary px-4 py-2 rounded-lg font-semibold text-sm inline-flex items-center justify-center gap-2 hover:gap-3 transition-all mt-4">
+                                    Read More <i class="fas fa-chevron-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chennai Flip Card -->
+                <div class="group perspective h-80 p-4">
+                    <div class="relative preserve-3d group-hover:rotate-y-180 duration-700 w-full h-full">
+                        <!-- Front of card -->
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-white p-6 rounded-xl shadow border border-gray-100">
+                            <div class="flex flex-col h-full">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="text-xl font-bold text-primary"><i
+                                            class="fas fa-map-pin text-accent mr-2"></i>Chennai</h3>
+                                    <i class="fas fa-car text-4xl text-accent opacity-20"></i>
+                                </div>
+                                <p class="text-gray-600 text-sm flex-grow">Personalized luxury car rental services in
+                                    Chennai.</p>
+                                <div class="mt-4 text-center">
+                                    <span class="text-accent font-semibold text-sm">Hover to Explore <i
+                                            class="fas fa-arrow-right ml-1"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Back of card -->
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-gradient-to-br from-primary to-accent p-6 rounded-xl shadow rotate-y-180 text-white">
+                            <div class="flex flex-col h-full">
+                                <h3 class="text-xl font-bold mb-3">Luxury Car Rental in Chennai</h3>
+                                <p class="text-sm text-white/90 flex-grow">Sea Hawk Travels offers personalized luxury
+                                    car rental services in Chennai, providing timely, flexible, and premium transport
+                                    options.</p>
+                                <a href="#"
+                                    class="bg-white text-primary px-4 py-2 rounded-lg font-semibold text-sm inline-flex items-center justify-center gap-2 hover:gap-3 transition-all mt-4">
+                                    Read More <i class="fas fa-chevron-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Indore Flip Card -->
+                <div class="group perspective h-80 p-4">
+                    <div class="relative preserve-3d group-hover:rotate-y-180 duration-700 w-full h-full">
+                        <!-- Front of card -->
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-white p-6 rounded-xl shadow border border-gray-100">
+                            <div class="flex flex-col h-full">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="text-xl font-bold text-primary"><i
+                                            class="fas fa-map-pin text-accent mr-2"></i>Indore</h3>
+                                    <i class="fas fa-car text-4xl text-accent opacity-20"></i>
+                                </div>
+                                <p class="text-gray-600 text-sm flex-grow">Dependable luxury car rental services in
+                                    Indore.</p>
+                                <div class="mt-4 text-center">
+                                    <span class="text-accent font-semibold text-sm">Hover to Explore <i
+                                            class="fas fa-arrow-right ml-1"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Back of card -->
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-gradient-to-br from-primary to-accent p-6 rounded-xl shadow rotate-y-180 text-white">
+                            <div class="flex flex-col h-full">
+                                <h3 class="text-xl font-bold mb-3">Luxury Car Rental in Indore</h3>
+                                <p class="text-sm text-white/90 flex-grow">Sea Hawk Travels delivers dependable luxury
+                                    car rental services in Indore, ensuring smooth and stylish transportation in India's
+                                    cleanest business destination.</p>
+                                <a href="#"
+                                    class="bg-white text-primary px-4 py-2 rounded-lg font-semibold text-sm inline-flex items-center justify-center gap-2 hover:gap-3 transition-all mt-4">
+                                    Read More <i class="fas fa-chevron-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolkata Flip Card -->
+                <div class="group perspective h-80 p-4">
+                    <div class="relative preserve-3d group-hover:rotate-y-180 duration-700 w-full h-full">
+                        <!-- Front of card -->
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-white p-6 rounded-xl shadow border border-gray-100">
+                            <div class="flex flex-col h-full">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="text-xl font-bold text-primary"><i
+                                            class="fas fa-map-pin text-accent mr-2"></i>Kolkata</h3>
+                                    <i class="fas fa-car text-4xl text-accent opacity-20"></i>
+                                </div>
+                                <p class="text-gray-600 text-sm flex-grow">Experience the perfect blend of tradition and
+                                    modernity.</p>
+                                <div class="mt-4 text-center">
+                                    <span class="text-accent font-semibold text-sm">Hover to Explore <i
+                                            class="fas fa-arrow-right ml-1"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Back of card -->
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-gradient-to-br from-primary to-accent p-6 rounded-xl shadow rotate-y-180 text-white">
+                            <div class="flex flex-col h-full">
+                                <h3 class="text-xl font-bold mb-3">Luxury Car Rental in Kolkata</h3>
+                                <p class="text-sm text-white/90 flex-grow">Experience efficient, sophisticated business
+                                    travel solutions with Sea Hawk Travels in the culturally rich 'City of Joy'.</p>
+                                <a href="#"
+                                    class="bg-white text-primary px-4 py-2 rounded-lg font-semibold text-sm inline-flex items-center justify-center gap-2 hover:gap-3 transition-all mt-4">
+                                    Read More <i class="fas fa-chevron-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="mb-20">
+            <h2 class="text-3xl md:text-3xl font-bold text-primary mb-8">Luxury Car Rental FAQs</h2>
+            <div class="bg-white rounded-2xl divide-y divide-gray-200 border border-gray-200">
+                <!-- FAQ 1 -->
+                <div class="p-5" style="background-color: #EEF0EE;">
+                    <button
+                        class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-lg"
+                        data-faq="1">
+                        <span>What luxury car brands are available in your fleet?</span>
+                        <i class="fas fa-plus-circle text-2xl text-accent"></i>
+                    </button>
+                    <div class="faq-content text-gray-600 mt-2" id="faq1">
+                        <p>Our premium fleet features renowned brands such as Audi, BMW, Mercedes-Benz, Jaguar, and
+                            more, offering a wide selection of sedans and SUVs to suit your needs.</p>
+                    </div>
+                </div>
+                <!-- FAQ 2 -->
+                <div class="p-5" style="background-color: #EEF0EE;">
+                    <button
+                        class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-lg"
+                        data-faq="2">
+                        <span>Do you provide chauffeurs with the luxury cars?</span>
+                        <i class="fas fa-plus-circle text-2xl text-accent"></i>
+                    </button>
+                    <div class="faq-content text-gray-600 mt-2" id="faq2">
+                        <p>Yes, all our luxury car rentals include professional, trained chauffeurs to ensure a seamless
+                            and comfortable travel experience.</p>
+                    </div>
+                </div>
+                <!-- FAQ 3 -->
+                <div class="p-5" style="background-color: #EEF0EE;">
+                    <button
+                        class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-lg"
+                        data-faq="3">
+                        <span>Can I rent a luxury car for a special event or corporate meeting?</span>
+                        <i class="fas fa-plus-circle text-2xl text-accent"></i>
+                    </button>
+                    <div class="faq-content text-gray-600 mt-2" id="faq3">
+                        <p>Absolutely! We offer flexible rental solutions for VIP events, corporate meetings, and other
+                            special occasions to make your experience exceptional.</p>
+                    </div>
+                </div>
+                <!-- FAQ 4 -->
+                <div class="p-5" style="background-color: #EEF0EE;">
+                    <button
+                        class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-lg"
+                        data-faq="4">
+                        <span>Do you offer both short-term and long-term rental options?</span>
+                        <i class="fas fa-plus-circle text-2xl text-accent"></i>
+                    </button>
+                    <div class="faq-content text-gray-600 mt-2" id="faq4">
+                        <p>Yes, we do! Our flexible rental plans cater to both short-term needs, such as airport
+                            transfers, meetings, and events, as well as long-term commitments for regular executive
+                            transportation. We tailor our services to suit the unique requirements and budgets of
+                            businesses, ensuring a seamless and luxurious travel experience.</p>
+                    </div>
+                </div>
+                <!-- FAQ 5 -->
+                <div class="p-5" style="background-color: #EEF0EE;">
+                    <button
+                        class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-lg"
+                        data-faq="5">
+                        <span>Which cities in India do you serve?</span>
+                        <i class="fas fa-plus-circle text-2xl text-accent"></i>
+                    </button>
+                    <div class="faq-content text-gray-600 mt-2" id="faq5">
+                        <p>We provide luxury car rental services across major cities in India, including Delhi NCR,
+                            Mumbai, Pune, Bangalore, Hyderabad, Chennai, Indore and Kolkata.</p>
+                    </div>
+                </div>
+                <!-- FAQ 6 -->
+                <div class="p-5" style="background-color: #EEF0EE;">
+                    <button
+                        class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-lg"
+                        data-faq="6">
+                        <span>How can I book a luxury car?</span>
+                        <i class="fas fa-plus-circle text-2xl text-accent"></i>
+                    </button>
+                    <div class="faq-content text-gray-600 mt-2" id="faq6">
+                        <p>Contact us through our website contact form or by reaching out via our corporate enquiry
+                            number: <strong>+91-9999-644-907</strong> or email id:
+                            <strong>info@seahawktravels.in</strong>. Our team will be happy to assist you.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Banner with Contact Form -->
+        <section class="bg-primary text-white p-8 md:p-12 rounded-3xl mb-12"
+            style="background: linear-gradient(105deg, #1e3a5f 0%, #2d4b75 100%);">
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <!-- Left Content -->
+                <div class="text-center lg:text-left">
+                    <h3 class="text-3xl md:text-4xl font-bold mb-4">Experience Luxury Travel Today</h3>
+                    <p class="text-lg text-gray-200 max-w-2xl lg:max-w-none mx-auto lg:mx-0 mb-6">Contact us for a
+                        customized quote and elevate your journey with our premium fleet.</p>
+
+                    <!-- Contact Info -->
+                    <div
+                        class="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="tel:+919999644907"
+                            class="inline-flex items-center justify-center gap-2 bg-accent text-primary px-6 py-3 rounded-full font-semibold hover:shadow-lg transition-all">
+                            <i class="fas fa-phone-alt"></i> +91-9999-644-907
+                        </a>
+                        <a href="mailto:info@seahawktravels.in"
+                            class="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-sm border border-white/30 text-white px-6 py-3 rounded-full font-semibold hover:bg-white/20 transition-all">
+                            <i class="fas fa-envelope"></i> info@seahawktravels.in
+                        </a>
+                    </div>
+
+                   
+                </div>
+
+                <!-- Right Content - Contact Form -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+                    <h4 class="text-2xl font-bold mb-4">Get a Free Quote</h4>
+
+                    <form id="contactForm" class="space-y-4" onsubmit="handleSubmit(event)">
+                        <!-- Name Field -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-1 text-gray-200">First Name</label>
+                                <input type="text" id="firstName" name="firstName" required
+                                    class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all"
+                                    placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1 text-gray-200">Last Name</label>
+                                <input type="text" id="lastName" name="lastName" required
+                                    class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all"
+                                    placeholder="Doe">
+                            </div>
+                        </div>
+
+                        <!-- Email Field -->
+                        <div>
+                            <label class="block text-sm font-medium mb-1 text-gray-200">Email Address</label>
+                            <input type="email" id="email" name="email" required
+                                class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all"
+                                placeholder="john.doe@example.com">
+                        </div>
+
+                        <!-- Phone Field -->
+                        <div>
+                            <label class="block text-sm font-medium mb-1 text-gray-200">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required
+                                class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all"
+                                placeholder="+91 98765 43210">
+                        </div>
+
+                        <!-- Service Type Dropdown -->
+                        <div>
+                            <label class="block text-sm font-medium mb-1 text-gray-200">Service Required</label>
+                            <select id="service" name="service" required
+                                class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/20 text-white focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all">
+                                <option value="" disabled selected class="bg-primary">Select a service</option>
+                                <option value="luxury-car" class="bg-primary">Luxury Car Rental</option>
+                                <option value="corporate" class="bg-primary">Corporate Travel</option>
+                                <option value="airport" class="bg-primary">Airport Transfer</option>
+                                <option value="wedding" class="bg-primary">Wedding Fleet</option>
+                                <option value="tour" class="bg-primary">Tour Package</option>
+                            </select>
+                        </div>
+
+                        <!-- City Dropdown -->
+                        <div>
+                            <label class="block text-sm font-medium mb-1 text-gray-200">City</label>
+                            <select id="city" name="city" required
+                                class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/20 text-white focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all">
+                                <option value="" disabled selected class="bg-primary">Select your city</option>
+                                <option value="delhi" class="bg-primary">Delhi NCR</option>
+                                <option value="mumbai" class="bg-primary">Mumbai</option>
+                                <option value="bangalore" class="bg-primary">Bangalore</option>
+                                <option value="hyderabad" class="bg-primary">Hyderabad</option>
+                                <option value="chennai" class="bg-primary">Chennai</option>
+                                <option value="pune" class="bg-primary">Pune</option>
+                                <option value="kolkata" class="bg-primary">Kolkata</option>
+                                <option value="indore" class="bg-primary">Indore</option>
+                            </select>
+                        </div>
+
+                        <!-- Message Field -->
+                        <div>
+                            <label class="block text-sm font-medium mb-1 text-gray-200">Message (Optional)</label>
+                            <textarea id="message" name="message" rows="3"
+                                class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all"
+                                placeholder="Tell us about your requirements..."></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" id="submitBtn" style="background-color: #EEF0EE;"
+                            class="w-full text-primary font-bold py-3 px-6 rounded-lg hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 text-lg">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Request Callback</span>
+                        </button>
+
+                        <!-- Success Message (Hidden by default) -->
+                        <div id="successMessage"
+                            class="hidden bg-green-500/20 border border-green-500 text-green-100 p-3 rounded-lg text-center mt-4">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            Thank you! We'll contact you shortly.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Placeholder -->
+    <div id="footer"></div>
+
+    <!-- Component Loader Script -->
+    <script src="/js/include.js"></script>
+
+    <!-- FAQ Accordion Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const faqToggles = document.querySelectorAll('.faq-toggle');
+            faqToggles.forEach(toggle => {
+                toggle.addEventListener('click', function () {
+                    const content = this.nextElementSibling;
+                    const icon = this.querySelector('i');
+
+                    // Close others
+                    faqToggles.forEach(otherToggle => {
+                        if (otherToggle !== toggle) {
+                            otherToggle.nextElementSibling.classList.remove('open');
+                            otherToggle.classList.remove('open');
+                            const otherIcon = otherToggle.querySelector('i');
+                            if (otherIcon) {
+                                otherIcon.classList.remove('fa-minus-circle');
+                                otherIcon.classList.add('fa-plus-circle');
+                            }
+                        }
+                    });
+
+                    // Toggle current
+                    content.classList.toggle('open');
+                    this.classList.toggle('open');
+
+                    if (content.classList.contains('open')) {
+                        icon.classList.remove('fa-plus-circle');
+                        icon.classList.add('fa-minus-circle');
+                    } else {
+                        icon.classList.remove('fa-minus-circle');
+                        icon.classList.add('fa-plus-circle');
+                    }
+                });
+            });
+        });
+    </script>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+
+            // Get form data
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                service: document.getElementById('service').value,
+                city: document.getElementById('city').value,
+                message: document.getElementById('message').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // Log form data (for testing)
+            console.log('Form submitted:', formData);
+
+            // Show loading state
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+
+            // Simulate API call (replace with actual API endpoint)
+            setTimeout(() => {
+                // Hide loading state
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+
+                // Show success message
+                const successMsg = document.getElementById('successMessage');
+                successMsg.classList.remove('hidden');
+
+                // Reset form
+                document.getElementById('contactForm').reset();
+
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMsg.classList.add('hidden');
+                }, 5000);
+
+                // Here you would typically send the data to your backend
+                // fetch('your-api-endpoint', {
+                //     method: 'POST',
+                //     headers: {
+                //         'Content-Type': 'application/json',
+                //     },
+                //     body: JSON.stringify(formData)
+                // })
+                // .then(response => response.json())
+                // .then(data => {
+                //     console.log('Success:', data);
+                // })
+                // .catch(error => {
+                //     console.error('Error:', error);
+                // });
+            }, 1500);
+        }
+
+        // Optional: Add phone number validation
+        document.getElementById('phone').addEventListener('input', function (e) {
+            this.value = this.value.replace(/[^0-9+]/g, '');
+        });
+    </script>
+
+</body>
+
+</html>

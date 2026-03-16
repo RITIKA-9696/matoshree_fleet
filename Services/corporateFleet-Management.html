@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Fleet Management | Sea Hawk Travels</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        .text-primary {
+            color: #1e3a5f;
+            /* Deep navy */
+        }
+
+        .bg-primary {
+            background-color: #1e3a5f;
+        }
+
+        .text-accent {
+            color: #fbbf24;
+            /* Amber/gold */
+        }
+
+        .border-accent {
+            border-color: #fbbf24;
+        }
+
+        .bg-accent-soft {
+            background-color: #fef3c7;
+        }
+
+        /* Custom card hover effect */
+        .feature-card {
+            transition: all 0.2s ease-in-out;
+            border-left: 4px solid transparent;
+        }
+
+        .feature-card:hover {
+            border-left-color: #fbbf24;
+            transform: translateX(6px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* City card styles */
+        .city-card {
+            transition: all 0.2s;
+        }
+
+        .city-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(30, 58, 95, 0.1);
+        }
+
+        /* FAQ accordion */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .faq-content.open {
+            max-height: 200px;
+        }
+
+        .faq-toggle i {
+            transition: transform 0.2s;
+        }
+
+        .faq-toggle.open i {
+            transform: rotate(45deg);
+            color: #fbbf24;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            perspective: 1500px;
+            height: 280px;
+            /* Slightly taller to accommodate icons */
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 0.75rem;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .flip-card-front {
+            background: white;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d4b75 100%);
+            color: white;
+            transform: rotateY(180deg);
+            border: 1px solid #1e3a5f;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Custom scrollbar styling */
+        .flip-card-front::-webkit-scrollbar,
+        .flip-card-back::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .flip-card-front::-webkit-scrollbar-track,
+        .flip-card-back::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .flip-card-front::-webkit-scrollbar-thumb,
+        .flip-card-back::-webkit-scrollbar-thumb {
+            background: #d4a02b;
+            border-radius: 4px;
+        }
+
+        .flip-card-front::-webkit-scrollbar-thumb:hover,
+        .flip-card-back::-webkit-scrollbar-thumb:hover {
+            background: #b8861c;
+        }
+
+        /* Hover hint animation */
+        .flip-hint {
+            opacity: 0.7;
+            transition: all 0.3s;
+            margin-top: 0.5rem;
+        }
+
+        .flip-card:hover .flip-hint {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        /* Icon container styling */
+        .bg-accent\/10 {
+            transition: all 0.3s;
+        }
+
+        .flip-card-front:hover .bg-accent\/10 {
+            transform: scale(1.1);
+        }
+
+        /* Back content styling */
+        .flip-card-back p.text-gray-200 {
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .flip-card-back a {
+            transition: all 0.3s;
+            margin-top: 0.5rem;
+        }
+
+        .flip-card-back a:hover {
+            transform: translateX(5px);
+        }
+    </style>
+
+    <style>
+        * {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1280px;
+        }
+
+        /* Demo overlay styles (critical - must be in main CSS) */
+        .demo-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(3px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .demo-overlay.show {
+            display: flex !important;
+            opacity: 1 !important;
+        }
+
+        .demo-modal {
+            background: white;
+            max-width: 450px;
+            width: 90%;
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px black;
+            transform: scale(0.95);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            /* Reduced height - make it more compact */
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        /* Make the form more compact */
+        .demo-modal .p-8 {
+            padding: 1.5rem !important;
+        }
+
+        .demo-modal h3 {
+            font-size: 1.5rem !important;
+            margin-bottom: 0.25rem !important;
+        }
+
+        .demo-modal p.text-sm {
+            margin-bottom: 1rem !important;
+        }
+
+        .demo-modal .space-y-5 {
+            gap: 0.75rem !important;
+        }
+
+        .demo-modal .space-y-5>div {
+            margin-bottom: 0.5rem !important;
+        }
+
+        .demo-modal input,
+        .demo-modal select {
+            padding-top: 0.5rem !important;
+            padding-bottom: 0.5rem !important;
+        }
+
+        .demo-overlay.show .demo-modal {
+            transform: scale(1);
+        }
+
+        /* Header scroll effect */
+        .header-scrolled {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Rotate utility */
+        .rotate-180 {
+            transform: rotate(180deg);
+        }
+
+        /* Optional: make the form scrollable if content is too tall */
+        .demo-modal form {
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        /* Style the scrollbar for better appearance */
+        .demo-modal form::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .demo-modal form::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .demo-modal form::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 4px;
+        }
+
+        .demo-modal form::-webkit-scrollbar-thumb:hover {
+            background: #a0aec0;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 transition-colors duration-300">
+
+    <!-- Header Placeholder (will be loaded by component loader) -->
+    <div id="header"></div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+
+        <!-- Hero Section with Background Image -->
+        <section class="relative h-[500px] md:h-[600px] flex items-center justify-center overflow-hidden mb-16">
+            <!-- Background Image -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1464219789935-c2d9d9aba644?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+                    alt="Fleet of corporate cars" class="w-full h-full object-cover">
+                <!-- Dark Overlay -->
+                <div class="absolute inset-0 bg-black/60"></div>
+            </div>
+
+
+
+            <!-- Content -->
+            <div class="relative z-10 text-center px-4 max-w-7xl mx-auto">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight drop-shadow-lg">
+                    24/7 CORPORATE FLEET MANAGEMENT SERVICES <br class="hidden md:block">ACROSS INDIA
+                </h1>
+                <div class="w-28 h-1.5 bg-accent mx-auto my-8 rounded-full"></div>
+                <p class="text-lg md:text-xl text-gray-200 max-w-4xl mx-auto drop-shadow">
+                    Want to optimize your fleet operations? Look no further; Sea Hawk Travels is your perfect partner
+                    for all your corporate fleet management needs!
+                </p>
+
+            </div>
+        </section>
+
+        <!-- Intro Description with Image Card - Large Prominent Badge -->
+        <section class="mb-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <!-- Left side - Image Card with Badge Overlay -->
+                <div class="relative group">
+                    <div class="bg-white rounded-3xl shadow-xl overflow-hidden border-l-8 border-accent">
+                        <div class="relative h-[400px]">
+                            <img src="/assets/employee-transport.jpg" alt="Corporate Fleet Management"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+
+                            <!-- Dark Gradient Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent">
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right side - Information -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border-l-8 border-accent text-gray-700">
+                    <p class="text-lg">
+                        As a leading corporate fleet management and vehicle leasing company in India, Sea Hawk Travels
+                        provides
+                        high-end, technology-driven fleet management solutions tailored to meet your business's specific
+                        requirements.
+                    </p>
+                    <p class="mt-4">
+                        Our corporate fleet and vehicle management services are managed by a team of experts dedicated
+                        to
+                        providing car rental solutions that enhance productivity, reduce operational overheads, and
+                        maintain the
+                        highest standards of safety and compliance.
+                    </p>
+                    <p class="text-lg font-medium mt-6 flex items-center gap-2 text-primary">
+                        <i class="fas fa-handshake text-accent"></i> Partner with Sea Hawk Travels for expert solutions
+                        tailored to your business needs.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="mb-20">
+            <h2 class="text-3xl md:text-3xl font-bold text-primary mb-4 pl-5 text-center">Why Choose Sea
+                Hawk for Corporate Fleet Management?</h2>
+            <!-- <p class="text-lg text-gray-600 mb-8 max-w-4xl text-center">Sea Hawk Travels is a trusted name in corporate fleet
+        management, offering unparalleled solutions to meet the dynamic needs of businesses. Here's what sets us
+        apart:</p> -->
+
+            <!-- Features Grid - 3 cards per row with increased height and centered content -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div
+                    class="feature-card bg-white p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center justify-center text-center h-48 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30">
+                    <div class="bg-accent/10 p-4 rounded-full mb-4">
+                        <i class="fas fa-file-signature text-3xl text-accent"></i>
+                    </div>
+                    <span class="font-semibold text-primary text-lg">Tailored Corporate Vehicle Leasing Service</span>
+                </div>
+
+                <!-- Card 2 -->
+                <div
+                    class="feature-card bg-white p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center justify-center text-center h-48 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30">
+                    <div class="bg-accent/10 p-4 rounded-full mb-4">
+                        <i class="fas fa-user-tie text-3xl text-accent"></i>
+                    </div>
+                    <span class="font-semibold text-primary text-lg">Chauffeur-Driven Fleets</span>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="feature-card bg-white p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center justify-center text-center h-48 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30">
+                    <div class="bg-accent/10 p-4 rounded-full mb-4">
+                        <i class="fas fa-headset text-3xl text-accent"></i>
+                    </div>
+                    <span class="font-semibold text-primary text-lg">24/7 Control Room Support</span>
+                </div>
+
+                <!-- Card 4 -->
+                <div
+                    class="feature-card bg-white p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center justify-center text-center h-48 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30">
+                    <div class="bg-accent/10 p-4 rounded-full mb-4">
+                        <i class="fas fa-chart-line text-3xl text-accent"></i>
+                    </div>
+                    <span class="font-semibold text-primary text-lg">Cost Control and Effective Management</span>
+                </div>
+
+                <!-- Card 5 -->
+                <div
+                    class="feature-card bg-white p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center justify-center text-center h-48 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30">
+                    <div class="bg-accent/10 p-4 rounded-full mb-4">
+                        <i class="fas fa-id-card text-3xl text-accent"></i>
+                    </div>
+                    <span class="font-semibold text-primary text-lg">Well-Trained Drivers</span>
+                </div>
+
+                <!-- Card 6 -->
+                <div
+                    class="feature-card bg-white p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center justify-center text-center h-48 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30">
+                    <div class="bg-accent/10 p-4 rounded-full mb-4">
+                        <i class="fas fa-map-marked-alt text-3xl text-accent"></i>
+                    </div>
+                    <span class="font-semibold text-primary text-lg">Nation-wide Fleet Management for Corporates</span>
+                </div>
+            </div>
+
+            <!-- Info Box -->
+            <div class="mt-10 relative overflow-hidden">
+                <div class="bg-gradient-to-r from-primary/5 to-accent/5 p-6 rounded-xl border-l-4 border-accent">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-accent/20 p-2 rounded-full">
+                            <i class="fas fa-info-circle text-accent text-xl"></i>
+                        </div>
+                        <p class="text-gray-700 italic">
+                            Our commitment to excellence is evident in our rigorous vehicle maintenance protocols,
+                            experienced team, and stringent safety measures. By partnering with Sea Hawk Travels,
+                            businesses gain a trusted fleet management provider that enables them to focus on their core
+                            operations while we expertly manage their daily employee transportation needs with precision
+                            and care.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pan India Solutions Section -->
+        <section class="mb-20 py-12 rounded-lg" style="background-color: #99ACB9;">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-3xl font-bold text-primary mb-4 text-center mt-8">Pan India Corporate Fleet
+                    Management Solutions</h2>
+                <p class="text-gray-600 mb-10 text-md text-center max-w-6xl mx-auto">Sea Hawk Travels offers
+                    comprehensive corporate fleet management
+                    services across Delhi, Gurugram, Noida, Mumbai, Pune, Bengaluru, Hyderabad, Chennai, Indore,
+                    Kolkata.
+                    Combining reliability, advanced technology, and personalized services, we ensure your business
+                    operations run smoothly with seamless employee and client mobility.</p>
+
+                <!-- Cities Grid with Flip Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Delhi NCR Flip Card -->
+                    <div class="flip-card h-64">
+                        <div class="flip-card-inner">
+                            <!-- Front -->
+                            <div class="flip-card-front bg-white p-6 rounded-xl shadow border border-gray-100">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="bg-accent/10 p-3 rounded-full">
+                                        <i class="fas fa-map-marker-alt text-accent text-xl"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-primary">Delhi NCR</h3>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">Sea Hawk Travels delivers robust corporate fleet
+                                    management in
+                                    Delhi NCR, covering Delhi, Gurugram, and Noida. Experience seamless operations with
+                                    our
+                                    well-maintained fleets and reliable service tailored to your corporate needs.</p>
+                                <div class="flip-hint text-accent text-xs mt-2 flex items-center gap-1">
+                                    <i class="fas fa-sync-alt"></i> Hover to see additional info
+                                </div>
+                            </div>
+                            <!-- Back -->
+                            <div
+                                class="flip-card-back bg-primary text-white p-6 rounded-xl shadow border border-primary flex flex-col justify-center">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="bg-accent/20 p-2 rounded-full">
+                                        <i class="fas fa-info-circle text-accent text-xl"></i>
+                                    </div>
+                                    <h4 class="text-lg font-bold">Additional Info</h4>
+                                </div>
+                                <p class="text-sm text-gray-200 mb-4">✓ 500+ vehicles in fleet<br>✓ 24/7 dedicated
+                                    support<br>✓ Real-time GPS tracking<br>✓ Professional chauffeurs</p>
+                                <a href="#"
+                                    class="text-accent font-semibold text-sm inline-flex items-center gap-1 hover:gap-2 transition-all self-start">
+                                    View Details <i class="fas fa-chevron-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mumbai Flip Card -->
+                    <div class="flip-card h-64">
+                        <div class="flip-card-inner">
+                            <!-- Front -->
+                            <div class="flip-card-front bg-white p-6 rounded-xl shadow border border-gray-100">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="bg-accent/10 p-3 rounded-full">
+                                        <i class="fas fa-city text-accent text-xl"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-primary">Mumbai</h3>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">Optimize your business travel with Sea Hawk's
+                                    corporate fleet
+                                    management in Mumbai. Our timely and efficient solutions ensure seamless corporate
+                                    commutes
+                                    across the bustling city.</p>
+                                <div class="flip-hint text-accent text-xs mt-2 flex items-center gap-1">
+                                    <i class="fas fa-sync-alt"></i> Hover to see additional info
+                                </div>
+                            </div>
+                            <!-- Back -->
+                            <div
+                                class="flip-card-back bg-primary text-white p-6 rounded-xl shadow border border-primary flex flex-col justify-center">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="bg-accent/20 p-2 rounded-full">
+                                        <i class="fas fa-plane text-accent text-xl"></i>
+                                    </div>
+                                    <h4 class="text-lg font-bold">Services</h4>
+                                </div>
+                                <p class="text-sm text-gray-200 mb-4">✓ Airport transfers<br>✓ Corporate events<br>✓
+                                    Employee commute<br>✓ 24/7 control room</p>
+                                <a href="#"
+                                    class="text-accent font-semibold text-sm inline-flex items-center gap-1 hover:gap-2 transition-all self-start">
+                                    View Details <i class="fas fa-chevron-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pune Flip Card -->
+                    <div class="flip-card h-64">
+                        <div class="flip-card-inner">
+                            <!-- Front -->
+                            <div class="flip-card-front bg-white p-6 rounded-xl shadow border border-gray-100">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="bg-accent/10 p-3 rounded-full">
+                                        <i class="fas fa-building text-accent text-xl"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-primary">Pune</h3>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">Sea Hawk Travels streamlines fleet operations by
+                                    offering
+                                    reliable and customizable corporate fleet management solutions in Pune that enhance
+                                    workforce
+                                    efficiency in the vibrant city.</p>
+                                <div class="flip-hint text-accent text-xs mt-2 flex items-center gap-1">
+                                    <i class="fas fa-sync-alt"></i> Hover to see additional info
+                                </div>
+                            </div>
+                            <!-- Back -->
+                            <div
+                                class="flip-card-back bg-primary text-white p-6 rounded-xl shadow border border-primary flex flex-col justify-center">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="bg-accent/20 p-2 rounded-full">
+                                        <i class="fas fa-laptop text-accent text-xl"></i>
+                                    </div>
+                                    <h4 class="text-lg font-bold">IT Hub Special</h4>
+                                </div>
+                                <p class="text-sm text-gray-200 mb-4">✓ IT park special packages<br>✓ EV fleet
+                                    available<br>✓ Flexible billing<br>✓ Dedicated manager</p>
+                                <a href="#"
+                                    class="text-accent font-semibold text-sm inline-flex items-center gap-1 hover:gap-2 transition-all self-start">
+                                    View Details <i class="fas fa-chevron-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bengaluru Flip Card -->
+                    <div class="flip-card h-64">
+                        <div class="flip-card-inner">
+                            <!-- Front -->
+                            <div class="flip-card-front bg-white p-6 rounded-xl shadow border border-gray-100">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="bg-accent/10 p-3 rounded-full">
+                                        <i class="fas fa-microchip text-accent text-xl"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-primary">Bengaluru</h3>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">Sea Hawk Travels is one of the top corporate fleet
+                                    management
+                                    companies in Bangalore, offering timely and dependable transport solutions to keep
+                                    your team
+                                    productive in the dynamic tech hub.</p>
+                                <div class="flip-hint text-accent text-xs mt-2 flex items-center gap-1">
+                                    <i class="fas fa-sync-alt"></i> Hover to see additional info
+                                </div>
+                            </div>
+                            <!-- Back -->
+                            <div
+                                class="flip-card-back bg-primary text-white p-6 rounded-xl shadow border border-primary flex flex-col justify-center">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="bg-accent/20 p-2 rounded-full">
+                                        <i class="fas fa-code text-accent text-xl"></i>
+                                    </div>
+                                    <h4 class="text-lg font-bold">Tech Hub</h4>
+                                </div>
+                                <p class="text-sm text-gray-200 mb-4">✓ Tech company specialists<br>✓ Electric cabs<br>✓
+                                    Real-time tracking<br>✓ 24/7 support</p>
+                                <a href="#"
+                                    class="text-accent font-semibold text-sm inline-flex items-center gap-1 hover:gap-2 transition-all self-start">
+                                    View Details <i class="fas fa-chevron-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hyderabad Flip Card -->
+                    <div class="flip-card h-64">
+                        <div class="flip-card-inner">
+                            <!-- Front -->
+                            <div class="flip-card-front bg-white p-6 rounded-xl shadow border border-gray-100">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="bg-accent/10 p-3 rounded-full">
+                                        <i class="fas fa-flask text-accent text-xl"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-primary">Hyderabad</h3>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">Ensure smooth mobility with Sea Hawk Travels'
+                                    corporate fleet
+                                    management services in Hyderabad. From timely pickups to professional drivers, we
+                                    handle your
+                                    transportation needs with precision.</p>
+                                <div class="flip-hint text-accent text-xs mt-2 flex items-center gap-1">
+                                    <i class="fas fa-sync-alt"></i> Hover to see additional info
+                                </div>
+                            </div>
+                            <!-- Back -->
+                            <div
+                                class="flip-card-back bg-primary text-white p-6 rounded-xl shadow border border-primary flex flex-col justify-center">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="bg-accent/20 p-2 rounded-full">
+                                        <i class="fas fa-industry text-accent text-xl"></i>
+                                    </div>
+                                    <h4 class="text-lg font-bold">Pharma City</h4>
+                                </div>
+                                <p class="text-sm text-gray-200 mb-4">✓ Pharma city specialists<br>✓ Customized
+                                    billing<br>✓ Premium fleet<br>✓ Trained chauffeurs</p>
+                                <a href="#"
+                                    class="text-accent font-semibold text-sm inline-flex items-center gap-1 hover:gap-2 transition-all self-start">
+                                    View Details <i class="fas fa-chevron-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chennai Flip Card -->
+                    <div class="flip-card h-64">
+                        <div class="flip-card-inner">
+                            <!-- Front -->
+                            <div class="flip-card-front bg-white p-6 rounded-xl shadow border border-gray-100">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="bg-accent/10 p-3 rounded-full">
+                                        <i class="fas fa-umbrella-beach text-accent text-xl"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-primary">Chennai</h3>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">Sea Hawk Travels caters to your corporate fleet
+                                    management
+                                    solutions in Chennai with reliable and flexible transport solutions, perfectly
+                                    designed to align
+                                    with the fast-paced corporate landscape.</p>
+                                <div class="flip-hint text-accent text-xs mt-2 flex items-center gap-1">
+                                    <i class="fas fa-sync-alt"></i> Hover to see additional info
+                                </div>
+                            </div>
+                            <!-- Back -->
+                            <div
+                                class="flip-card-back bg-primary text-white p-6 rounded-xl shadow border border-primary flex flex-col justify-center">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="bg-accent/20 p-2 rounded-full">
+                                        <i class="fas fa-bus text-accent text-xl"></i>
+                                    </div>
+                                    <h4 class="text-lg font-bold">Services</h4>
+                                </div>
+                                <p class="text-sm text-gray-200 mb-4">✓ Coach services available<br>✓ Event
+                                    transportation<br>✓ 24/7 control room<br>✓ Premium sedans</p>
+                                <a href="#"
+                                    class="text-accent font-semibold text-sm inline-flex items-center gap-1 hover:gap-2 transition-all self-start">
+                                    View Details <i class="fas fa-chevron-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Indore Flip Card -->
+                    <div class="flip-card h-64">
+                        <div class="flip-card-inner">
+                            <!-- Front -->
+                            <div class="flip-card-front bg-white p-6 rounded-xl shadow border border-gray-100">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="bg-accent/10 p-3 rounded-full">
+                                        <i class="fas fa-chart-line text-accent text-xl"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-primary">Indore</h3>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">Simplify employee and client transportation with
+                                    Sea Hawk
+                                    Travels' trusted corporate fleet management solutions in Indore, ensuring efficiency
+                                    in one of
+                                    India's fastest-growing cities.</p>
+                                <div class="flip-hint text-accent text-xs mt-2 flex items-center gap-1">
+                                    <i class="fas fa-sync-alt"></i> Hover to see additional info
+                                </div>
+                            </div>
+                            <!-- Back -->
+                            <div
+                                class="flip-card-back bg-primary text-white p-6 rounded-xl shadow border border-primary flex flex-col justify-center">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="bg-accent/20 p-2 rounded-full">
+                                        <i class="fas fa-rocket text-accent text-xl"></i>
+                                    </div>
+                                    <h4 class="text-lg font-bold">Growing Hub</h4>
+                                </div>
+                                <p class="text-sm text-gray-200 mb-4">✓ Affordable long-term plans<br>✓ Real-time
+                                    tracking<br>✓ Flexible contracts<br>✓ Professional drivers</p>
+                                <a href="#"
+                                    class="text-accent font-semibold text-sm inline-flex items-center gap-1 hover:gap-2 transition-all self-start">
+                                    View Details <i class="fas fa-chevron-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolkata Flip Card -->
+                    <div class="flip-card h-64">
+                        <div class="flip-card-inner">
+                            <!-- Front -->
+                            <div class="flip-card-front bg-white p-6 rounded-xl shadow border border-gray-100">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="bg-accent/10 p-3 rounded-full">
+                                        <i class="fas fa-landmark text-accent text-xl"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-primary">Kolkata</h3>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">From client commutes to employee transportation,
+                                    Sea Hawk
+                                    Travels offers dependable corporate fleet management in Kolkata, blending
+                                    professional service
+                                    with the city's rich cultural vibrancy.</p>
+                                <div class="flip-hint text-accent text-xs mt-2 flex items-center gap-1">
+                                    <i class="fas fa-sync-alt"></i> Hover to see additional info
+                                </div>
+                            </div>
+                            <!-- Back -->
+                            <div
+                                class="flip-card-back bg-primary text-white p-6 rounded-xl shadow border border-primary flex flex-col justify-center">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="bg-accent/20 p-2 rounded-full">
+                                        <i class="fas fa-water text-accent text-xl"></i>
+                                    </div>
+                                    <h4 class="text-lg font-bold">Heritage City</h4>
+                                </div>
+                                <p class="text-sm text-gray-200 mb-4">✓ Saline zone services<br>✓ Heritage route
+                                    specialists<br>✓ Premium vehicles<br>✓ Dedicated manager</p>
+                                <a href="#"
+                                    class="text-accent font-semibold text-sm inline-flex items-center gap-1 hover:gap-2 transition-all self-start">
+                                    View Details <i class="fas fa-chevron-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="mb-20 py-8 ">
+            <h2 class="text-3xl md:text-3xl font-bold text-primary mb-8">Corporate Fleet Management FAQs</h2>
+            <div class="bg-white rounded-2xl divide-y divide-gray-200 border border-gray-200">
+                <!-- FAQ 1 -->
+                <div class="p-5" style="background-color: #EEF0EE;">
+                    <button
+                        class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-lg"
+                        data-faq="1">
+                        <span>With over 25 years of expertise, what makes your fleet management service unique?</span>
+                        <i class="fas fa-plus-circle text-2xl text-accent"></i>
+                    </button>
+                    <div class="faq-content text-gray-600 mt-2" id="faq1">
+                        <p>We offer customized solutions, a diverse fleet, state-of-the-art GPS-based route
+                            optimization, driver monitoring, real-time tracking, and 24/7 control room support to ensure
+                            seamless fleet operations for businesses of all sizes.</p>
+                    </div>
+                </div>
+                <!-- FAQ 2 -->
+                <div class="p-5" style="background-color: #EEF0EE;">
+                    <button
+                        class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-lg"
+                        data-faq="2">
+                        <span>What types of vehicles are included in your fleet?</span>
+                        <i class="fas fa-plus-circle text-2xl text-accent"></i>
+                    </button>
+                    <div class="faq-content text-gray-600 mt-2" id="faq2">
+                        <p>Our fleet includes air-conditioned buses, tempo travelers, SUVs, sedans, and electric
+                            vehicles, catering to all corporate transportation needs.</p>
+                    </div>
+                </div>
+                <!-- FAQ 3 -->
+                <div class="p-5" style="background-color: #EEF0EE;">
+                    <button
+                        class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-lg"
+                        data-faq="3">
+                        <span>In which cities do you provide fleet management services?</span>
+                        <i class="fas fa-plus-circle text-2xl text-accent"></i>
+                    </button>
+                    <div class="faq-content text-gray-600 mt-2" id="faq3">
+                        <p>Our services are available in Delhi NCR, Mumbai, Bengaluru, Pune, Hyderabad, Chennai and
+                            other major cities across India.</p>
+                    </div>
+                </div>
+                <!-- FAQ 4 -->
+                <div class="p-5" style="background-color: #EEF0EE;">
+                    <button
+                        class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-lg"
+                        data-faq="4">
+                        <span>Can you customize solutions to fit specific business needs?</span>
+                        <i class="fas fa-plus-circle text-2xl text-accent"></i>
+                    </button>
+                    <div class="faq-content text-gray-600 mt-2" id="faq4">
+                        <p>Yes, we offer fully tailored solutions to align with your specific operational and budgetary
+                            requirements.</p>
+                    </div>
+                </div>
+                <!-- FAQ 5 -->
+                <div class="p-5" style="background-color: #EEF0EE;">
+                    <button
+                        class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-lg"
+                        data-faq="5">
+                        <span>How can I book your fleet management service?</span>
+                        <i class="fas fa-plus-circle text-2xl text-accent"></i>
+                    </button>
+                    <div class="faq-content text-gray-600 mt-2" id="faq5">
+                        <p>Booking is easy! Contact us via our website, call us at +91-9999-644-907, or email us at:
+                            info@seahawktravels.in, and our team will assist you.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Banner with Contact Form -->
+        <section class="bg-[] text-white py-16 rounded-3xl mb-12" style="background-color: #EEF0EE;">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Left Side - Text Content -->
+                    <div class="text-left text-primary">
+                        <h3 class="text-3xl md:text-4xl font-bold mb-4">Ready to Optimize Your Fleet Operations?</h3>
+                        <p class="text-lg text-[#99ACB9] mb-8">Partner with India's leading corporate fleet management
+                            provider. Get in touch for a customized solution.</p>
+
+                        <!-- Quick Contact Info -->
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-accent/20 p-3 rounded-full">
+                                    <i class="fas fa-phone-alt text-accent"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Call us anytime</p>
+                                    <a href="tel:+919999644907"
+                                        class="text-xl font-semibold hover:text-accent transition">+91-9999-644-907</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="bg-accent/20 p-3 rounded-full">
+                                    <i class="fas fa-envelope text-accent"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Email us</p>
+                                    <a href="mailto:info@seahawktravels.in"
+                                        class="text-xl font-semibold hover:text-accent transition">info@seahawktravels.in</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trust Badges -->
+                        <div class="flex items-center gap-6">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-shield-alt text-accent"></i>
+                                <span class="text-sm">24/7 Support</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-clock text-accent"></i>
+                                <span class="text-sm">Quick Response</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-lock text-accent"></i>
+                                <span class="text-sm">Secure</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side - Contact Form -->
+                    <div class="bg-[#80B1D8] backdrop-blur-md rounded-2xl p-8 border border-white/20">
+                        <h4 class="text-2xl font-bold mb-6 text-white">Send Us a Message</h4>
+
+                        <form id="contactForm" onsubmit="event.preventDefault(); submitContactForm();"
+                            class="space-y-5">
+                            <!-- Name Field -->
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Your Name *</label>
+                                <input type="text" required
+                                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent text-white placeholder-gray-300"
+                                    placeholder="John Doe">
+                            </div>
+
+                            <!-- Email Field -->
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Email Address *</label>
+                                <input type="email" required
+                                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent text-white placeholder-gray-300"
+                                    placeholder="john@company.com">
+                            </div>
+
+                            <!-- Phone Field -->
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Phone Number *</label>
+                                <input type="tel" required
+                                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent text-white placeholder-gray-300"
+                                    placeholder="+91 98765 43210">
+                            </div>
+
+                            <!-- Company Field -->
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Company Name</label>
+                                <input type="text"
+                                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent text-white placeholder-gray-300"
+                                    placeholder="Your Company">
+                            </div>
+
+                            <!-- Message Field -->
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Message</label>
+                                <textarea rows="3"
+                                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent text-white placeholder-gray-300"
+                                    placeholder="Tell us about your requirements..."></textarea>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit"
+                                class="w-full bg-primary text-white py-4 rounded-xl font-bold text-lg hover:shadow-lg hover:scale-105 transition-all flex items-center justify-center gap-2 group">
+                                <span>Submit Request</span>
+                                <i class="fas fa-paper-plane group-hover:translate-x-1 transition-transform"></i>
+                            </button>
+
+                            <!-- Privacy Note -->
+                            <p class="text-xs text-gray-300 text-center">
+                                <i class="fas fa-lock text-accent mr-1"></i>
+                                Your information is secure. We'll respond within 24 hours.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Placeholder -->
+    <div id="footer"></div>
+
+    <!-- Component Loader -->
+    <script src="/js/include.js"></script>
+
+    <!-- FAQ Accordion Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const faqToggles = document.querySelectorAll('.faq-toggle');
+            faqToggles.forEach(toggle => {
+                toggle.addEventListener('click', function () {
+                    const content = this.nextElementSibling;
+                    const icon = this.querySelector('i');
+
+                    // Close others (optional - comment out if you want multiple open)
+                    faqToggles.forEach(otherToggle => {
+                        if (otherToggle !== toggle) {
+                            otherToggle.nextElementSibling.classList.remove('open');
+                            otherToggle.classList.remove('open');
+                            const otherIcon = otherToggle.querySelector('i');
+                            if (otherIcon) {
+                                otherIcon.classList.remove('fa-minus-circle');
+                                otherIcon.classList.add('fa-plus-circle');
+                            }
+                        }
+                    });
+
+                    // Toggle current
+                    content.classList.toggle('open');
+                    this.classList.toggle('open');
+
+                    if (content.classList.contains('open')) {
+                        icon.classList.remove('fa-plus-circle');
+                        icon.classList.add('fa-minus-circle');
+                    } else {
+                        icon.classList.remove('fa-minus-circle');
+                        icon.classList.add('fa-plus-circle');
+                    }
+                });
+            });
+        });
+    </script>
+
+    <!-- Smooth scroll for anchor links -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        function submitContactForm() {
+            // Get form data
+            const form = document.getElementById('contactForm');
+            const formData = {
+                name: form.querySelector('input[type="text"]').value,
+                email: form.querySelector('input[type="email"]').value,
+                phone: form.querySelector('input[type="tel"]').value,
+                company: form.querySelectorAll('input[type="text"]')[1].value,
+                message: form.querySelector('textarea').value
+            };
+
+            // Here you can add AJAX call to submit to your backend
+            console.log('Form submitted:', formData);
+
+            // Show success message
+            alert('Thank you for contacting us! We will get back to you within 24 hours.');
+
+            // Reset form
+            form.reset();
+        }
+    </script>
+
+</body>
+
+</html>

@@ -51,6 +51,114 @@
             filter: grayscale(1) brightness(0.3)
         }
     </style>
+
+    <style>
+        * { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        body { background: #f5f7fb; margin: 0; padding: 0; }
+        .container { max-width: 1280px; }
+        
+        /* Demo overlay styles (critical - must be in main CSS) */
+        .demo-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(3px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .demo-overlay.show {
+            display: flex !important;
+            opacity: 1 !important;
+        }
+        
+        .demo-modal {
+            background: white;
+            max-width: 450px;
+            width: 90%;
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px black;
+            transform: scale(0.95);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            /* Reduced height - make it more compact */
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        
+        /* Make the form more compact */
+        .demo-modal .p-8 {
+            padding: 1.5rem !important;
+        }
+        
+        .demo-modal h3 {
+            font-size: 1.5rem !important;
+            margin-bottom: 0.25rem !important;
+        }
+        
+        .demo-modal p.text-sm {
+            margin-bottom: 1rem !important;
+        }
+        
+        .demo-modal .space-y-5 {
+            gap: 0.75rem !important;
+        }
+        
+        .demo-modal .space-y-5 > div {
+            margin-bottom: 0.5rem !important;
+        }
+        
+        .demo-modal input,
+        .demo-modal select {
+            padding-top: 0.5rem !important;
+            padding-bottom: 0.5rem !important;
+        }
+        
+        .demo-overlay.show .demo-modal {
+            transform: scale(1);
+        }
+        
+        /* Header scroll effect */
+        .header-scrolled {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Rotate utility */
+        .rotate-180 {
+            transform: rotate(180deg);
+        }
+        
+        /* Optional: make the form scrollable if content is too tall */
+        .demo-modal form {
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+        
+        /* Style the scrollbar for better appearance */
+        .demo-modal form::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .demo-modal form::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        
+        .demo-modal form::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 4px;
+        }
+        
+        .demo-modal form::-webkit-scrollbar-thumb:hover {
+            background: #a0aec0;
+        }
+    </style>
 </head>
 
 <body class="font-sans bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200">
@@ -58,8 +166,8 @@
     <div id="header"></div>
     <section class="relative h-[400px] flex items-center overflow-hidden">
         <img alt="Professional Driver" class="absolute inset-0 w-full h-full object-cover"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1gdchir2bhQQ-z6wP2Kv321iFjdPZo3Qbyl_TrrMIyruNQooWZ1VE2FSZAEv03iub1cBfde3yYvGfkwD4FDLUJO-fDCnGXPKl7WVsZu52Sqf2R5FiRozl8ZhOGRgGFHwvL709uTblw7EACPlFmHykD6U7gYeymqUz2GjhKCkkj00QIRUy6PUav2nVlucnE65DJVHSVV5HnPpZLoh5wckWeDY0bqZvndurbB62MGC1dvRmEl0KU95Kgdc_Ayuf7jII37b8jCKhD0EL" />
-        <div class="absolute inset-0 bg-primary/60 dark:bg-black/70"></div>
+            src="/assets/safety-banner.jpg"/>
+        <!-- <div class="absolute inset-0 bg-primary/60 dark:bg-black/70"></div> -->
         <div class="absolute inset-0 opacity-20 pointer-events-none">
             <div class="grid grid-cols-6 h-full p-10 gap-10">
                 <span class="material-icons text-white text-8xl">verified_user</span>
@@ -69,13 +177,10 @@
             </div>
         </div>
         <div class="relative max-w-7xl mx-auto px-6 w-full text-center md:text-left">
-            <h1 class="text-5xl md:text-7xl font-display font-extrabold text-white tracking-tight">
+            <h1 class="text-5xl md:text-5xl font-display font-extrabold text-white text-center tracking-tight">
                 SAFETY <span class="text-secondary">STANDARDS</span>
             </h1>
-            <p class="mt-4 text-xl text-slate-200 max-w-2xl">
-                Setting the gold standard in corporate fleet safety through rigorous training, advanced technology, and
-                constant vigilance.
-            </p>
+          
         </div>
     </section>
     <main class="py-12 bg-slate-50 dark:bg-slate-950">

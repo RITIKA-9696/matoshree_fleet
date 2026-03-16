@@ -1,532 +1,510 @@
-<!DOCTYPE html>
-<html lang="en">
+<!-- ========== REQUEST DEMO OVERLAY ========== -->
+<div id="demoOverlay" class="demo-overlay">
+    <div class="demo-modal relative overflow-hidden">
+        <!-- decorative top bar -->
+        <div class="h-2 bg-gradient-to-r from-[#0066cc] via-[#f0b142] to-[#0066cc]"></div>
+        <div class="p-8">
+            <!-- close button -->
+            <button id="closeDemoOverlay" class="absolute top-5 right-5 text-gray-400 hover:text-gray-700 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <h3 class="text-2xl font-bold text-[#041d3e] mb-2">📋 Request a demo</h3>
+            <p class="text-gray-500 text-sm mb-6">Fill the form — we'll get back within 2 hours.</p>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SEARHAWK · header replica</title>
-    <!-- Tailwind via CDN + a touch of base -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- add a little extra personality (fonts, crispness) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
-    <style>
-        * {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-        }
-
-        body {
-            background: #f5f7fb;
-            margin: 0;
-            padding: 0;
-        }
-
-        .container {
-            max-width: 1280px;
-        }
-
-        /* keep all animations from the design */
-        .nav-link {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .nav-link .absolute {
-            opacity: 0.8;
-            filter: blur(0.5px);
-        }
-
-        .social-link::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 1px;
-            background: linear-gradient(to right, #f0b142, #0066cc);
-            transition: width 0.3s ease;
-        }
-
-        .social-link:hover::after {
-            width: 100%;
-        }
-
-        @keyframes slideDownFade {
-            0% {
-                opacity: 0;
-                transform: translateY(-10px) scale(0.95);
-            }
-
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        .group:hover .group-hover\:scale-100 {
-            animation: slideDownFade 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        @keyframes softPulse {
-
-            0%,
-            100% {
-                opacity: 1;
-                transform: scale(1);
-            }
-
-            50% {
-                opacity: 0.9;
-                transform: scale(1.05);
-            }
-        }
-
-        .animate-pulse {
-            animation: softPulse 2s ease-in-out infinite;
-        }
-
-        .header-scrolled {
-            backdrop-filter: blur(10px);
-            background-color: rgba(255, 255, 255, 0.95);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        .mobile-menu-button.active .menu-bar-top {
-            transform: rotate(45deg) translate(3px, 3px);
-        }
-
-        .mobile-menu-button.active .menu-bar-middle {
-            opacity: 0;
-            transform: translateX(-10px);
-        }
-
-        .mobile-menu-button.active .menu-bar-bottom {
-            transform: rotate(-45deg) translate(3px, -3px);
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .animate-slideDown {
-            animation: slideDown 0.3s ease-out;
-        }
-
-        .book-appointment-btn::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.2);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
-
-        .book-appointment-btn:hover::before {
-            width: 200%;
-            height: 200%;
-        }
-
-        /* tiny extra: rotate arrow */
-        .rotate-180 {
-            transform: rotate(180deg);
-        }
-    </style>
-</head>
-
-<body class="min-h-screen">
-
-
-    
-
-    <!-- HEADER – exact match with image: CAB ATTACHMENTS, corporate enquiry, 25 years, REQUEST A DEMO etc. -->
-    <header class="bg-white shadow-lg sticky top-0 z-50 transition-all duration-500" id="mainHeader">
-        <!-- TOP BAR: exactly like image: left side "CAB ATTACHMENTS +91-9999-2222-01" and "CORPORATE ENQUIRY +91-9999-6444-907" plus SEARHAWK tag, 25 years, info, REQUEST A DEMO / ATTACH CAR TO COMPANY. Merged with social, but preserve all numbers -->
-        <div class="bg-gradient-to-r from-[#041d3e] to-[#0a2b5a] text-white py-2 border-b border-gray-200/20">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-wrap justify-between items-center gap-y-1">
-                    <!-- LEFT SIDE: exactly as picture: CAB ATTACHMENTS +91-9999-2222-01  |  CORPORATE ENQUIRY +91-9999-6444-907   and SEARHAWK & 25 years (but in original design those are spread, we incorporate all numbers with clean look) -->
-                    <div class="flex items-center flex-wrap gap-x-4 gap-y-1 text-xs sm:text-sm">
-                        <!-- cab attachments -->
-                        <div class="flex items-start space-x-1 border-r border-white/30 pr-3">
-                            <div class="flex flex-col leading-tight">
-                                <span class="font-semibold text-[#f0b142] text-xs sm:text-sm">CAB ATTACHMENTS</span>
-                                <span class="text-white font-mono text-[10px] sm:text-xs ml-1">+91-9999-2222-01</span>
-                            </div>
-
-                        </div>
-                        <!-- corporate enquiry -->
-                        <div class="flex items-start space-x-1 border-r border-white/30 pr-3">
-                            <div class="flex flex-col leading-tight">
-                                <span class="font-semibold text-[#f0b142] text-xs sm:text-sm">Corporate Enquiry</span>
-                                <span class="text-white font-mono text-[10px] sm:text-xs ml-1">+91-9999-644-907</span>
-                            </div>
-
-                        </div>
-                        <!-- SEARHAWK + 25 years (as per image) -->
-                        <!-- <div class="flex items-center space-x-2">
-                            <span class="text-white font-bold tracking-tight">SEARHAWK</span>
-                            <span class="text-[#f0b142] text-[10px] sm:text-xs bg-white/10 px-2 py-0.5 rounded-full">25
-                                YEARS</span> -->
-                        <!-- info email subtle -->
-                        <!-- <a href="mailto:info@seahawktravels.in"
-                                class="hidden sm:inline-block text-white/70 hover:text-white transition text-xs ml-1">✉
-                                info@seahawktravels.in</a>
-                        </div> -->
+            <form id="demoForm" onsubmit="event.preventDefault(); alert('Demo request sent!'); closeDemoOverlay();">
+                <div class="space-y-5">
+                    <!-- name -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Full name *</label>
+                        <input type="text" required
+                            class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#f0b142] focus:ring-2 focus:ring-[#f0b142]/20 outline-none transition"
+                            placeholder="John Smith">
                     </div>
+                    <!-- company -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Company name</label>
+                        <input type="text"
+                            class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#f0b142] focus:ring-2 focus:ring-[#f0b142]/20 outline-none transition"
+                            placeholder="Acme Inc.">
+                    </div>
+                    <!-- work email -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Business email *</label>
+                        <input type="email" required
+                            class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#f0b142] focus:ring-2 focus:ring-[#f0b142]/20 outline-none transition"
+                            placeholder="you@company.com">
+                    </div>
+                    <!-- phone -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Phone (with country code) *</label>
+                        <input type="tel" required
+                            class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#f0b142] focus:ring-2 focus:ring-[#f0b142]/20 outline-none transition"
+                            placeholder="+91 9999 222201">
+                    </div>
+                    <!-- demo type -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">I'm interested in</label>
+                        <select
+                            class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#f0b142] focus:ring-2 focus:ring-[#f0b142]/20 outline-none transition">
+                            <option>Employee transport solution</option>
+                            <option>Corporate rental fleet</option>
+                            <option>Luxury chauffeur</option>
+                            <option>Electric fleet demo</option>
+                        </select>
+                    </div>
+                    <!-- submit -->
+                    <button type="submit"
+                        class="w-full bg-gradient-to-r from-[#041d3e] to-[#0a2b5a] text-white font-semibold py-3.5 rounded-xl hover:shadow-xl transform hover:scale-[1.02] transition-all duration-300 flex items-center justify-center group">
+                        <span>Submit request</span>
+                        <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </button>
+                </div>
+            </form>
+            <p class="text-xs text-gray-400 mt-4 text-center">We respect your data · no spam</p>
+        </div>
+    </div>
+</div>
 
-                    <!-- RIGHT: REQUEST A DEMO & ATTACH CAR TO COMPANY (exact wording) + social tiny (but we keep icons from original, it's fine) -->
-                    <div class="flex items-center space-x-3">
-                        <!-- Request a demo (matches picture) -->
-                        <a href="#"
-                            class="hidden md:flex items-center space-x-1 text-xs bg-white/10 hover:bg-white/20 px-3 py-1 rounded-full transition">
-                            <svg class="w-3.5 h-3.5 text-[#f0b142]" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24">
+<!-- HEADER -->
+<header class="bg-white shadow-lg sticky top-0 z-50 transition-all duration-500" id="mainHeader">
+    <!-- TOP BAR: CAB ATTACHMENTS / CORPORATE ENQUIRY / REQUEST A DEMO / ATTACH CAR TO COMPANY -->
+    <div class="bg-gradient-to-r from-[#041d3e] to-[#0a2b5a] text-white py-2 border-b border-gray-200/20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-between items-center gap-y-1">
+                <!-- LEFT side numbers -->
+                <div class="flex items-center flex-wrap gap-x-4 gap-y-1 text-xs sm:text-sm">
+                    <!-- cab attachments -->
+                    <div class="flex items-start space-x-1 border-r border-white/30 pr-3">
+                        <div class="flex flex-col leading-tight">
+                            <span class="font-semibold text-[#f0b142] text-xs sm:text-sm">CAB ATTACHMENTS</span>
+                            <span class="text-white font-mono text-[10px] sm:text-xs ml-1">+91-9999-2222-01</span>
+                        </div>
+                    </div>
+                    <!-- corporate enquiry -->
+                    <div class="flex items-start space-x-1 border-r border-white/30 pr-3">
+                        <div class="flex flex-col leading-tight">
+                            <span class="font-semibold text-[#f0b142] text-xs sm:text-sm">Corporate Enquiry</span>
+                            <span class="text-white font-mono text-[10px] sm:text-xs ml-1">+91-9999-644-907</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: REQUEST A DEMO & ATTACH CAR TO COMPANY -->
+                <div class="flex items-center space-x-3">
+                    <!-- REQUEST A DEMO button -->
+                    <button onclick="openDemoOverlay()"
+                        class="flex items-center space-x-1 text-xs bg-white/10 hover:bg-white/20 px-3 py-1 rounded-full transition cursor-pointer">
+                        <svg class="w-3.5 h-3.5 text-[#f0b142]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <span class="text-white">REQUEST A DEMO</span>
+                    </button>
+                    <!-- ATTACH CAR TO COMPANY button -->
+                    <a href="/attatchCar.html"
+                        class="book-appointment-btn bg-gradient-to-r from-[#f0b142] to-[#f5c45e] text-[#041d3e] px-4 py-1.5 rounded-full text-xs font-semibold hover:from-[#e5a832] hover:to-[#f0b142] transition-all duration-500 transform hover:scale-105 hover:shadow-lg flex items-center space-x-1.5 group relative overflow-hidden cursor-pointer">
+                        <span class="relative z-10 flex items-center">
+                            <svg class="w-3.5 h-3.5 mr-1 group-hover:rotate-12 transition-transform duration-500"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
-                            <span class="text-white">REQUEST A DEMO</span>
-                        </a>
-                        <!-- ATTACH CAR TO COMPANY (exact text from image) same as "book appointment" but rename -->
-                        <a href="/attatchCar.html"
-                            class="book-appointment-btn bg-gradient-to-r from-[#f0b142] to-[#f5c45e] text-[#041d3e] px-4 py-1.5 rounded-full text-xs font-semibold hover:from-[#e5a832] hover:to-[#f0b142] transition-all duration-500 transform hover:scale-105 hover:shadow-lg flex items-center space-x-1.5 group relative overflow-hidden">
-                            <span class="relative z-10 flex items-center">
-                                <svg class="w-3.5 h-3.5 mr-1 group-hover:rotate-12 transition-transform duration-500"
-                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                </svg>
-                                ATTACH CAR TO COMPANY
-                            </span>
-                            <span
-                                class="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity duration-500"></span>
-                            <span
-                                class="absolute -inset-0.5 bg-gradient-to-r from-[#f0b142] to-[#f5c45e] rounded-full blur opacity-30 group-hover:opacity-50 transition-opacity duration-500 animate-pulse"></span>
-                        </a>
-                    </div>
+                            ATTACH CAR TO COMPANY
+                        </span>
+                        <span
+                            class="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity duration-500"></span>
+                        <span
+                            class="absolute -inset-0.5 bg-gradient-to-r from-[#f0b142] to-[#f5c45e] rounded-full blur opacity-30 group-hover:opacity-50 transition-opacity duration-500 animate-pulse"></span>
+                    </a>
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- main header: logo + nav + search/quote (logo placeholder) -->
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center py-3">
-                <!-- Logo with 25 years & tagline (simulate image style) -->
-                <div class="flex items-center space-x-3 group cursor-pointer">
-                    <!-- emblem instead of real image: use SEARHAWK bold + reinvention -->
-                    <div class="flex flex-col">
-                        <img src="/assets/logo.png" alt="Seahawk Logo" class="w-10 h-10 object-contain">
-                    </div>
+    <!-- main header: logo + nav + search/quote -->
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center py-3">
+            <!-- Logo -->
+            <div class="flex items-center space-x-3 group cursor-pointer">
+                <img src="/assets/logo.png" alt="Seahawk Logo" class="w-10 h-10 object-contain"
+                    onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2220%22%20fill%3D%22%23041d3e%22%2F%3E%3Ctext%20x%3D%228%22%20y%3D%2226%22%20fill%3D%22%23f0b142%22%20font-size%3D%2212%22%3ESH%3C%2Ftext%3E%3C%2Fsvg%3E';">
+            </div>
+
+            <!-- Desktop Navigation - COMPLETE WITH ALL ITEMS AND STYLES -->
+            <nav class="hidden lg:flex items-center space-x-0.5">
+                <!-- Home -->
+                <div class="relative group px-2">
+                    <a href="/index.html"
+                        class="nav-link relative py-2 text-gray-700 font-medium transition-all duration-300 inline-flex items-center">
+                        <span>Home</span>
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out"></span>
+                        <span
+                            class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-l from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out delay-100"></span>
+                    </a>
                 </div>
 
-                <!-- Desktop Navigation (full menu from image: Home, About Us, Services, Our Clients, Standards, Careers, Contact Us, Blog) -->
-                <nav class="hidden lg:flex items-center space-x-0.5">
-                    <!-- Home -->
-                    <div class="relative group px-2">
-                        <a href="/"
-                            class="nav-link relative py-2 text-gray-700 font-medium transition-all duration-300 inline-flex items-center">
-                            <span>Home</span>
-                            <span
-                                class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out"></span>
-                            <span
-                                class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-l from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out delay-100"></span>
-                        </a>
-                    </div>
-                    <!-- About Us dropdown (matching structure) -->
-                    <div class="relative group px-2">
-                        <button class="nav-link relative py-2 text-gray-700 font-medium inline-flex items-center">
-                            <span>About Us</span>
-                            <svg class="w-3.5 h-3.5 ml-1 transform group-hover:rotate-180 transition-all duration-500"
-                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M19 9l-7 7-7-7"></path>
-                            </svg>
-                            <span
-                                class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out"></span>
-                            <span
-                                class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-l from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out delay-100"></span>
-                        </button>
-                        <div
-                            class="absolute left-0 mt-3 w-[220px] bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-500 transform origin-top scale-90 group-hover:scale-100 border border-gray-100 z-50">
-                            <div class="h-1 bg-gradient-to-r from-[#0066cc] via-[#f0b142] to-[#0066cc] rounded-t-2xl">
-                            </div>
-                            <div class="p-4">
-                                <div class="grid grid-cols-1 gap-2"><a href="/about/overview"
-                                        class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Overview</a><a
-                                        href="/about/structure"
-                                        class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Our
-                                        Structure</a><a href="/about/franchise"
-                                        class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Franchise</a><a
-                                        href="/about/gallery"
-                                        class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Gallery</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Services Mega (short) -->
-                    <div class="relative group px-2">
-                        <button class="nav-link relative py-2 text-gray-700 font-medium inline-flex items-center">
-                            <span>Services</span>
-                            <svg class="w-3.5 h-3.5 ml-1 transform group-hover:rotate-180 transition-all duration-500"
-                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M19 9l-7 7-7-7"></path>
-                            </svg>
-                            <span
-                                class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out"></span>
-                            <span
-                                class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-l from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out delay-100"></span>
-                        </button>
-                        <div
-                            class="absolute left-0 mt-3 w-[260px] bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-500 transform origin-top scale-90 group-hover:scale-100 border border-gray-100 z-50">
-                            <div class="h-1 bg-gradient-to-r from-[#0066cc] via-[#f0b142] to-[#0066cc] rounded-t-2xl">
-                            </div>
-                            <div class="p-4">
-                                <div class="grid grid-cols-1 gap-2"><a href="/services/Employee-Transport.html"
-                                        class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Employee
-                                        Transport</a><a href="/services/corporateCar-Rentals.html"
-                                        class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Corporate
-                                        Rental</a><a href="/services/corporateFleet-Management.html"
-                                        class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Fleet
-                                        Management</a><a href="/services/luxuryRental.html"
-                                        class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Luxury
-                                        Rentals</a><a href="/services/electricFleet.html"
-                                        class="block px-3 py-2 text-sm text-green-600 hover:bg-green-50">Electric Fleet
-                                        <span
-                                            class="ml-2 text-[10px] bg-green-100 text-green-600 px-1.5 py-0.5 rounded-full animate-pulse">New</span></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Our Clients (exact wording) -->
-                    <div class="relative group px-2">
-                        <a href="/clients" class="nav-link relative py-2 text-gray-700 font-medium"><span>Our
-                                Clients</span><span
-                                class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out"></span><span
-                                class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-l from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out delay-100"></span></a>
-                    </div>
-                    <!-- Standards dropdown -->
-                    <div class="relative group px-2">
-                        <button
-                            class="nav-link relative py-2 text-gray-700 font-medium inline-flex items-center"><span>Standards</span><svg
-                                class="w-3.5 h-3.5 ml-1 transform group-hover:rotate-180" fill="none"
-                                stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M19 9l-7 7-7-7" />
-                            </svg><span
-                                class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out"></span><span
-                                class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-l from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out delay-100"></span></button>
-                        <div
-                            class="absolute left-0 mt-3 w-[200px] bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-500 transform origin-top scale-90 group-hover:scale-100 border border-gray-100 z-50">
-                            <div class="h-1 bg-gradient-to-r from-[#0066cc] via-[#f0b142] to-[#0066cc] rounded-t-2xl">
-                            </div>
-                            <div class="p-4"><a href="/standards/technology"
-                                    class="block px-3 py-2 text-sm hover:bg-blue-50 hover:text-[#0066cc]">Technology</a><a
-                                    href="/standards/safety"
-                                    class="block px-3 py-2 text-sm hover:bg-blue-50 hover:text-[#0066cc]">Safety</a>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Careers -->
-                    <div class="relative group px-2"><a href="/careers"
-                            class="nav-link relative py-2 text-gray-700 font-medium"><span>Careers</span><span
-                                class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out"></span><span
-                                class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-l from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out delay-100"></span></a>
-                    </div>
-                    <!-- Contact Us -->
-                    <div class="relative group px-2"><a href="/contact"
-                            class="nav-link relative py-2 text-gray-700 font-medium"><span>Contact Us</span><span
-                                class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out"></span><span
-                                class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-l from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out delay-100"></span></a>
-                    </div>
-                    <!-- Blog -->
-                    <!-- <div class="relative group px-2"><a href="/blog"
-                            class="nav-link relative py-2 text-gray-700 font-medium"><span>Blog</span><span
-                                class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out"></span><span
-                                class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-l from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out delay-100"></span></a>
-                    </div> -->
-                </nav>
-
-                <!-- Right: search and quote -->
-                <div class="flex items-center space-x-3">
-                    <button
-                        class="hidden lg:block p-2 text-gray-600 hover:text-[#0066cc] transition-all duration-500 hover:scale-110 relative group/search">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                <!-- About Us dropdown -->
+                <div class="relative group px-2">
+                    <button class="nav-link relative py-2 text-gray-700 font-medium inline-flex items-center">
+                        <span>About Us</span>
+                        <svg class="w-3.5 h-3.5 ml-1 transform group-hover:rotate-180 transition-all duration-500"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
                         </svg>
                         <span
-                            class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover/search:opacity-100 transition-all whitespace-nowrap">Search</span>
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out"></span>
+                        <span
+                            class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-l from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out delay-100"></span>
                     </button>
-                    <a href="/quote"
-                        class="hidden lg:block bg-gradient-to-r from-[#041d3e] to-[#0a2b5a] text-white px-5 py-2 rounded-full font-medium text-sm hover:from-[#0f315a] hover:to-[#154a7a] transition-all duration-500 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 relative group/btn overflow-hidden">
-                        <span class="relative z-10 flex items-center">Get Quote <svg
-                                class="w-3.5 h-3.5 ml-1 transform group-hover/btn:translate-x-1 transition-transform"
-                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                            </svg></span>
-                        <span
-                            class="absolute inset-0 bg-white opacity-0 group-hover/btn:opacity-20 transition-opacity"></span>
-                        <span
-                            class="absolute -inset-0.5 bg-gradient-to-r from-[#041d3e] to-[#0a2b5a] rounded-full blur opacity-30 group-hover/btn:opacity-50 animate-pulse"></span>
-                    </a>
-                    <!-- mobile button -->
-                    <button
-                        class="lg:hidden mobile-menu-button p-2 rounded-lg hover:bg-gray-100 transition-all duration-500 hover:scale-110 relative group">
-                        <div class="w-5 h-4 relative flex flex-col justify-between">
-                            <span
-                                class="w-full h-0.5 bg-gray-600 rounded-full transform transition-all duration-500 group-hover:bg-[#0066cc] menu-bar-top"></span>
-                            <span
-                                class="w-full h-0.5 bg-gray-600 rounded-full transition-all duration-500 group-hover:bg-[#0066cc] menu-bar-middle"></span>
-                            <span
-                                class="w-full h-0.5 bg-gray-600 rounded-full transform transition-all duration-500 group-hover:bg-[#0066cc] menu-bar-bottom"></span>
+                    <div
+                        class="absolute left-0 mt-3 w-[220px] bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-500 transform origin-top scale-90 group-hover:scale-100 border border-gray-100 z-50">
+                        <div class="h-1 bg-gradient-to-r from-[#0066cc] via-[#f0b142] to-[#0066cc] rounded-t-2xl"></div>
+                        <div class="p-4">
+                            <div class="grid grid-cols-1 gap-2">
+                                <a href="/About_Us/overview.html"
+                                    class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Overview</a>
+                                <a href="/About_Us/structure.html"
+                                    class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Our
+                                    Structure</a>
+                                <a href="/About_Us/franchise.html"
+                                    class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Franchise</a>
+                                <a href="/About_Us/gallery.html"
+                                    class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Gallery</a>
+                            </div>
                         </div>
-                    </button>
+                    </div>
                 </div>
-            </div>
 
-            <!-- Mobile menu (hidden by default) -->
-            <div class="mobile-menu hidden lg:hidden py-4 border-t border-gray-100">
-                <nav class="flex flex-col space-y-3">
-                    <a href="/"
-                        class="text-gray-700 hover:text-[#0066cc] py-2 px-3 rounded-lg hover:bg-gray-50">Home</a>
-                    <div class="mobile-dropdown"><button
-                            class="w-full text-left text-gray-700 py-2 px-3 rounded-lg hover:bg-gray-50 flex items-center justify-between"><span>About
-                                Us</span><svg class="w-4 h-4 transform transition dropdown-arrow" fill="none"
-                                stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M19 9l-7 7-7-7" />
-                            </svg></button>
-                        <div class="mobile-dropdown-menu hidden pl-6 mt-2 space-y-2"><a href="/about/overview"
-                                class="block py-2 text-sm text-gray-600">Overview</a><a href="/about/structure"
-                                class="block py-2 text-sm text-gray-600">Our Structure</a><a href="/about/franchise"
-                                class="block py-2 text-sm text-gray-600">Franchise</a><a href="/about/gallery"
-                                class="block py-2 text-sm text-gray-600">Gallery</a></div>
+                <!-- Services Mega menu -->
+                <div class="relative group px-2">
+                    <button class="nav-link relative py-2 text-gray-700 font-medium inline-flex items-center">
+                        <span>Services</span>
+                        <svg class="w-3.5 h-3.5 ml-1 transform group-hover:rotate-180 transition-all duration-500"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out"></span>
+                        <span
+                            class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-l from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out delay-100"></span>
+                    </button>
+                    <div
+                        class="absolute left-0 mt-3 w-[260px] bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-500 transform origin-top scale-90 group-hover:scale-100 border border-gray-100 z-50">
+                        <div class="h-1 bg-gradient-to-r from-[#0066cc] via-[#f0b142] to-[#0066cc] rounded-t-2xl"></div>
+                        <div class="p-4">
+                            <div class="grid grid-cols-1 gap-2">
+                                <a href="/services/Employee-Transport.html"
+                                    class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Employee
+                                    Transport</a>
+                                <a href="/services/corporateCar-Rentals.html"
+                                    class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Corporate
+                                    Rental</a>
+                                <a href="/services/corporateFleet-Management.html"
+                                    class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Fleet
+                                    Management</a>
+                                <a href="/services/luxuryRental.html"
+                                    class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Luxury
+                                    Rentals</a>
+                                <a href="/services/electricFleet.html"
+                                    class="block px-3 py-2 text-sm text-green-600 hover:bg-green-50">Electric Fleet
+                                    <span
+                                        class="ml-2 text-[10px] bg-green-100 text-green-600 px-1.5 py-0.5 rounded-full animate-pulse">New</span></a>
+                            </div>
+                        </div>
                     </div>
-                    <div class="mobile-dropdown"><button
-                            class="w-full text-left text-gray-700 py-2 px-3 rounded-lg hover:bg-gray-50 flex items-center justify-between"><span>Services</span><svg
-                                class="w-4 h-4 transition dropdown-arrow" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M19 9l-7 7-7-7" />
-                            </svg></button>
-                        <div class="mobile-dropdown-menu hidden pl-6 mt-2 space-y-2"><a
-                                href="/services/employee-transport" class="block py-2 text-sm">Employee Transport</a><a
-                                href="/services/corporate-rental" class="block py-2 text-sm">Corporate Rental</a><a
-                                href="/services/fleet-management" class="block py-2 text-sm">Fleet Management</a><a
-                                href="/services/luxury-rentals" class="block py-2 text-sm">Luxury Rentals</a><a
-                                href="/services/electric-fleet" class="block py-2 text-sm text-green-600">Electric
-                                Fleet</a></div>
+                </div>
+
+                <!-- Our Clients -->
+                <div class="relative group px-2">
+                    <a href="/client.html" class="nav-link relative py-2 text-gray-700 font-medium">
+                        <span>Our Clients</span>
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out"></span>
+                        <span
+                            class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-l from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out delay-100"></span>
+                    </a>
+                </div>
+
+                <!-- Standards dropdown -->
+                <div class="relative group px-2">
+                    <button class="nav-link relative py-2 text-gray-700 font-medium inline-flex items-center">
+                        <span>Standards</span>
+                        <svg class="w-3.5 h-3.5 ml-1 transform group-hover:rotate-180" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out"></span>
+                        <span
+                            class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-l from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out delay-100"></span>
+                    </button>
+                    <div
+                        class="absolute left-0 mt-3 w-[200px] bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-500 transform origin-top scale-90 group-hover:scale-100 border border-gray-100 z-50">
+                        <div class="h-1 bg-gradient-to-r from-[#0066cc] via-[#f0b142] to-[#0066cc] rounded-t-2xl"></div>
+                        <div class="p-4">
+                            <a href="/Standards/technology.html"
+                                class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Technology</a>
+                            <a href="/Standards/safety.html"
+                                class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Safety</a>
+                        </div>
                     </div>
-                    <a href="/clients"
-                        class="text-gray-700 hover:text-[#0066cc] py-2 px-3 rounded-lg hover:bg-gray-50">Our Clients</a>
-                    <div class="mobile-dropdown"><button
-                            class="w-full text-left text-gray-700 py-2 px-3 rounded-lg hover:bg-gray-50 flex items-center justify-between"><span>Standards</span><svg
-                                class="w-4 h-4 transition dropdown-arrow" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M19 9l-7 7-7-7" />
-                            </svg></button>
-                        <div class="mobile-dropdown-menu hidden pl-6 mt-2 space-y-2"><a href="/standards/technology"
-                                class="block py-2 text-sm">Technology</a><a href="/standards/safety"
-                                class="block py-2 text-sm">Safety</a></div>
+                </div>
+
+                <!-- Careers -->
+                <div class="relative group px-2">
+                    <a href="/careers.html" class="nav-link relative py-2 text-gray-700 font-medium">
+                        <span>Careers</span>
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out"></span>
+                        <span
+                            class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-l from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out delay-100"></span>
+                    </a>
+                </div>
+
+                <!-- Contact Us -->
+                <div class="relative group px-2">
+                    <a href="/contact.html" class="nav-link relative py-2 text-gray-700 font-medium">
+                        <span>Contact Us</span>
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out"></span>
+                        <span
+                            class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-l from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out delay-100"></span>
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Right: search + quote + mobile button -->
+            <div class="flex items-center space-x-3">
+                <button
+                    class="hidden lg:block p-2 text-gray-600 hover:text-[#0066cc] transition-all duration-500 hover:scale-110 relative group/search">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <span
+                        class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover/search:opacity-100 transition-all whitespace-nowrap">Search</span>
+                </button>
+                <button onclick="alert('Get quote - demo action')"
+                    class="hidden lg:block bg-gradient-to-r from-[#041d3e] to-[#0a2b5a] text-white px-5 py-2 rounded-full font-medium text-sm hover:from-[#0f315a] hover:to-[#154a7a] transition-all duration-500 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 relative group/btn overflow-hidden cursor-pointer">
+                    <span class="relative z-10 flex items-center">Get Quote
+                        <svg class="w-3.5 h-3.5 ml-1 transform group-hover/btn:translate-x-1 transition-transform"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </span>
+                    <span
+                        class="absolute inset-0 bg-white opacity-0 group-hover/btn:opacity-20 transition-opacity"></span>
+                    <span
+                        class="absolute -inset-0.5 bg-gradient-to-r from-[#041d3e] to-[#0a2b5a] rounded-full blur opacity-30 group-hover/btn:opacity-50 animate-pulse"></span>
+                </button>
+                <!-- mobile menu button -->
+                <button
+                    class="lg:hidden mobile-menu-button p-2 rounded-lg hover:bg-gray-100 transition-all duration-500 hover:scale-110 relative group">
+                    <div class="w-5 h-4 relative flex flex-col justify-between">
+                        <span
+                            class="w-full h-0.5 bg-gray-600 rounded-full transform transition-all duration-500 group-hover:bg-[#0066cc] menu-bar-top"></span>
+                        <span
+                            class="w-full h-0.5 bg-gray-600 rounded-full transition-all duration-500 group-hover:bg-[#0066cc] menu-bar-middle"></span>
+                        <span
+                            class="w-full h-0.5 bg-gray-600 rounded-full transform transition-all duration-500 group-hover:bg-[#0066cc] menu-bar-bottom"></span>
                     </div>
-                    <a href="/careers"
-                        class="text-gray-700 hover:text-[#0066cc] py-2 px-3 rounded-lg hover:bg-gray-50">Careers</a>
-                    <a href="/contact"
-                        class="text-gray-700 hover:text-[#0066cc] py-2 px-3 rounded-lg hover:bg-gray-50">Contact Us</a>
-                    <a href="/blog"
-                        class="text-gray-700 hover:text-[#0066cc] py-2 px-3 rounded-lg hover:bg-gray-50">Blog</a>
-                    <a href="/quote"
-                        class="bg-gradient-to-r from-[#041d3e] to-[#0a2b5a] text-white px-5 py-3 rounded-full text-center">Get
-                        Quote</a>
-                </nav>
+                </button>
             </div>
         </div>
-    </header>
 
+        <!-- Mobile menu (hidden by default) - COMPLETE WITH ALL ITEMS -->
+        <div class="mobile-menu hidden lg:hidden py-4 border-t border-gray-100">
+            <nav class="flex flex-col space-y-3">
+                <a href="/" class="text-gray-700 hover:text-[#0066cc] py-2 px-3 rounded-lg hover:bg-gray-50">Home</a>
 
+                <div class="mobile-dropdown">
+                    <button
+                        class="w-full text-left text-gray-700 py-2 px-3 rounded-lg hover:bg-gray-50 flex items-center justify-between">
+                        <span>About Us</span>
+                        <svg class="w-4 h-4 transform transition dropdown-arrow" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="mobile-dropdown-menu hidden pl-6 mt-2 space-y-2">
+                        <a href="/about/overview" class="block py-2 text-sm text-gray-600">Overview</a>
+                        <a href="/about/structure" class="block py-2 text-sm text-gray-600">Our Structure</a>
+                        <a href="/about/franchise" class="block py-2 text-sm text-gray-600">Franchise</a>
+                        <a href="/about/gallery" class="block py-2 text-sm text-gray-600">Gallery</a>
+                    </div>
+                </div>
 
-    <!-- JavaScript (exactly as provided, small additions for mobile dropdown) -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const header = document.getElementById('mainHeader');
-            let lastScroll = 0, scrollTimeout;
-            window.addEventListener('scroll', () => {
-                const currentScroll = window.pageYOffset;
-                if (scrollTimeout) window.cancelAnimationFrame(scrollTimeout);
-                scrollTimeout = requestAnimationFrame(() => {
-                    if (currentScroll > 100) {
-                        header.classList.add('header-scrolled');
-                        if (currentScroll > lastScroll && currentScroll > 200) {
-                            header.style.transform = 'translateY(-100%)';
-                            header.style.transition = 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
-                        } else {
-                            header.style.transform = 'translateY(0)';
-                            header.style.transition = 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
-                        }
-                    } else {
-                        header.classList.remove('header-scrolled');
-                        header.style.transform = 'translateY(0)';
-                    }
-                    lastScroll = currentScroll;
-                });
-            });
+                <div class="mobile-dropdown">
+                    <button
+                        class="w-full text-left text-gray-700 py-2 px-3 rounded-lg hover:bg-gray-50 flex items-center justify-between">
+                        <span>Services</span>
+                        <svg class="w-4 h-4 transition dropdown-arrow" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="mobile-dropdown-menu hidden pl-6 mt-2 space-y-2">
+                        <a href="/services/employee-transport" class="block py-2 text-sm">Employee Transport</a>
+                        <a href="/services/corporate-rental" class="block py-2 text-sm">Corporate Rental</a>
+                        <a href="/services/fleet-management" class="block py-2 text-sm">Fleet Management</a>
+                        <a href="/services/luxury-rentals" class="block py-2 text-sm">Luxury Rentals</a>
+                        <a href="/services/electric-fleet" class="block py-2 text-sm text-green-600">Electric Fleet</a>
+                    </div>
+                </div>
 
-            // mobile menu toggle
-            const menuButton = document.querySelector('.mobile-menu-button');
-            const mobileMenu = document.querySelector('.mobile-menu');
-            if (menuButton && mobileMenu) {
-                menuButton.addEventListener('click', () => {
-                    const isHidden = mobileMenu.classList.contains('hidden');
-                    if (isHidden) {
-                        mobileMenu.classList.remove('hidden');
-                        setTimeout(() => mobileMenu.classList.add('animate-slideDown'), 10);
-                    } else {
-                        mobileMenu.classList.remove('animate-slideDown');
-                        setTimeout(() => mobileMenu.classList.add('hidden'), 300);
-                    }
-                    menuButton.classList.toggle('active');
-                });
-            }
+                <a href="/clients" class="text-gray-700 hover:text-[#0066cc] py-2 px-3 rounded-lg hover:bg-gray-50">Our
+                    Clients</a>
 
-            // mobile dropdowns
-            document.querySelectorAll('.mobile-dropdown').forEach(dropdown => {
-                const btn = dropdown.querySelector('button');
-                const menu = dropdown.querySelector('.mobile-dropdown-menu');
-                const arrow = btn?.querySelector('.dropdown-arrow');
-                if (btn && menu) {
-                    btn.addEventListener('click', (e) => {
-                        e.preventDefault();
-                        menu.classList.toggle('hidden');
-                        arrow?.classList.toggle('rotate-180');
-                    });
-                }
-            });
+                <div class="mobile-dropdown">
+                    <button
+                        class="w-full text-left text-gray-700 py-2 px-3 rounded-lg hover:bg-gray-50 flex items-center justify-between">
+                        <span>Standards</span>
+                        <svg class="w-4 h-4 transition dropdown-arrow" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="mobile-dropdown-menu hidden pl-6 mt-2 space-y-2">
+                        <a href="/standards/technology" class="block py-2 text-sm">Technology</a>
+                        <a href="/standards/safety" class="block py-2 text-sm">Safety</a>
+                    </div>
+                </div>
 
-            // social hover (just for fun)
-            document.querySelectorAll('.social-link').forEach(link => {
-                link.addEventListener('mouseenter', () => link.classList.add('animate-bounce'));
-                link.addEventListener('mouseleave', () => link.classList.remove('animate-bounce'));
-            });
-        });
-    </script>
+                <a href="/careers"
+                    class="text-gray-700 hover:text-[#0066cc] py-2 px-3 rounded-lg hover:bg-gray-50">Careers</a>
+                <a href="/contact"
+                    class="text-gray-700 hover:text-[#0066cc] py-2 px-3 rounded-lg hover:bg-gray-50">Contact Us</a>
+                <a href="/blog"
+                    class="text-gray-700 hover:text-[#0066cc] py-2 px-3 rounded-lg hover:bg-gray-50">Blog</a>
 
-    <!-- add social link icons to top bar? though we already have numbers, but keep minimal from orig? we already placed "social" in original snippet but we didn't replicate social icons in top bar because image doesn't show socials – we keep the numbers/attachments exactly. if you want the icons, they are present in original snippet but image didn't show them; we can omit for purity. But top bar already has cab attachments etc. That's exactly picture. -->
-    <!-- to be absolutely faithful: I added cab attachments / corporate enquiry, seahawk and 25 years and request demo / attach car. Social icons were in given snippet but picture didn't have them, but they don't break anything. I'll optionally include them as minimal if needed but they are already in original code. I'll keep clean. -->
+                <button onclick="alert('Get quote - demo action')"
+                    class="w-full bg-gradient-to-r from-[#041d3e] to-[#0a2b5a] text-white px-5 py-3 rounded-full text-center cursor-pointer">Get
+                    Quote</button>
+            </nav>
+        </div>
+    </div>
+</header>
 
-</body>
+<!-- Styles for the header and overlay -->
+<style>
+    .nav-link {
+        position: relative;
+        overflow: hidden;
+    }
 
-</html>
+    .nav-link .absolute {
+        opacity: 0.8;
+        filter: blur(0.5px);
+    }
+
+    .social-link::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 1px;
+        background: linear-gradient(to right, #f0b142, #0066cc);
+        transition: width 0.3s ease;
+    }
+
+    .social-link:hover::after {
+        width: 100%;
+    }
+
+    @keyframes slideDownFade {
+        0% {
+            opacity: 0;
+            transform: translateY(-10px) scale(0.95);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .group:hover .group-hover\:scale-100 {
+        animation: slideDownFade 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .book-appointment-btn::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+    }
+
+    .book-appointment-btn:hover::before {
+        width: 200%;
+        height: 200%;
+    }
+
+    @keyframes softPulse {
+
+        0%,
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        50% {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+    }
+
+    .animate-pulse {
+        animation: softPulse 2s ease-in-out infinite;
+    }
+
+    .mobile-menu-button.active .menu-bar-top {
+        transform: rotate(45deg) translate(3px, 3px);
+    }
+
+    .mobile-menu-button.active .menu-bar-middle {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    .mobile-menu-button.active .menu-bar-bottom {
+        transform: rotate(-45deg) translate(3px, -3px);
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-slideDown {
+        animation: slideDown 0.3s ease-out;
+    }
+
+    .rotate-180 {
+        transform: rotate(180deg);
+    }
+</style>

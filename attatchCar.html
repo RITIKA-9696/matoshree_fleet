@@ -12,9 +12,6 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
         rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
     <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -40,228 +37,248 @@
             },
         }
     </script>
+
     <style>
+        * {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
         body {
-            font-family: 'Public Sans', sans-serif;
+            background: #f5f7fb;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1280px;
+        }
+
+        .demo-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(3px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .demo-overlay.show {
+            display: flex !important;
+            opacity: 1 !important;
+        }
+
+        .demo-modal {
+            background: white;
+            max-width: 450px;
+            width: 90%;
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px black;
+            transform: scale(0.95);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .demo-overlay.show .demo-modal {
+            transform: scale(1);
+        }
+
+        .header-scrolled {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .rotate-180 {
+            transform: rotate(180deg);
         }
 
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .benefit-card {
+            transition: all 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
         }
     </style>
 </head>
 
 <body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
     <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
-           <!-- Header placeholder -->
-    <div id="header"></div>
+        <!-- Header placeholder -->
+        <div id="header"></div>
         <main class="flex-grow">
-            <!-- Hero Section -->
-            <section class="relative bg-white dark:bg-slate-900 overflow-hidden">
-                <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12 px-4 py-16 lg:py-24">
-                    <div class="w-full lg:w-1/2 flex flex-col gap-8 z-10">
+            <!-- Hero Section - Compact Height -->
+            <section class="relative bg-white dark:bg-slate-900 overflow-hidden compact-hero">
+                <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-8 px-4 py-8 lg:py-12">
+                    <div class="w-full lg:w-1/2 flex flex-col gap-4 z-10">
                         <div
-                            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/10 text-primary text-sm font-semibold w-fit">
-                            <span class="material-symbols-outlined text-sm">handshake</span>
+                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary/10 text-primary text-xs font-semibold w-fit">
+                            <span class="material-symbols-outlined text-xs">handshake</span>
                             Partnership Program
                         </div>
                         <h1
-                            class="text-slate-900 dark:text-white text-4xl lg:text-6xl font-black leading-tight tracking-tight">
-                            Partner with Matoshree: <span class="text-primary">Attach Your Vehicle</span>
+                            class="text-slate-900 dark:text-white text-3xl lg:text-4xl font-black leading-tight tracking-tight">
+                            Attach Your <span class="text-primary">Vehicle</span>
                         </h1>
-                        <p class="text-slate-600 dark:text-slate-300 text-lg lg:text-xl leading-relaxed max-w-xl">
-                            Join India's most reliable fleet network. Turn your premium vehicles into a steady source of
-                            revenue with our corporate and luxury travel ecosystem.
+                        <p class="text-slate-600 dark:text-slate-300 text-base max-w-xl">
+                            Join India's most reliable fleet network. Turn your vehicle into steady revenue.
                         </p>
-                        <div class="flex flex-wrap gap-4">
-                            <a class="bg-primary text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
+                        <div class="flex flex-wrap gap-3">
+                            <a class="bg-primary text-white px-5 py-2.5 rounded-lg font-bold text-sm hover:bg-primary/90 transition-all shadow-lg"
                                 href="#register">
                                 Register Now
                             </a>
-                            <a class="bg-background-light text-primary border border-accent/30 px-8 py-4 rounded-xl font-bold text-lg hover:bg-accent/10 transition-all"
+                            <a class="bg-background-light text-primary border border-accent/30 px-5 py-2.5 rounded-lg font-bold text-sm hover:bg-accent/10 transition-all"
                                 href="#benefits">
-                                Learn Benefits
+                                Benefits
                             </a>
                         </div>
                     </div>
                     <div class="w-full lg:w-1/2 relative">
-                        <div
-                            class="aspect-video lg:aspect-square w-full rounded-3xl overflow-hidden shadow-2xl relative">
-                            <div class="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent"></div>
+                        <div class="aspect-video lg:aspect-square w-full rounded-xl overflow-hidden shadow-xl">
                             <img class="w-full h-full object-cover"
-                                data-alt="Modern luxury white sedan on a professional business road"
                                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuA47NlTf4Hu7DY-ccqy42oOx4ZgKIyMGx0SYpseQobJ8fMqHR2W19giYKrhLZtlAjX3OO3JJVHa4dHLsMKLWInJYmkqkNyjK_BVZKybFqTNZf6cn6LVIRQEIlQvRV_Wxkj3CQYfqHT08ghKVitPfDFYQstXO0qL87YqqUBIw2wML4Q39PTb9D6cpkc2n4J5I2JkeKkR2U4o50ibDhM3kJx2oGEeN-oVdSL7opL7F4b4bgvKJFIX85zjq_WCF9zbosshTjY97NyCsrq1" />
                         </div>
                         <!-- Floating Badge -->
-                        <div
-                            class="absolute -bottom-6 -left-6 bg-white dark:bg-background-dark p-6 rounded-2xl shadow-xl border border-accent/10 hidden md:block">
-                            <div class="flex items-center gap-4">
-                                <div class="bg-primary/10 p-3 rounded-full">
-                                    <span class="material-symbols-outlined text-primary">verified_user</span>
+                        <div class="absolute -bottom-3 -left-3 bg-white dark:bg-background-dark p-3 rounded-lg shadow-md border border-accent/10 hidden md:block">
+                            <div class="flex items-center gap-2">
+                                <div class="bg-primary/10 p-1.5 rounded-full">
+                                    <span class="material-symbols-outlined text-primary text-sm">verified_user</span>
                                 </div>
                                 <div>
-                                    <p class="text-2xl font-bold text-slate-900 dark:text-white">500+</p>
-                                    <p class="text-sm text-slate-500">Active Partners</p>
+                                    <p class="text-base font-bold text-slate-900 dark:text-white">500+</p>
+                                    <p class="text-xs text-slate-500">Partners</p>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
-            <!-- Benefits Section -->
-            <section class="py-20 bg-background-light dark:bg-background-dark/50" id="benefits">
+            
+            <!-- Benefits Section - Compact Cards -->
+            <section class="py-16 bg-background-light dark:bg-background-dark/50" id="benefits">
                 <div class="max-w-7xl mx-auto px-4">
-                    <div class="text-center mb-16">
-                        <h2 class="text-3xl lg:text-4xl font-black text-slate-900 dark:text-white mb-4">Why Choose
-                            Matoshree Fleet?</h2>
-                        <div class="h-1.5 w-24 bg-primary mx-auto rounded-full"></div>
-                        <p class="mt-6 text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-lg">
-                            We empower vehicle owners with the tools and demand needed to scale their transport business
-                            efficiently and professionally.
-                        </p>
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-black text-slate-900 dark:text-white mb-2">Why Partner With Us?</h2>
+                        <div class="h-1 w-16 bg-primary mx-auto rounded-full"></div>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                         <!-- Benefit 1 -->
-                        <div
-                            class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-accent/10 hover:shadow-xl hover:-translate-y-1 transition-all">
-                            <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
-                                <span class="material-symbols-outlined text-primary text-3xl">trending_up</span>
+                        <div class="benefit-card bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-accent/10 hover:shadow-md">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                                <span class="material-symbols-outlined text-primary text-2xl">trending_up</span>
                             </div>
-                            <h3 class="text-xl font-bold mb-3 dark:text-white">Consistent Business</h3>
-                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
-                                Benefit from a steady stream of premium corporate clients, airport transfers, and
-                                private long-distance bookings year-round.
+                            <h3 class="text-lg font-bold mb-2 dark:text-white">Steady Business</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">
+                                Regular corporate clients & airport transfers.
                             </p>
                         </div>
                         <!-- Benefit 2 -->
-                        <div
-                            class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-accent/10 hover:shadow-xl hover:-translate-y-1 transition-all">
-                            <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
-                                <span class="material-symbols-outlined text-primary text-3xl">payments</span>
+                        <div class="benefit-card bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-accent/10 hover:shadow-md">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                                <span class="material-symbols-outlined text-primary text-2xl">payments</span>
                             </div>
-                            <h3 class="text-xl font-bold mb-3 dark:text-white">Timely Payments</h3>
-                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
-                                Enjoy a transparent billing cycle with guaranteed on-time payments directly to your
-                                account. No hidden fees or delays.
+                            <h3 class="text-lg font-bold mb-2 dark:text-white">Timely Payments</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">
+                                Transparent billing with on-time settlements.
                             </p>
                         </div>
                         <!-- Benefit 3 -->
-                        <div
-                            class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-accent/10 hover:shadow-xl hover:-translate-y-1 transition-all">
-                            <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
-                                <span class="material-symbols-outlined text-primary text-3xl">smart_display</span>
+                        <div class="benefit-card bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-accent/10 hover:shadow-md">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                                <span class="material-symbols-outlined text-primary text-2xl">smart_display</span>
                             </div>
-                            <h3 class="text-xl font-bold mb-3 dark:text-white">Tech-Enabled Ops</h3>
-                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
-                                Manage your trips, track earnings, and view history through our advanced digital partner
-                                portal and driver application.
+                            <h3 class="text-lg font-bold mb-2 dark:text-white">Tech Platform</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">
+                                Partner portal to track trips & earnings.
                             </p>
                         </div>
                     </div>
                 </div>
             </section>
-            <!-- Registration Form Section -->
-            <section class="py-20 bg-white dark:bg-slate-900" id="register">
-                <div class="max-w-7xl mx-auto px-4 flex flex-col lg:flex-row gap-16">
+            
+            <!-- Registration Form Section - Shorter Text -->
+            <section class="py-16 bg-white dark:bg-slate-900" id="register">
+                <div class="max-w-7xl mx-auto px-4 flex flex-col lg:flex-row gap-12">
                     <div class="w-full lg:w-2/5">
-                        <h2 class="text-3xl font-black text-slate-900 dark:text-white mb-6">Register Your Vehicle</h2>
-                        <p class="text-slate-600 dark:text-slate-400 mb-8">
-                            Fill out the form to start your onboarding process. Our team will review your application
-                            and get in touch within 24-48 hours.
+                        <h2 class="text-2xl font-black text-slate-900 dark:text-white mb-4">Register Your Vehicle</h2>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-6">
+                            Fill the form. Our team will contact you within 24-48 hours.
                         </p>
-                        <div class="space-y-6">
-                            <div class="flex items-start gap-4">
-                                <div class="bg-secondary/20 p-2 rounded-lg">
-                                    <span class="material-symbols-outlined text-primary">info</span>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3">
+                                <div class="bg-secondary/20 p-1.5 rounded-lg">
+                                    <span class="material-symbols-outlined text-primary text-sm">info</span>
                                 </div>
                                 <div>
-                                    <p class="font-bold dark:text-white">Required Documents</p>
-                                    <p class="text-sm text-slate-500">RC, Insurance, Fitness Certificate, Permit, and
-                                        Driver's License.</p>
+                                    <p class="font-bold text-sm dark:text-white">Documents Required</p>
+                                    <p class="text-xs text-slate-500">RC, Insurance, Permit, Driver's License</p>
                                 </div>
                             </div>
-                            <div class="flex items-start gap-4">
-                                <div class="bg-secondary/20 p-2 rounded-lg">
-                                    <span class="material-symbols-outlined text-primary">car_rental</span>
+                            <div class="flex items-start gap-3">
+                                <div class="bg-secondary/20 p-1.5 rounded-lg">
+                                    <span class="material-symbols-outlined text-primary text-sm">car_rental</span>
                                 </div>
                                 <div>
-                                    <p class="font-bold dark:text-white">Vehicle Standards</p>
-                                    <p class="text-sm text-slate-500">We prioritize vehicles manufactured in the last 4
-                                        years in excellent condition.</p>
+                                    <p class="font-bold text-sm dark:text-white">Vehicle Standards</p>
+                                    <p class="text-xs text-slate-500">Manufactured in last 4 years</p>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="w-full lg:w-3/5">
-                        <div
-                            class="bg-background-light dark:bg-slate-800 p-8 lg:p-12 rounded-3xl shadow-lg border border-accent/20">
-                            <form action="#" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-background-light dark:bg-slate-800 p-6 lg:p-8 rounded-2xl shadow-lg border border-accent/20">
+                            <form action="#" class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div class="col-span-1 md:col-span-2">
-                                    <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Full
-                                        Name</label>
-                                    <input
-                                        class="w-full px-4 py-3 rounded-xl border border-accent/30 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
-                                        placeholder="John Doe" type="text" />
+                                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Full Name</label>
+                                    <input class="w-full px-3 py-2 text-sm rounded-lg border border-accent/30 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-primary" placeholder="John Doe" type="text" />
                                 </div>
                                 <div>
-                                    <label
-                                        class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Contact
-                                        Number</label>
-                                    <input
-                                        class="w-full px-4 py-3 rounded-xl border border-accent/30 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
-                                        placeholder="+91 98765 43210" type="tel" />
+                                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Phone</label>
+                                    <input class="w-full px-3 py-2 text-sm rounded-lg border border-accent/30 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-primary" placeholder="+91 98765 43210" type="tel" />
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Email
-                                        Address</label>
-                                    <input
-                                        class="w-full px-4 py-3 rounded-xl border border-accent/30 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
-                                        placeholder="john@example.com" type="email" />
+                                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Email</label>
+                                    <input class="w-full px-3 py-2 text-sm rounded-lg border border-accent/30 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-primary" placeholder="john@example.com" type="email" />
                                 </div>
                                 <div>
-                                    <label
-                                        class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Vehicle
-                                        Type</label>
-                                    <select
-                                        class="w-full px-4 py-3 rounded-xl border border-accent/30 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all">
+                                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Vehicle Type</label>
+                                    <select class="w-full px-3 py-2 text-sm rounded-lg border border-accent/30 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-primary">
                                         <option>Select Type</option>
-                                        <option>Premium Sedan</option>
-                                        <option>Executive SUV</option>
-                                        <option>Luxury MUV</option>
-                                        <option>Commuter Bus</option>
-                                        <option>Other</option>
+                                        <option>Sedan</option>
+                                        <option>SUV</option>
+                                        <option>MUV</option>
+                                        <option>Bus</option>
                                     </select>
                                 </div>
                                 <div>
-                                    <label
-                                        class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Vehicle
-                                        Model</label>
-                                    <input
-                                        class="w-full px-4 py-3 rounded-xl border border-accent/30 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
-                                        placeholder="e.g. Toyota Innova Hycross" type="text" />
+                                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Model</label>
+                                    <input class="w-full px-3 py-2 text-sm rounded-lg border border-accent/30 bg-white dark:bg-slate-900" placeholder="Toyota Innova" type="text" />
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Year
-                                        of Manufacture</label>
-                                    <input
-                                        class="w-full px-4 py-3 rounded-xl border border-accent/30 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
-                                        placeholder="2023" type="number" />
+                                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Year</label>
+                                    <input class="w-full px-3 py-2 text-sm rounded-lg border border-accent/30 bg-white dark:bg-slate-900" placeholder="2023" type="number" />
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">City
-                                        of Operation</label>
-                                    <input
-                                        class="w-full px-4 py-3 rounded-xl border border-accent/30 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
-                                        placeholder="e.g. Mumbai" type="text" />
+                                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">City</label>
+                                    <input class="w-full px-3 py-2 text-sm rounded-lg border border-accent/30 bg-white dark:bg-slate-900" placeholder="Mumbai" type="text" />
                                 </div>
-                                <div class="col-span-1 md:col-span-2 pt-4">
-                                    <button
-                                        class="w-full bg-primary text-white py-4 rounded-xl font-bold text-lg hover:bg-primary/90 transition-all shadow-lg"
-                                        type="submit">
-                                        Submit Registration Request
+                                <div class="col-span-1 md:col-span-2 pt-2">
+                                    <button class="w-full bg-primary text-white py-3 rounded-lg font-bold text-sm hover:bg-primary/90 transition-all" type="submit">
+                                        Submit Request
                                     </button>
-                                    <p class="text-xs text-center text-slate-500 mt-4">
-                                        By submitting, you agree to our Terms of Service and Privacy Policy.
+                                    <p class="text-xs text-center text-slate-500 mt-3">
+                                        By submitting, you agree to our Terms
                                     </p>
                                 </div>
                             </form>
@@ -269,56 +286,42 @@
                     </div>
                 </div>
             </section>
-            <!-- How It Works Section -->
-            <section class="py-20 bg-background-light dark:bg-background-dark/30">
+            
+            <!-- How It Works Section - Compact Steps -->
+            <section class="py-16 bg-background-light dark:bg-background-dark/30">
                 <div class="max-w-7xl mx-auto px-4">
-                    <div class="text-center mb-16">
-                        <h2 class="text-3xl font-black text-slate-900 dark:text-white mb-4">Onboarding Process</h2>
-                        <p class="text-slate-600 dark:text-slate-400">Simple three-step process to get your vehicle on
-                            the road.</p>
+                    <div class="text-center mb-10">
+                        <h2 class="text-2xl font-black text-slate-900 dark:text-white mb-1">Simple Process</h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">Three steps to get your vehicle on road</p>
                     </div>
-                    <div class="relative">
-                        <!-- Connecting Line (Desktop) -->
-                        <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-accent/20 -translate-y-1/2">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Step 1 -->
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center text-lg font-bold mb-3 ring-4 ring-white dark:ring-slate-900">1</div>
+                            <h3 class="text-base font-bold mb-1 dark:text-white">Register</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 max-w-[200px]">Submit vehicle details online</p>
                         </div>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-                            <!-- Step 1 -->
-                            <div class="relative flex flex-col items-center text-center z-10">
-                                <div
-                                    class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mb-6 ring-8 ring-white dark:ring-slate-900">
-                                    1</div>
-                                <h3 class="text-xl font-bold mb-2 dark:text-white">Registration</h3>
-                                <p class="text-slate-600 dark:text-slate-400">Submit your vehicle details through our
-                                    online portal or visit our office.</p>
-                            </div>
-                            <!-- Step 2 -->
-                            <div class="relative flex flex-col items-center text-center z-10">
-                                <div
-                                    class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mb-6 ring-8 ring-white dark:ring-slate-900">
-                                    2</div>
-                                <h3 class="text-xl font-bold mb-2 dark:text-white">Verification</h3>
-                                <p class="text-slate-600 dark:text-slate-400">Our team conducts a physical inspection of
-                                    the vehicle and verifies all legal documents.</p>
-                            </div>
-                            <!-- Step 3 -->
-                            <div class="relative flex flex-col items-center text-center z-10">
-                                <div
-                                    class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mb-6 ring-8 ring-white dark:ring-slate-900">
-                                    3</div>
-                                <h3 class="text-xl font-bold mb-2 dark:text-white">Onboarding</h3>
-                                <p class="text-slate-600 dark:text-slate-400">Sign the partnership agreement and get
-                                    access to our booking platform immediately.</p>
-                            </div>
+                        <!-- Step 2 -->
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center text-lg font-bold mb-3 ring-4 ring-white dark:ring-slate-900">2</div>
+                            <h3 class="text-base font-bold mb-1 dark:text-white">Verify</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 max-w-[200px]">Document & vehicle inspection</p>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center text-lg font-bold mb-3 ring-4 ring-white dark:ring-slate-900">3</div>
+                            <h3 class="text-base font-bold mb-1 dark:text-white">Onboard</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 max-w-[200px]">Sign agreement & start earning</p>
                         </div>
                     </div>
                 </div>
             </section>
         </main>
-       <!-- Footer placeholder -->
-    <div id="footer"></div>
+        <!-- Footer placeholder -->
+        <div id="footer"></div>
 
-    <!-- Include our component loader -->
-    <script src="/js/include.js"></script>
+        <!-- Include our component loader -->
+        <script src="/js/include.js"></script>
     </div>
 </body>
 

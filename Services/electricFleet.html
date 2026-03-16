@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sea Hawk Travels | Electric Fleet for Corporates</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Custom styles for flip cards and minor enhancements -->
+    <style>
+        /* Flip Card Styles */
+        .perspective {
+            perspective: 1000px;
+        }
+
+        .preserve-3d {
+            transform-style: preserve-3d;
+        }
+
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        .group:hover .group-hover\:rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Smooth transitions and icon colors */
+        .benefit-card {
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .benefit-icon {
+            color: #f59e0b;
+        }
+
+        /* Amber accent color */
+        .section-subhead {
+            color: #f59e0b;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        /* Custom gradient backgrounds */
+        .hero-gradient {
+            background: linear-gradient(105deg, #0b2a4a 0%, #1e4a6f 100%);
+        }
+
+        /* Darker primary */
+        .cta-gradient {
+            background: linear-gradient(105deg, #1e3a5f 0%, #2d4b75 100%);
+        }
+    </style>
+
+    <style>
+        * {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1280px;
+        }
+
+        /* Demo overlay styles (critical - must be in main CSS) */
+        .demo-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(3px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .demo-overlay.show {
+            display: flex !important;
+            opacity: 1 !important;
+        }
+
+        .demo-modal {
+            background: white;
+            max-width: 450px;
+            width: 90%;
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px black;
+            transform: scale(0.95);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            /* Reduced height - make it more compact */
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        /* Make the form more compact */
+        .demo-modal .p-8 {
+            padding: 1.5rem !important;
+        }
+
+        .demo-modal h3 {
+            font-size: 1.5rem !important;
+            margin-bottom: 0.25rem !important;
+        }
+
+        .demo-modal p.text-sm {
+            margin-bottom: 1rem !important;
+        }
+
+        .demo-modal .space-y-5 {
+            gap: 0.75rem !important;
+        }
+
+        .demo-modal .space-y-5>div {
+            margin-bottom: 0.5rem !important;
+        }
+
+        .demo-modal input,
+        .demo-modal select {
+            padding-top: 0.5rem !important;
+            padding-bottom: 0.5rem !important;
+        }
+
+        .demo-overlay.show .demo-modal {
+            transform: scale(1);
+        }
+
+        /* Header scroll effect */
+        .header-scrolled {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Rotate utility */
+        .rotate-180 {
+            transform: rotate(180deg);
+        }
+
+        /* Optional: make the form scrollable if content is too tall */
+        .demo-modal form {
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        /* Style the scrollbar for better appearance */
+        .demo-modal form::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .demo-modal form::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .demo-modal form::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 4px;
+        }
+
+        .demo-modal form::-webkit-scrollbar-thumb:hover {
+            background: #a0aec0;
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased text-gray-800">
+    <!-- Header Placeholder (will be loaded by component loader) -->
+    <div id="header"></div>
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+
+        <!-- ===== HERO SECTION WITH BACKGROUND IMAGE ===== -->
+        <section
+            class="relative hero-gradient text-white p-8 md:p-12 lg:p-16 rounded-3xl mb-16 shadow-xl min-h-[500px] flex items-center overflow-hidden">
+
+            <!-- Background Image with Overlay -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80"
+                    alt="Electric Car Fleet" class="w-full h-full object-cover">
+                <!-- Dark Gradient Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-r from-primary-900/95 via-primary-800/90 to-transparent">
+                </div>
+            </div>
+
+            <!-- Content (stays above the overlay) -->
+            <div class="relative z-10 max-w-4xl">
+                <!-- EV Badge -->
+                <div
+                    class="inline-flex items-center gap-2 bg-amber-400/20 backdrop-blur-sm text-amber-300 px-4 py-2 rounded-full mb-6 border border-amber-400/30">
+                    <i class="fas fa-charging-station text-amber-400"></i>
+                    <span class="text-sm font-semibold">Zero Emission • Sustainable • Future Ready</span>
+                </div>
+
+                <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight mb-6">
+                    <span class="block text-white drop-shadow-lg">TRANSFORMING EMPLOYEE COMMUTES</span>
+                    <span class="block text-amber-400 drop-shadow-lg">WITH OUR ELECTRIC FLEET FOR CORPORATES</span>
+                </h1>
+
+                <p
+                    class="text-lg md:text-xl text-gray-100 mb-8 max-w-3xl drop-shadow-md backdrop-blur-sm bg-black/10 p-4 rounded-xl">
+                    In today's fast-evolving world, sustainability drives corporate decisions. Sea Hawk Travels leads
+                    sustainable mobility in India with its Electric Fleets, promoting eco-friendly employee transport.
+                    We envision businesses seamlessly integrating environmental responsibility into daily operations.
+                </p>
+
+                <!-- Stats Badges -->
+                <div class="flex flex-wrap gap-6 mb-8">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-car text-amber-400"></i>
+                        <span class="text-sm">200+ EVs</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-city text-amber-400"></i>
+                        <span class="text-sm">10+ Cities</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-tree text-amber-400"></i>
+                        <span class="text-sm">5000+ Tons CO₂ Saved</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contact"
+                        class="inline-flex items-center gap-2 bg-amber-400 text-primary-900 font-bold px-8 py-4 rounded-full hover:bg-amber-300 transition-all shadow-lg transform hover:scale-105">
+                        <i class="fas fa-bolt"></i> Explore EV Fleet
+                    </a>
+                    <a href="tel:+919999644907"
+                        class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md border-2 border-white/40 text-white px-8 py-4 rounded-full font-semibold hover:bg-white/30 transition-all transform hover:scale-105">
+                        <i class="fas fa-phone-alt"></i> +91-9999-644-907
+                    </a>
+                </div>
+
+                <!-- Trust Indicators -->
+                <div class="mt-8 flex items-center gap-4 text-sm text-gray-200">
+                    <div class="flex items-center gap-1">
+                        <i class="fas fa-shield-alt text-amber-400"></i>
+                        <span>ISO Certified</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <i class="fas fa-certificate text-amber-400"></i>
+                        <span>Govt. Approved</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <i class="fas fa-users text-amber-400"></i>
+                        <span>10k+ Corporate Clients</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decorative Elements -->
+            <div class="absolute bottom-0 right-0 w-64 h-64 bg-amber-400/10 rounded-full blur-3xl"></div>
+            <div class="absolute top-0 left-1/4 w-32 h-32 bg-amber-400/20 rounded-full blur-2xl"></div>
+        </section>
+
+        <!-- ===== LEADING THE WAY SECTION ===== -->
+        <section class="mb-16">
+            
+            <h3 class="text-3xl md:text-4xl font-bold text-primary-900 mb-6 text-center">IN SUSTAINABLE CORPORATE EV MOBILITY</h3>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4 text-gray-700">
+                    <p class="text-lg">With over 25 years of experience in the transportation industry, Sea Hawk Travels
+                        is a key player in India's green revolution. As an early adopter of the Government of India's
+                        electric fleet initiative, we have been at the forefront of sustainable transportation.</p>
+                    <p>We drive sustainability with a growing fleet of electric vehicles for employee transportation and
+                        corporate rentals. As companies embrace greener practices, we are building a nationwide EV
+                        ecosystem that meets corporate transportation needs while promoting a cleaner, healthier
+                        environment.</p>
+                    <p>By integrating electric fleets for corporate needs, we reduce carbon footprints, cut air
+                        pollution, and contribute to a greener future. Our commitment to innovation ensures efficient,
+                        future-ready EV solutions in India.</p>
+                    <p class="font-semibold text-primary-900 text-xl pt-2">Join us in driving toward an electrified
+                        tomorrow!</p>
+                </div>
+                <div class="bg-blue-50 p-6 rounded-2xl">
+                    <img src="/assets/Electric.png" alt="Electric Fleet India"
+                        class="rounded-xl shadow-lg w-full h-auto">
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== REVOLUTIONIZING SECTION ===== -->
+        <section class="mb-16 bg-gray-50 p-8 md:p-12 rounded-3xl" style="background-color: #cbd5e0;">
+            <h2 class="text-3xl md:text-3xl font-bold text-primary-900 mb-4 text-center">Revolutionizing Corporate Transportation
+                with Electric Fleets</h2>
+            <p class="text-lg text-gray-700 max-w-7xl text-center">Sea Hawk Travels' electric vehicle initiative is transforming how
+                companies approach employee and corporate transportation. Our EV fleet addresses critical environmental
+                concerns, reduces reliance on traditional fuel sources, and embraces advanced technology for a cleaner,
+                greener future. With every journey, we are accelerating the transition towards an eco-friendly
+                transportation ecosystem—one that prioritizes environmental sustainability without compromising on
+                quality or efficiency.</p>
+        </section>
+
+        <!-- ===== WHY CHOOSE US - BENEFITS GRID ===== -->
+        <section class="mb-16 py-8" style="background-color: #EEF0EE;">
+            <h2 class="text-3xl md:text-3xl font-bold text-primary-900 mb-8 text-center">Why Choose Sea Hawk Travels'
+                Electric Fleets for Employee Transportation?</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-10">When you choose Sea Hawk's electric fleet,
+                you're partnering with a company committed to driving sustainable and innovative corporate mobility.
+                Here's why businesses trust us:</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
+                <!-- Benefit Card 1 -->
+                <div
+                    class="benefit-card bg-white p-6 rounded-xl shadow border border-gray-100 flex flex-col items-center text-center">
+                    <div class="benefit-icon text-4xl mb-3"><i class="fas fa-leaf"></i></div>
+                    <h3 class="font-bold text-xl text-primary-900 mb-2">Reduced Carbon Footprint</h3>
+                    <p class="text-gray-600">Significantly lower emissions with our zero-emission electric fleet.</p>
+                </div>
+                <!-- Benefit Card 2 -->
+                <div
+                    class="benefit-card bg-white p-6 rounded-xl shadow border border-gray-100 flex flex-col items-center text-center">
+                    <div class="benefit-icon text-4xl mb-3"><i class="fas fa-coins"></i></div>
+                    <h3 class="font-bold text-xl text-primary-900 mb-2">Cost-Effective Solutions</h3>
+                    <p class="text-gray-600">Reduce fuel and maintenance costs with efficient EV operations.</p>
+                </div>
+                <!-- Benefit Card 3 -->
+                <div
+                    class="benefit-card bg-white p-6 rounded-xl shadow border border-gray-100 flex flex-col items-center text-center">
+                    <div class="benefit-icon text-4xl mb-3"><i class="fas fa-heartbeat"></i></div>
+                    <h3 class="font-bold text-xl text-primary-900 mb-2">Improved Employee Health & Air Quality</h3>
+                    <p class="text-gray-600">Zero tailpipe emissions contribute to cleaner air in your city.</p>
+                </div>
+                <!-- Benefit Card 4 -->
+                <div
+                    class="benefit-card bg-white p-6 rounded-xl shadow border border-gray-100 flex flex-col items-center text-center">
+                    <div class="benefit-icon text-4xl mb-3"><i class="fas fa-microchip"></i></div>
+                    <h3 class="font-bold text-xl text-primary-900 mb-2">Technologically Driven Operations</h3>
+                    <p class="text-gray-600">Advanced telematics and fleet management for optimal efficiency.</p>
+                </div>
+                <!-- Benefit Card 5 -->
+                <div
+                    class="benefit-card bg-white p-6 rounded-xl shadow border border-gray-100 flex flex-col items-center text-center">
+                    <div class="benefit-icon text-4xl mb-3"><i class="fas fa-charging-station"></i></div>
+                    <h3 class="font-bold text-xl text-primary-900 mb-2">Efficient Charging Infrastructure</h3>
+                    <p class="text-gray-600">Robust charging network ensuring maximum vehicle uptime.</p>
+                </div>
+                <!-- Benefit Card 6 -->
+                <div
+                    class="benefit-card bg-white p-6 rounded-xl shadow border border-gray-100 flex flex-col items-center text-center">
+                    <div class="benefit-icon text-4xl mb-3"><i class="fas fa-shield-alt"></i></div>
+                    <h3 class="font-bold text-xl text-primary-900 mb-2">Secure and Safe Rides</h3>
+                    <p class="text-gray-600">Trained drivers, GPS tracking, and 24/7 support for complete safety.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== THE FUTURE IS HERE SECTION ===== -->
+        <section class="mb-16 bg-amber-50 p-8 md:p-12 rounded-3xl">
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-3xl font-bold text-primary-900 mb-4">The Future of Sustainable
+                        Transportation is Here</h2>
+                    <p class="text-lg text-gray-700 mb-4">At Sea Hawk, we're at the forefront of the electric mobility
+                        revolution with our eco-friendly, cost-efficient, and safe electric vehicle fleet. We help
+                        businesses reduce their carbon footprint, improve operational efficiency, and enhance employee
+                        well-being.</p>
+                    <p class="text-lg text-gray-700 mb-4">By choosing Sea Hawk, you're making a positive environmental
+                        impact while driving your company toward a more sustainable and cost-effective future.</p>
+                    <p class="text-xl font-bold text-primary-900">Together, we can create a smarter, greener tomorrow
+                        where sustainable transportation is the standard.</p>
+                </div>
+                <div class="flex justify-center">
+                   <img src="/assets/image.png" alt="">
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PAN INDIA ELECTRIC CABS WITH FLIP CARDS ===== -->
+        <section class="mb-20 py-8 rounded-lg" style="background-color: #32557D;">
+            <h2 class="text-3xl md:text-3xl font-bold text-white mb-4 text-center ">Pan India Electric Cab Services</h2>
+            <p class="text-gray-200 mb-10 text-lg text-center">Sea Hawk Travels is proud to offer emission free comfortable electric
+                cab services in India's key cities for everyday work commutes. Whether you're in Delhi, Gurugram, Noida,
+                Mumbai, Pune, Bengaluru, Hyderabad, Chennai, Indore or Kolkata, our EV services guarantee
+                sustainability, safety, and reliability for all corporate and business-related travels.</p>
+
+            <!-- Cities Grid - 3 per row with flip cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
+                <!-- Delhi NCR Flip Card -->
+                <div class="group perspective h-72">
+                    <div class="relative preserve-3d group-hover:rotate-y-180 duration-700 w-full h-full">
+                        <!-- Front -->
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-white p-6 rounded-xl shadow border border-gray-200">
+                            <div class="flex flex-col h-full">
+                                <i class="fas fa-map-pin text-amber-400 text-3xl mb-3"></i>
+                                <h3 class="text-xl font-bold text-primary-900">Electric Cabs in Delhi NCR</h3>
+                                <p class="text-gray-600 text-sm mt-2 flex-grow">Premium electric cab services in Delhi
+                                    NCR, covering New Delhi, Gurgaon, and Noida.</p>
+                                <span class="text-amber-500 text-sm mt-2">Hover for more <i
+                                        class="fas fa-arrow-right ml-1"></i></span>
+                            </div>
+                        </div>
+                        <!-- Back -->
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-gradient-to-br from-primary-800 to-primary-600 p-6 rounded-xl shadow rotate-y-180 text-white">
+                            <div class="flex flex-col h-full">
+                                <p class="text-sm flex-grow">Sea Hawk Travels offers premium electric cab services in
+                                    Delhi NCR. Enjoy smooth, sustainable mobility solutions designed to align perfectly
+                                    with your business needs.</p>
+                                <a href="#"
+                                    class="text-amber-300 font-semibold text-sm inline-flex items-center gap-1 mt-3 hover:gap-2 transition-all">Read
+                                    More <i class="fas fa-chevron-right text-xs"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Mumbai Flip Card -->
+                <div class="group perspective h-72">
+                    <div class="relative preserve-3d group-hover:rotate-y-180 duration-700 w-full h-full">
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-white p-6 rounded-xl shadow border border-gray-200">
+                            <div class="flex flex-col h-full">
+                                <i class="fas fa-map-pin text-amber-400 text-3xl mb-3"></i>
+                                <h3 class="text-xl font-bold text-primary-900">Electric Cabs in Mumbai</h3>
+                                <p class="text-gray-600 text-sm mt-2 flex-grow">Elevate your travel experience with
+                                    electric cab services in Mumbai.</p>
+                                <span class="text-amber-500 text-sm mt-2">Hover for more <i
+                                        class="fas fa-arrow-right ml-1"></i></span>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-gradient-to-br from-primary-800 to-primary-600 p-6 rounded-xl shadow rotate-y-180 text-white">
+                            <div class="flex flex-col h-full">
+                                <p class="text-sm flex-grow">Experience punctuality, comfort, and eco-friendly
+                                    transportation with Sea Hawk Travels' electric cab services in Mumbai for
+                                    hassle-free journeys.</p>
+                                <a href="#"
+                                    class="text-amber-300 font-semibold text-sm inline-flex items-center gap-1 mt-3 hover:gap-2 transition-all">Read
+                                    More <i class="fas fa-chevron-right text-xs"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pune Flip Card -->
+                <div class="group perspective h-72">
+                    <div class="relative preserve-3d group-hover:rotate-y-180 duration-700 w-full h-full">
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-white p-6 rounded-xl shadow border border-gray-200">
+                            <div class="flex flex-col h-full">
+                                <i class="fas fa-map-pin text-amber-400 text-3xl mb-3"></i>
+                                <h3 class="text-xl font-bold text-primary-900">Electric Cabs in Pune</h3>
+                                <p class="text-gray-600 text-sm mt-2 flex-grow">Reliable electric cab services in Pune
+                                    offering timely corporate rides.</p>
+                                <span class="text-amber-500 text-sm mt-2">Hover for more <i
+                                        class="fas fa-arrow-right ml-1"></i></span>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-gradient-to-br from-primary-800 to-primary-600 p-6 rounded-xl shadow rotate-y-180 text-white">
+                            <div class="flex flex-col h-full">
+                                <p class="text-sm flex-grow">Sea Hawk Travels brings reliable electric cab services in
+                                    Pune, offering timely and comfortable corporate rides that enhance your travel
+                                    experience.</p>
+                                <a href="#"
+                                    class="text-amber-300 font-semibold text-sm inline-flex items-center gap-1 mt-3 hover:gap-2 transition-all">Read
+                                    More <i class="fas fa-chevron-right text-xs"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Bangalore Flip Card -->
+                <div class="group perspective h-72">
+                    <div class="relative preserve-3d group-hover:rotate-y-180 duration-700 w-full h-full">
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-white p-6 rounded-xl shadow border border-gray-200">
+                            <div class="flex flex-col h-full">
+                                <i class="fas fa-map-pin text-amber-400 text-3xl mb-3"></i>
+                                <h3 class="text-xl font-bold text-primary-900">Electric Cabs in Bangalore</h3>
+                                <p class="text-gray-600 text-sm mt-2 flex-grow">Seamless electric cab services with
+                                    experienced drivers.</p>
+                                <span class="text-amber-500 text-sm mt-2">Hover for more <i
+                                        class="fas fa-arrow-right ml-1"></i></span>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-gradient-to-br from-primary-800 to-primary-600 p-6 rounded-xl shadow rotate-y-180 text-white">
+                            <div class="flex flex-col h-full">
+                                <p class="text-sm flex-grow">Sea Hawk Travels delivers seamless electric cab services in
+                                    Bangalore with experienced drivers and a premium electric fleet for productive and
+                                    sustainable journeys.</p>
+                                <a href="#"
+                                    class="text-amber-300 font-semibold text-sm inline-flex items-center gap-1 mt-3 hover:gap-2 transition-all">Read
+                                    More <i class="fas fa-chevron-right text-xs"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hyderabad Flip Card -->
+                <div class="group perspective h-72">
+                    <div class="relative preserve-3d group-hover:rotate-y-180 duration-700 w-full h-full">
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-white p-6 rounded-xl shadow border border-gray-200">
+                            <div class="flex flex-col h-full">
+                                <i class="fas fa-map-pin text-amber-400 text-3xl mb-3"></i>
+                                <h3 class="text-xl font-bold text-primary-900">Electric Cabs in Hyderabad</h3>
+                                <p class="text-gray-600 text-sm mt-2 flex-grow">Simplify your work commute with electric
+                                    cabs in Hyderabad.</p>
+                                <span class="text-amber-500 text-sm mt-2">Hover for more <i
+                                        class="fas fa-arrow-right ml-1"></i></span>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-gradient-to-br from-primary-800 to-primary-600 p-6 rounded-xl shadow rotate-y-180 text-white">
+                            <div class="flex flex-col h-full">
+                                <p class="text-sm flex-grow">Simplify your daily work commute needs with Sea Hawk
+                                    Travels' electric cab services in Hyderabad. Enjoy hassle-free, professional
+                                    transportation designed for sustainability.</p>
+                                <a href="#"
+                                    class="text-amber-300 font-semibold text-sm inline-flex items-center gap-1 mt-3 hover:gap-2 transition-all">Read
+                                    More <i class="fas fa-chevron-right text-xs"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Chennai Flip Card -->
+                <div class="group perspective h-72">
+                    <div class="relative preserve-3d group-hover:rotate-y-180 duration-700 w-full h-full">
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-white p-6 rounded-xl shadow border border-gray-200">
+                            <div class="flex flex-col h-full">
+                                <i class="fas fa-map-pin text-amber-400 text-3xl mb-3"></i>
+                                <h3 class="text-xl font-bold text-primary-900">Electric Cabs in Chennai</h3>
+                                <p class="text-gray-600 text-sm mt-2 flex-grow">Personalized electric cab services in
+                                    Chennai.</p>
+                                <span class="text-amber-500 text-sm mt-2">Hover for more <i
+                                        class="fas fa-arrow-right ml-1"></i></span>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-gradient-to-br from-primary-800 to-primary-600 p-6 rounded-xl shadow rotate-y-180 text-white">
+                            <div class="flex flex-col h-full">
+                                <p class="text-sm flex-grow">Sea Hawk Travels offers personalized electric cab services
+                                    in Chennai, providing flexible and eco-friendly transport options for the corporate
+                                    community.</p>
+                                <a href="#"
+                                    class="text-amber-300 font-semibold text-sm inline-flex items-center gap-1 mt-3 hover:gap-2 transition-all">Read
+                                    More <i class="fas fa-chevron-right text-xs"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Indore Flip Card -->
+                <div class="group perspective h-72">
+                    <div class="relative preserve-3d group-hover:rotate-y-180 duration-700 w-full h-full">
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-white p-6 rounded-xl shadow border border-gray-200">
+                            <div class="flex flex-col h-full">
+                                <i class="fas fa-map-pin text-amber-400 text-3xl mb-3"></i>
+                                <h3 class="text-xl font-bold text-primary-900">Electric Cabs in Indore</h3>
+                                <p class="text-gray-600 text-sm mt-2 flex-grow">Dependable electric cab services in
+                                    India's cleanest city.</p>
+                                <span class="text-amber-500 text-sm mt-2">Hover for more <i
+                                        class="fas fa-arrow-right ml-1"></i></span>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-gradient-to-br from-primary-800 to-primary-600 p-6 rounded-xl shadow rotate-y-180 text-white">
+                            <div class="flex flex-col h-full">
+                                <p class="text-sm flex-grow">Sea Hawk Travels delivers dependable electric cab services
+                                    in Indore, ensuring smooth, sustainable employee transportation in India's cleanest
+                                    city.</p>
+                                <a href="#"
+                                    class="text-amber-300 font-semibold text-sm inline-flex items-center gap-1 mt-3 hover:gap-2 transition-all">Read
+                                    More <i class="fas fa-chevron-right text-xs"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Kolkata Flip Card -->
+                <div class="group perspective h-72">
+                    <div class="relative preserve-3d group-hover:rotate-y-180 duration-700 w-full h-full">
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-white p-6 rounded-xl shadow border border-gray-200">
+                            <div class="flex flex-col h-full">
+                                <i class="fas fa-map-pin text-amber-400 text-3xl mb-3"></i>
+                                <h3 class="text-xl font-bold text-primary-900">Electric Cabs in Kolkata</h3>
+                                <p class="text-gray-600 text-sm mt-2 flex-grow">Blend of tradition and sustainability.
+                                </p>
+                                <span class="text-amber-500 text-sm mt-2">Hover for more <i
+                                        class="fas fa-arrow-right ml-1"></i></span>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute backface-hidden w-full h-full bg-gradient-to-br from-primary-800 to-primary-600 p-6 rounded-xl shadow rotate-y-180 text-white">
+                            <div class="flex flex-col h-full">
+                                <p class="text-sm flex-grow">Experience the perfect blend of tradition and
+                                    sustainability with Sea Hawk Travels' electric cab services in Kolkata. Enjoy
+                                    efficient and sophisticated business travel solutions.</p>
+                                <a href="#"
+                                    class="text-amber-300 font-semibold text-sm inline-flex items-center gap-1 mt-3 hover:gap-2 transition-all">Read
+                                    More <i class="fas fa-chevron-right text-xs"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FAQ SECTION ===== -->
+        <section class="mb-16" id="faq">
+            <h2 class="text-3xl md:text-3xl font-bold text-primary-900 mb-8">Electric Fleet Services FAQs</h2>
+            <div class="space-y-4">
+                <details class="group bg-white border border-gray-200 rounded-xl p-6" style="background-color: #EEF0EE;">
+                    <summary class="flex justify-between items-center cursor-pointer list-none">
+                        <span class="font-semibold text-lg text-primary-900">What types of electric vehicles are in your
+                            fleet?</span>
+                        <i class="fas fa-chevron-down group-open:rotate-180 transition-transform text-amber-400"></i>
+                    </summary>
+                    <p class="mt-4 text-gray-700">Our fleet features premium electric vehicles from leading brands like
+                        Tata, Mahindra, Hyundai and more. We offer a diverse selection of sedans and SUVs tailored to
+                        meet the unique requirements of corporate transportation, ensuring eco-friendly, comfortable,
+                        and reliable travel solutions.</p>
+                </details>
+                <details class="group bg-white border border-gray-200 rounded-xl p-6" style="background-color: #EEF0EE;">
+                    <summary class="flex justify-between items-center cursor-pointer list-none">
+                        <span class="font-semibold text-lg text-primary-900">What are the benefits of switching to an
+                            electric fleet?</span>
+                        <i class="fas fa-chevron-down group-open:rotate-180 transition-transform text-amber-400"></i>
+                    </summary>
+                    <p class="mt-4 text-gray-700">Electric mobility reduces carbon emissions, lowers fuel costs,
+                        provides quiet and comfortable rides, and aligns with corporate sustainability goals. It
+                        promotes environmental responsibility and supports green initiatives, making electric fleets an
+                        ideal choice for businesses in India.</p>
+                </details>
+                <details class="group bg-white border border-gray-200 rounded-xl p-6" style="background-color: #EEF0EE;">
+                    <summary class="flex justify-between items-center cursor-pointer list-none">
+                        <span class="font-semibold text-lg text-primary-900">In which cities do you operate electric
+                            cabs?</span>
+                        <i class="fas fa-chevron-down group-open:rotate-180 transition-transform text-amber-400"></i>
+                    </summary>
+                    <p class="mt-4 text-gray-700">Yes, we operate our electric cabs in Delhi, Gurgaon, Noida, Mumbai,
+                        Pune, Bengaluru, Hyderabad, Chennai, Indore, Kolkata; some of the major cities across India.</p>
+                </details>
+                <details class="group bg-white border border-gray-200 rounded-xl p-6" style="background-color: #EEF0EE;">
+                    <summary class="flex justify-between items-center cursor-pointer list-none">
+                        <span class="font-semibold text-lg text-primary-900">How can I book an electric cab for my
+                            company?</span>
+                        <i class="fas fa-chevron-down group-open:rotate-180 transition-transform text-amber-400"></i>
+                    </summary>
+                    <p class="mt-4 text-gray-700">You can easily fill out the contact form on our website or contacting
+                        us directly at +91-9999-644-907 or info@seahawktravels.in Our team will be happy to assist you
+                        for electric cab services across India.</p>
+                </details>
+                <details class="group bg-white border border-gray-200 rounded-xl p-6" style="background-color: #EEF0EE;">
+                    <summary class="flex justify-between items-center cursor-pointer list-none">
+                        <span class="font-semibold text-lg text-primary-900">How does Sea Hawk Travels ensure
+                            cost-effectiveness with EVs?</span>
+                        <i class="fas fa-chevron-down group-open:rotate-180 transition-transform text-amber-400"></i>
+                    </summary>
+                    <p class="mt-4 text-gray-700">Sea Hawk Travels offers cost-effective, eco-friendly electric fleet
+                        solutions that significantly benefit businesses. These include lower fuel and maintenance costs,
+                        reduced carbon emissions, and a sustainable transportation solution. Our electric vehicles help
+                        companies save on operational expenses while supporting eco-friendly practices and meeting
+                        sustainability goals, making them an ideal choice for corporate transportation.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT/CTA SECTION WITH FORM ===== -->
+        <section class="cta-gradient text-white p-8 md:p-12 rounded-3xl mb-8" id="contact">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div class="text-center lg:text-left">
+                    <h3 class="text-3xl md:text-4xl font-bold mb-4">Experience Electric Luxury Today</h3>
+                    <p class="text-lg text-gray-200 max-w-2xl lg:max-w-none mx-auto lg:mx-0 mb-6">Contact us for a
+                        customized quote and elevate your sustainable journey with our premium EV fleet.</p>
+                    <div
+                        class="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="tel:+919999644907"
+                            class="inline-flex items-center justify-center gap-2 bg-amber-400 text-primary-900 px-6 py-3 rounded-full font-semibold hover:bg-amber-300 transition-all shadow-lg"><i
+                                class="fas fa-phone-alt"></i> +91-9999-644-907</a>
+                        <a href="mailto:info@seahawktravels.in"
+                            class="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-sm border border-white/30 text-white px-6 py-3 rounded-full font-semibold hover:bg-white/20 transition-all"><i
+                                class="fas fa-envelope"></i> info@seahawktravels.in</a>
+                    </div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+                    <h4 class="text-2xl font-bold mb-4">Get a Free EV Quote</h4>
+                    <form id="contactForm" onsubmit="event.preventDefault(); alert('Form submitted (demo).');"
+                        class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div><label class="block text-sm font-medium mb-1 text-gray-200">First Name</label><input
+                                    type="text" required
+                                    class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-amber-400"
+                                    placeholder="John"></div>
+                            <div><label class="block text-sm font-medium mb-1 text-gray-200">Last Name</label><input
+                                    type="text" required
+                                    class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-amber-400"
+                                    placeholder="Doe"></div>
+                        </div>
+                        <div><label class="block text-sm font-medium mb-1 text-gray-200">Email Address</label><input
+                                type="email" required
+                                class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-amber-400"
+                                placeholder="john.doe@example.com"></div>
+                        <div><label class="block text-sm font-medium mb-1 text-gray-200">Phone Number</label><input
+                                type="tel" required
+                                class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-amber-400"
+                                placeholder="+91 98765 43210"></div>
+                        <div><label class="block text-sm font-medium mb-1 text-gray-200">Service Required</label>
+                            <select required
+                                class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/20 text-white focus:outline-none focus:border-amber-400">
+                                <option value="" disabled selected class="bg-primary-900">Select a service</option>
+                                <option value="ev-fleet" class="bg-primary-900">EV Fleet for Corporates</option>
+                                <option value="electric-cab" class="bg-primary-900">Electric Cab</option>
+                                <option value="info" class="bg-primary-900">General Inquiry</option>
+                            </select>
+                        </div>
+                        <div><label class="block text-sm font-medium mb-1 text-gray-200">City</label>
+                            <select required
+                                class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/20 text-white focus:outline-none focus:border-amber-400">
+                                <option value="" disabled selected class="bg-primary-900">Select your city</option>
+                                <option class="bg-primary-900">Delhi NCR</option>
+                                <option class="bg-primary-900">Mumbai</option>
+                                <option class="bg-primary-900">Bangalore</option>
+                                <option class="bg-primary-900">Hyderabad</option>
+                                <option class="bg-primary-900">Chennai</option>
+                                <option class="bg-primary-900">Pune</option>
+                                <option class="bg-primary-900">Kolkata</option>
+                                <option class="bg-primary-900">Indore</option>
+                            </select>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-amber-400 text-primary-900 font-bold py-4 px-6 rounded-lg hover:bg-amber-300 transition-all duration-300 flex items-center justify-center gap-2 text-lg"><i
+                                class="fas fa-paper-plane"></i> Request EV Callback</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+      <!-- Footer placeholder -->
+ <div id="footer" style="background-color: #0a2540;"></div>
+
+    <!-- Component Loader -->
+    <script src="/js/include.js"></script>
+
+    <!-- JavaScript for optional enhancements -->
+    <script>
+        // Add any interactive JS here if needed, like phone validation
+        document.querySelectorAll('input[type="tel"]').forEach(input => {
+            input.addEventListener('input', function (e) {
+                this.value = this.value.replace(/[^0-9+]/g, '');
+            });
+        });
+    </script>
+</body>
+
+</html>
