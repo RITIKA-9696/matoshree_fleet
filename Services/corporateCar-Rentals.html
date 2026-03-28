@@ -14,7 +14,7 @@
       --navy: #0a2540;
       --gold: #d4a02b;
       --light-gold: #f5e7c8;
-     
+
     }
 
     /* body {
@@ -324,7 +324,8 @@
       <p class="text-lg leading-relaxed text-gray-700">Finding the perfect partner for your corporate car rental needs
         is now easier than ever with MAY Fleet Solutions. With over 25 years of expertise and a proven track record of
         delivering excellence, we’ve established ourselves as a leading pan India car rental company for corporates.</p>
-      <p class="text-lg leading-relaxed mt-5">Whether you require short-term assistance or long-term commitment, our
+      <p class="text-lg leading-relaxed mt-5 text-gray-700">Whether you require short-term assistance or long-term
+        commitment, our
         tailor-made corporate car rental services are designed to meet the diverse needs of businesses, professionals,
         expatriates, and high-end organizations. With a premium fleet of over 5,000 Luxury and electric vehicles, driven
         by professional chauffeurs, we ensure a seamless and comfortable travel experience. We take pride in delivering
@@ -373,237 +374,7 @@
         efficiency, safety, and reliability, we ensure your employees a smooth and hassle-free commute experience.</p>
     </section>
 
-    <!-- Pan India section – flip on hover (CSS only, no click) -->
-    <section class="mb-20">
-      <h2 class="text-3xl font-bold text-navy mb-4">Pan India Corporate Car Rental Service</h2>
-      <p class="text-gray-600 mb-10 text-lg">MAY Fleet proudly delivers top-notch corporate car rental solutions across
-        Delhi, Gurugram, Noida, Mumbai, Pune, Bengaluru, Hyderabad, Chennai, Indore and Kolkata. Our services emphasize
-        dependability, safety, and efficiency, ensuring your team enjoys a smooth and effortless travel experience.</p>
 
-      <style>
-        /* hover flip card styles – only for this section */
-        .hover-flip-card {
-          background-color: transparent;
-          height: 300px;
-          /* slightly reduced height for better 3-column fit */
-          perspective: 1600px;
-        }
-
-        .hover-flip-inner {
-          position: relative;
-          width: 100%;
-          height: 100%;
-          transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-          transform-style: preserve-3d;
-          border-radius: 1.5rem;
-          box-shadow: 0 10px 25px -5px rgba(10, 37, 64, 0.1);
-        }
-
-        .hover-flip-card:hover .hover-flip-inner {
-          transform: rotateY(180deg);
-        }
-
-        .hover-flip-front,
-        .hover-flip-back {
-          position: absolute;
-          width: 100%;
-          height: 100%;
-          backface-visibility: hidden;
-          border-radius: 1.5rem;
-          padding: 1.5rem;
-          background: white;
-          border-top: 4px solid #d4a02b;
-          /* gold */
-          overflow-y: auto;
-          box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.1);
-        }
-
-        .hover-flip-front {
-          transform: rotateY(0deg);
-        }
-
-        .hover-flip-back {
-          transform: rotateY(180deg);
-          background-color: #fefcf5;
-          border-top: 4px solid #0a2540;
-          /* navy */
-        }
-
-        /* small hint */
-        .flip-hint {
-          font-size: 0.75rem;
-          color: #d4a02b;
-          margin-top: 0.5rem;
-          display: flex;
-          align-items: center;
-          gap: 0.25rem;
-          opacity: 0.8;
-        }
-
-        /* make all cards equal height */
-        .hover-flip-front p,
-        .hover-flip-back p {
-          font-size: 0.95rem;
-          line-height: 1.5;
-        }
-      </style>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Delhi NCR hover flip card -->
-        <div class="hover-flip-card">
-          <div class="hover-flip-inner">
-            <!-- front -->
-            <div class="hover-flip-front">
-              <h3 class="text-xl font-bold text-navy mb-2"><i class="fas fa-map-pin text-gold mr-2"></i>Delhi NCR</h3>
-              <p class="text-gray-600 text-sm">Corporate cab services covering Delhi, Gurgaon and Noida. Smooth, safe
-                commutes aligned with your business operations.</p>
-              <div class="flip-hint"><i class="fas fa-mouse-pointer text-xs"></i> hover to flip →</div>
-            </div>
-            <!-- back (extra) -->
-            <div class="hover-flip-back">
-              <i class="fas fa-info-circle text-gold text-xl mb-2 block"></i>
-              <h4 class="font-bold text-navy text-base mb-1">Additional details</h4>
-              <p class="text-gray-600 text-xs">Sedans, SUVs & EVs with GPS tracking. 24x7 support. Dedicated account
-                manager on request.</p>
-              <div class="flip-hint mt-3"><i class="fas fa-undo-alt"></i> hover out</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Mumbai hover flip card -->
-        <div class="hover-flip-card">
-          <div class="hover-flip-inner">
-            <div class="hover-flip-front">
-              <h3 class="text-xl font-bold text-navy mb-2"><i class="fas fa-map-pin text-gold mr-2"></i>Mumbai</h3>
-              <p class="text-gray-600 text-sm">Corporate cab services in Mumbai offering punctuality, comfort, and
-                efficiency for hassle-free travel.</p>
-              <div class="flip-hint"><i class="fas fa-mouse-pointer text-xs"></i> hover to flip →</div>
-            </div>
-            <div class="hover-flip-back">
-              <i class="fas fa-info-circle text-gold text-xl mb-2"></i>
-              <h4 class="font-bold text-navy text-base mb-1">Additional information</h4>
-              <p class="text-gray-600 text-xs">Dedicated account managers. Luxury cars with trained chauffeurs.
-                Real-time tracking & priority support.</p>
-              <div class="flip-hint mt-3"><i class="fas fa-undo-alt"></i> hover out</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Pune hover flip card -->
-        <div class="hover-flip-card">
-          <div class="hover-flip-inner">
-            <div class="hover-flip-front">
-              <h3 class="text-xl font-bold text-navy mb-2"><i class="fas fa-map-pin text-gold mr-2"></i>Pune</h3>
-              <p class="text-gray-600 text-sm">Reliable corporate mobility with well-designed cab services ensuring
-                timely, comfortable commutes.</p>
-              <div class="flip-hint"><i class="fas fa-mouse-pointer"></i> hover to flip →</div>
-            </div>
-            <div class="hover-flip-back">
-              <i class="fas fa-info-circle text-gold text-xl mb-2"></i>
-              <h4 class="font-bold text-navy text-base mb-1">Additional information</h4>
-              <p class="text-gray-600 text-xs">Flexible packages for IT parks. Real-time tracking, EV options, and
-                professional chauffeurs.</p>
-              <div class="flip-hint mt-3"><i class="fas fa-undo-alt"></i> hover out</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bangalore hover flip card -->
-        <div class="hover-flip-card">
-          <div class="hover-flip-inner">
-            <div class="hover-flip-front">
-              <h3 class="text-xl font-bold text-navy mb-2"><i class="fas fa-map-pin text-gold mr-2"></i>Bangalore</h3>
-              <p class="text-gray-600 text-sm">Seamless corporate cab services with experienced drivers and prompt
-                service for your team.</p>
-              <div class="flip-hint"><i class="fas fa-mouse-pointer"></i> hover to flip →</div>
-            </div>
-            <div class="hover-flip-back">
-              <i class="fas fa-info-circle text-gold text-xl mb-2"></i>
-              <h4 class="font-bold text-navy text-base mb-1">Additional information</h4>
-              <p class="text-gray-600 text-xs">Special plans for tech companies. Electric cabs, 24x7 control room,
-                dedicated account managers.</p>
-              <div class="flip-hint mt-3"><i class="fas fa-undo-alt"></i> hover out</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Hyderabad hover flip card -->
-        <div class="hover-flip-card">
-          <div class="hover-flip-inner">
-            <div class="hover-flip-front">
-              <h3 class="text-xl font-bold text-navy mb-2"><i class="fas fa-map-pin text-gold mr-2"></i>Hyderabad</h3>
-              <p class="text-gray-600 text-sm">Simplify daily corporate commute with well-maintained vehicles and
-                hassle-free travel.</p>
-              <div class="flip-hint"><i class="fas fa-mouse-pointer"></i> hover to flip →</div>
-            </div>
-            <div class="hover-flip-back">
-              <i class="fas fa-info-circle text-gold text-xl mb-2"></i>
-              <h4 class="font-bold text-navy text-base mb-1">Additional information</h4>
-              <p class="text-gray-600 text-xs">Customized billing & reports. Airport transfers prioritized, premium
-                fleet with chauffeurs.</p>
-              <div class="flip-hint mt-3"><i class="fas fa-undo-alt"></i> hover out</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Chennai hover flip card -->
-        <div class="hover-flip-card">
-          <div class="hover-flip-inner">
-            <div class="hover-flip-front">
-              <h3 class="text-xl font-bold text-navy mb-2"><i class="fas fa-map-pin text-gold mr-2"></i>Chennai</h3>
-              <p class="text-gray-600 text-sm">Customized corporate cab solutions ensuring timely, flexible, and
-                reliable transport options.</p>
-              <div class="flip-hint"><i class="fas fa-mouse-pointer"></i> hover to flip →</div>
-            </div>
-            <div class="hover-flip-back">
-              <i class="fas fa-info-circle text-gold text-xl mb-2"></i>
-              <h4 class="font-bold text-navy text-base mb-1">Additional information</h4>
-              <p class="text-gray-600 text-xs">Luxury sedans & coaches for events. 24x7 control room support, trained
-                drivers.</p>
-              <div class="flip-hint mt-3"><i class="fas fa-undo-alt"></i> hover out</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Indore hover flip card -->
-        <div class="hover-flip-card">
-          <div class="hover-flip-inner">
-            <div class="hover-flip-front">
-              <h3 class="text-xl font-bold text-navy mb-2"><i class="fas fa-map-pin text-gold mr-2"></i>Indore</h3>
-              <p class="text-gray-600 text-sm">Punctual and trustworthy corporate cab services enabling smooth workforce
-                commutes.</p>
-              <div class="flip-hint"><i class="fas fa-mouse-pointer"></i> hover to flip →</div>
-            </div>
-            <div class="hover-flip-back">
-              <i class="fas fa-info-circle text-gold text-xl mb-2"></i>
-              <h4 class="font-bold text-navy text-base mb-1">Additional information</h4>
-              <p class="text-gray-600 text-xs">Affordable long-term contracts. Trained chauffeurs, real-time tracking,
-                flexible billing.</p>
-              <div class="flip-hint mt-3"><i class="fas fa-undo-alt"></i> hover out</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Kolkata hover flip card -->
-        <div class="hover-flip-card">
-          <div class="hover-flip-inner">
-            <div class="hover-flip-front">
-              <h3 class="text-xl font-bold text-navy mb-2"><i class="fas fa-map-pin text-gold mr-2"></i>Kolkata</h3>
-              <p class="text-gray-600 text-sm">Efficient workforce commutes blending tradition and modernity in our cab
-                services.</p>
-              <div class="flip-hint"><i class="fas fa-mouse-pointer"></i> hover to flip →</div>
-            </div>
-            <div class="hover-flip-back">
-              <i class="fas fa-info-circle text-gold text-xl mb-2"></i>
-              <h4 class="font-bold text-navy text-base mb-1">Additional information</h4>
-              <p class="text-gray-600 text-xs">Services for saline zone & commercial hubs. Dedicated relationship
-                manager, premium vehicles.</p>
-              <div class="flip-hint mt-3"><i class="fas fa-undo-alt"></i> hover out</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
 
 
@@ -631,28 +402,11 @@
 
         <!-- Scrollable Cards Container -->
         <div id="fleetContainer" class="flex overflow-x-auto scroll-smooth gap-6 pb-4 hide-scrollbar">
-          <!-- EV Card -->
+
+          <!-- sedan -->
           <div class="flex-none w-80 bg-white dark:bg-slate-800 rounded-2xl shadow-xl overflow-hidden group">
             <div class="">
-              <img src="../assets/luxury-sedan.png" alt="Luxury Sedan"
-                class="w-full h-full object-contain drop-shadow-2xl group-hover:scale-105 transition-transform duration-300">
-            </div>
-
-          </div>
-
-          <!-- Luxury Sedan Card -->
-          <div class="flex-none w-80 bg-white dark:bg-slate-800 rounded-2xl shadow-xl overflow-hidden group">
-            <div class="">
-              <img src="../assets/EV.png" alt="EV"
-                class="w-full h-full object-contain drop-shadow-2xl group-hover:scale-105 transition-transform duration-300">
-            </div>
-
-          </div>
-
-          <!-- Traveller Card -->
-          <div class="flex-none w-80 bg-white dark:bg-slate-800 rounded-2xl shadow-xl overflow-hidden group">
-            <div class="">
-              <img src="../assets/traveller.png" alt="Traveller"
+              <img src="../assets/sedan.png" alt="Sedan"
                 class="w-full h-full object-contain drop-shadow-2xl group-hover:scale-105 transition-transform duration-300">
             </div>
 
@@ -667,14 +421,48 @@
 
           </div>
 
-          <!-- Mini Bus Card (Additional) -->
+          <!-- EV Card -->
           <div class="flex-none w-80 bg-white dark:bg-slate-800 rounded-2xl shadow-xl overflow-hidden group">
             <div class="">
-              <img src="../assets/sedan.png" alt="Sedan"
+              <img src="../assets/EV.png" alt="EV"
+                class="w-full h-full object-contain drop-shadow-2xl group-hover:scale-105 transition-transform duration-300">
+            </div>
+
+
+
+          </div>
+
+          <!-- Traveller Card -->
+          <div class="flex-none w-80 bg-white dark:bg-slate-800 rounded-2xl shadow-xl overflow-hidden group">
+            <div class="">
+              <img src="../assets/traveller.png" alt="Traveller"
                 class="w-full h-full object-contain drop-shadow-2xl group-hover:scale-105 transition-transform duration-300">
             </div>
 
           </div>
+
+          <!-- EV Card -->
+          <div class="flex-none w-80 bg-white dark:bg-slate-800 rounded-2xl shadow-xl overflow-hidden group">
+            <div class="">
+              <img src="/assets/luxury-sedan.png" alt="Luxury Sedan"
+                class="w-full h-full object-contain drop-shadow-2xl group-hover:scale-105 transition-transform duration-300">
+            </div>
+
+          </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         </div>
 
         <!-- Scroll Indicators -->
@@ -695,10 +483,10 @@
         <div class="p-5">
           <button
             class="accordion-toggle flex w-full justify-between items-center text-left font-semibold text-navy text-lg"
-            data-faq="1"><span>Sea Hawk Travels stands out with over 25+ years of expertise ...?</span> <i
+            data-faq="1"><span>Matoshree fleet travels stands out with over 10+ years of expertise. ...?</span> <i
               class="fas fa-plus-circle text-2xl text-gold"></i></button>
           <div class="accordion-content text-gray-600" id="faq1">
-            <p class="pt-3">MAY Fleet stands out with over 25+ years of expertise in the industry, offering premium
+            <p class="pt-3">MAY Fleet stands out with over 10+ years of expertise in the industry, offering premium
               chauffeur-driven corporate car rental services. Our commitment to safety, reliability, and customer
               satisfaction, combined with a diverse fleet of vehicles, makes us a trusted partner for businesses across
               India.</p>
@@ -721,8 +509,7 @@
             data-faq="3"><span>In which cities do you offer corporate cab services?</span> <i
               class="fas fa-plus-circle text-2xl text-gold"></i></button>
           <div class="accordion-content text-gray-600" id="faq3">
-            <p class="pt-3">We offer corporate cab services in Delhi NCR, Mumbai, Pune, Bengaluru, Hyderabad, Chennai,
-              Indore, Kolkata, and more across India.</p>
+            <p class="pt-3">We offer corporate cab services across India.</p>
           </div>
         </div>
         <div class="p-5">
@@ -764,7 +551,7 @@
   </main>
 
   <!-- Footer placeholder -->
- <div id="footer" style="background-color: #0a2540;"></div>
+  <div id="footer" style="background-color: #0a2540;"></div>
 
   <!-- Include our component loader -->
   <script src="../js/include.js"></script>

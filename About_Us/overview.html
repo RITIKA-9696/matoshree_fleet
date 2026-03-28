@@ -36,16 +36,26 @@
         .border-brand-yellow { border-color: #FFC107; }
     </style>
 
-     <style>
-        * { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-        body { background: #f5f7fb; margin: 0; padding: 0; }
-        .container { max-width: 1280px; }
-        
+    <style>
+        * {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1280px;
+        }
+
         /* Demo overlay styles (critical - must be in main CSS) */
         .demo-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.6);
+            background: rgba(0, 0, 0, 0.6);
             backdrop-filter: blur(3px);
             z-index: 9999;
             display: none;
@@ -54,12 +64,12 @@
             opacity: 0;
             transition: opacity 0.3s ease;
         }
-        
+
         .demo-overlay.show {
             display: flex !important;
             opacity: 1 !important;
         }
-        
+
         .demo-modal {
             background: white;
             max-width: 450px;
@@ -72,73 +82,73 @@
             max-height: 85vh;
             overflow-y: auto;
         }
-        
+
         /* Make the form more compact */
         .demo-modal .p-8 {
             padding: 1.5rem !important;
         }
-        
+
         .demo-modal h3 {
             font-size: 1.5rem !important;
             margin-bottom: 0.25rem !important;
         }
-        
+
         .demo-modal p.text-sm {
             margin-bottom: 1rem !important;
         }
-        
+
         .demo-modal .space-y-5 {
             gap: 0.75rem !important;
         }
-        
-        .demo-modal .space-y-5 > div {
+
+        .demo-modal .space-y-5>div {
             margin-bottom: 0.5rem !important;
         }
-        
+
         .demo-modal input,
         .demo-modal select {
             padding-top: 0.5rem !important;
             padding-bottom: 0.5rem !important;
         }
-        
+
         .demo-overlay.show .demo-modal {
             transform: scale(1);
         }
-        
+
         /* Header scroll effect */
         .header-scrolled {
             backdrop-filter: blur(10px);
             background-color: rgba(255, 255, 255, 0.95);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
         }
-        
+
         /* Rotate utility */
         .rotate-180 {
             transform: rotate(180deg);
         }
-        
+
         /* Optional: make the form scrollable if content is too tall */
         .demo-modal form {
             max-height: 60vh;
             overflow-y: auto;
             padding-right: 0.5rem;
         }
-        
+
         /* Style the scrollbar for better appearance */
         .demo-modal form::-webkit-scrollbar {
             width: 4px;
         }
-        
+
         .demo-modal form::-webkit-scrollbar-track {
             background: #f1f1f1;
             border-radius: 4px;
         }
-        
+
         .demo-modal form::-webkit-scrollbar-thumb {
             background: #cbd5e0;
             border-radius: 4px;
         }
-        
+
         .demo-modal form::-webkit-scrollbar-thumb:hover {
             background: #a0aec0;
         }
@@ -151,21 +161,47 @@
     <main>
         <section class="relative h-[450px] flex items-center justify-center overflow-hidden">
             <div class="absolute inset-0 z-0">
-                <div class="absolute inset-0 bg-black/40 z-10"></div>
-                <img alt="Luxury Fleet" class="w-full h-full object-cover"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeC-FIKovtK3zZp3PEuux-oPFDZj333l4jl18frm8An9hHIdZSJUZN-dYB7-T9T5l4VQThXxys5DSNnIth65lOxGvgo3kC8j-be4A6WpqC0D5hLk2hPI-kdYC7ANwma_DC940GRJnZfyjHqzMIsEQvbBIldxGpbt5ZwwhTqmbwMmPsdXTiqu-36XnRWEtP6urtzoi89F30RTKUtRCNQBSUOMR_XRe3O9UuynBhD2Oe1KNJZKqtq27iE79s1TjeVQ8I2GJrBxWWnOpY" />
+                <!-- <div class="absolute inset-0 bg-black/40 z-10"></div> -->
+                <img alt="Luxury Fleet" class="w-full h-full object-cover" src="/assets/about-us-banner.jpg" />
             </div>
-            <div class="relative z-20 text-center px-4">
-                <h1 class="text-white text-5xl md:text-7xl font-black tracking-tight">
-                    ABOUT <span class="text-brand-yellow">US</span>
-                </h1>
-            </div>
+
         </section>
+
+        <!-- 2nd section -->
         <section class="py-20 px-6 lg:px-20 bg-white">
             <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div class="relative">
-                    <img alt="Fleet Manager" class="rounded shadow-lg w-full h-[400px] object-cover"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUziYVEX0PBBXr4Ji2aj1Exa64P6KcAl2QLPlu6mlm7HJb3j_zxknofqdCunbGqRlW69ljlJOnGvo2kXpkYfspadzvOnOoJBdwszreLeOKqoJdk0WU2ZF492WnULBzpXtHekzEutro2y9SFbFMDv6vjMDB_PN2IkjQml8xmvhewS61x900Mj-u4ggVDvEt9ABTcX-Bclui_fy_VzFmzfk4wEmp58GvMv7Ion9Cgts3Nr9Xvpog0fPdDjEBhBb33EolWY1o4IhenXbY" />
+                    <!-- Cab Tours & Travels Related Image -->
+                    <div class="relative rounded-lg shadow-lg overflow-hidden group">
+                        <img alt="Fleet of Corporate Cars" class="rounded shadow-lg w-full h-[400px] object-cover"
+                            src="https://images.pexels.com/photos/163016/car-rental-transportation-travel-163016.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+                            onerror="this.src='https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'">
+
+                        <!-- Decorative elements -->
+                        <div class="absolute inset-0 bg-gradient-to-r from-[#041d3e]/20 to-transparent"></div>
+
+                        <!-- Badge -->
+                        <div
+                            class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm text-[#041d3e] px-4 py-2 rounded-lg text-sm font-semibold shadow-lg">
+                            <span class="flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                500+ Fleet Available
+                            </span>
+                        </div>
+
+                        <!-- Top badge -->
+                        <div
+                            class="absolute top-4 right-4 bg-[#f0b142] text-[#041d3e] px-3 py-1 rounded-full text-xs font-bold shadow-lg flex items-center gap-1">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                            On-Demand
+                        </div>
+                    </div>
                 </div>
                 <div>
                     <p class="text-slate-600 leading-relaxed mb-6">
@@ -181,6 +217,8 @@
                 </div>
             </div>
         </section>
+
+        <!-- 3rd section -->
         <section class="py-20 px-6 lg:px-20 bg-brand-gray">
             <div class="max-w-7xl mx-auto">
                 <h2 class="text-primary text-3xl font-black text-center mb-12 uppercase tracking-tight">Why Choose Us?
@@ -220,64 +258,78 @@
                     </div>
                 </div>
                 <div class="text-center mt-12">
-                    <button
-                        class="bg-brand-yellow text-primary px-8 py-3 rounded font-bold hover:opacity-90 transition-all uppercase text-sm">Contact
-                        Us</button>
+                    <a href="/contact.html"
+                        class="bg-brand-yellow text-primary px-8 py-3 rounded font-bold hover:opacity-90 transition-all uppercase text-sm inline-block">
+                        Contact Us
+                    </a>
                 </div>
             </div>
         </section>
-        <section class="py-20 px-6 lg:px-20 bg-white">
-            <div class="max-w-7xl mx-auto space-y-24">
-                <div class="flex flex-col lg:flex-row items-center gap-12">
-                    <div class="flex-1">
-                        <div class="flex items-center gap-3 mb-6">
-                            <div class="w-10 h-1 border-t-4 border-brand-yellow"></div>
-                            <h2 class="text-primary text-2xl font-black uppercase tracking-tight">Our Vision</h2>
-                        </div>
-                        <p class="text-slate-600 mb-6">We strive to be the benchmark for safety, reliability, and
-                            sustainability in employee transportation and fleet management solutions.</p>
-                        <ul class="space-y-3">
-                            <li class="flex items-center gap-3 text-sm text-slate-700">
-                                <span class="material-symbols-outlined text-brand-yellow text-[18px]">check</span>
-                                Premium, courteous, and comfortable services.
-                            </li>
-                            <li class="flex items-center gap-3 text-sm text-slate-700">
-                                <span class="material-symbols-outlined text-brand-yellow text-[18px]">check</span>
-                                Zero-compromise approach to passenger security.
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="flex-1">
-                        <img alt="Vision Image" class="rounded w-full object-cover h-[300px]"
-                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4OC7drAQmqgCQfTn6oi4ewQawep1t0i8cJO1Aqv9s2kNz9HwQY0cbLtGZtp35L1_jmQdKtBxajn-cnGMlxxq7_kXIWjLmQP83sFNb9JOZsUU1Ed0H5nGUw72kP20nypMFebSPjbjtRH2Op719B_gr9h0ow8qlX8gNabCs1aX3owAhOpk3YvXa9s7KUOvqPn1fsCgRkc6YE2LVqsgPtlTwiGmej8z0uYm9-QgRTRYlkvmVLN1zfQZbO_qYo1ZK7QWI7bkQcD6Wg0fY" />
-                    </div>
+
+        <!-- 4th section - Alternative with Enhanced Images -->
+<section class="py-20 px-6 lg:px-20 bg-white">
+    <div class="max-w-7xl mx-auto space-y-24">
+        <!-- Vision Section - Future Forward -->
+        <div class="flex flex-col lg:flex-row items-center gap-12">
+            <div class="flex-1">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-1 border-t-4 border-brand-yellow"></div>
+                    <h2 class="text-primary text-2xl font-black uppercase tracking-tight">Our Vision</h2>
                 </div>
-                <div class="flex flex-col lg:flex-row-reverse items-center gap-12">
-                    <div class="flex-1">
-                        <div class="flex items-center gap-3 mb-6">
-                            <div class="w-10 h-1 border-t-4 border-brand-yellow"></div>
-                            <h2 class="text-primary text-2xl font-black uppercase tracking-tight">Our Mission</h2>
-                        </div>
-                        <p class="text-slate-600 mb-6">To provide fully integrated and comprehensive travel solutions
-                            for corporate partners through operational excellence.</p>
-                        <ul class="space-y-3">
-                            <li class="flex items-center gap-3 text-sm text-slate-700">
-                                <span class="material-symbols-outlined text-brand-yellow text-[18px]">check</span>
-                                Ensure satisfaction through transparency and cost-effectiveness.
-                            </li>
-                            <li class="flex items-center gap-3 text-sm text-slate-700">
-                                <span class="material-symbols-outlined text-brand-yellow text-[18px]">check</span>
-                                Maintain sustainable growth while providing rewarding careers.
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="flex-1">
-                        <img alt="Mission Image" class="rounded w-full object-cover h-[300px]"
-                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDILQUF-rfh5NYvQAggH-4RVKkpAbNw3ySLthkLNq-MCiM0xID6R-uDkJRAvyXYCqkCilJbvsDxjyabIWJMRfimTDu5A-dTuisCzFvKtX9Y1kWERW-UY_Ic2UQmTMqrmeY4-ihkgltzA2t6Nz27__h1eBkuF5nDW1pzBVj7nlBTFn3RVGvDi0-7BRPzze8_4xQLUtm-u297wg5qqgtSrJ1LAWoeZG9ByvDQIui9nVxvuyb4HRQaIiCGYmmbCIDQoGDvgYPLVLXiZVzp" />
-                    </div>
+                <p class="text-slate-600 mb-6">We strive to be the benchmark for safety, reliability, and
+                    sustainability in employee transportation and fleet management solutions.</p>
+                <ul class="space-y-3">
+                    <li class="flex items-center gap-3 text-sm text-slate-700">
+                        <span class="material-symbols-outlined text-brand-yellow text-[18px]">check</span>
+                        Premium, courteous, and comfortable services.
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-slate-700">
+                        <span class="material-symbols-outlined text-brand-yellow text-[18px]">check</span>
+                        Zero-compromise approach to passenger security.
+                    </li>
+                </ul>
+            </div>
+            <div class="flex-1 relative">
+                <img alt="Vision - Modern Fleet Management" class="rounded w-full object-cover h-[300px] shadow-lg"
+                    src="https://images.pexels.com/photos/2102587/pexels-photo-2102587.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+                    onerror="this.src='https://images.unsplash.com/photo-1494976388531-d1058494cdd8?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'">
+                <div class="absolute bottom-4 right-4 bg-brand-yellow text-primary px-3 py-1 rounded-lg text-xs font-bold shadow-lg">
+                    Future Ready
                 </div>
             </div>
-        </section>
+        </div>
+        
+        <!-- Mission Section - Excellence in Action -->
+        <div class="flex flex-col lg:flex-row-reverse items-center gap-12">
+            <div class="flex-1">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-1 border-t-4 border-brand-yellow"></div>
+                    <h2 class="text-primary text-2xl font-black uppercase tracking-tight">Our Mission</h2>
+                </div>
+                <p class="text-slate-600 mb-6">To provide fully integrated and comprehensive travel solutions
+                    for corporate partners through operational excellence.</p>
+                <ul class="space-y-3">
+                    <li class="flex items-center gap-3 text-sm text-slate-700">
+                        <span class="material-symbols-outlined text-brand-yellow text-[18px]">check</span>
+                        Ensure satisfaction through transparency and cost-effectiveness.
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-slate-700">
+                        <span class="material-symbols-outlined text-brand-yellow text-[18px]">check</span>
+                        Maintain sustainable growth while providing rewarding careers.
+                    </li>
+                </ul>
+            </div>
+            <div class="flex-1 relative">
+                <img alt="Mission - Professional Corporate Fleet" class="rounded w-full object-cover h-[300px] shadow-lg"
+                    src="https://images.pexels.com/photos/116675/pexels-photo-116675.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+                    onerror="this.src='https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'">
+                <div class="absolute bottom-4 right-4 bg-brand-yellow text-primary px-3 py-1 rounded-lg text-xs font-bold shadow-lg">
+                    Operational Excellence
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
         <section class="py-20 px-6 lg:px-20 bg-white">
             <div class="max-w-7xl mx-auto">
                 <h2 class="text-primary text-3xl font-black text-center mb-12 uppercase tracking-tight">Our Values</h2>
@@ -384,11 +436,11 @@
                 <h2 class="text-primary text-3xl font-black mb-4 uppercase tracking-tight">Get In Touch</h2>
                 <p class="text-slate-600 mb-10">We offer innovative, reliable, and cost-effective employee transport,
                     fleet management, and corporate mobility solutions.</p>
-              <!-- Contact Us Button -->
-<a href="/contact.html"
-    class="bg-brand-yellow text-primary px-10 py-4 rounded-xl font-bold hover:opacity-90 transition-all uppercase text-sm shadow-md inline-block text-center cursor-pointer">
-    Contact Us
-</a>
+                <!-- Contact Us Button -->
+                <a href="/contact.html"
+                    class="bg-brand-yellow text-primary px-10 py-4 rounded-xl font-bold hover:opacity-90 transition-all uppercase text-sm shadow-md inline-block text-center cursor-pointer">
+                    Contact Us
+                </a>
             </div>
         </section>
     </main>
