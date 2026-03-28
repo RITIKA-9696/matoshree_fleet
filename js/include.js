@@ -1,91 +1,123 @@
-// Component loader
+// ================= COMPONENT LOADER =================
 async function loadComponent(elementId, componentPath) {
     try {
         const response = await fetch(componentPath);
         const html = await response.text();
         document.getElementById(elementId).innerHTML = html;
-        
-        // Re-initialize any component-specific scripts
+
         if (elementId === 'header') {
             initializeMobileMenu();
-            initializeDemoOverlay(); // Add this to initialize overlay listeners
+            initializeMobileDropdowns();
+            initializeDemoOverlay();
         }
+
     } catch (error) {
         console.error(`Error loading component from ${componentPath}:`, error);
     }
 }
 
-// Mobile menu functionality
+// ================= MOBILE MENU =================
 function initializeMobileMenu() {
     const menuButton = document.querySelector('.mobile-menu-button');
     const mobileMenu = document.querySelector('.mobile-menu');
-    
-    if (menuButton && mobileMenu) {
-        menuButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-    }
-}
 
-// Initialize demo overlay event listeners
-function initializeDemoOverlay() {
-    // Close button
-    const closeBtn = document.getElementById('closeDemoOverlay');
-    if (closeBtn) {
-        closeBtn.addEventListener('click', closeDemoOverlay);
-    }
+    if (!menuButton || !mobileMenu) return;
 
-    // Click outside to close
-    const overlay = document.getElementById('demoOverlay');
-    if (overlay) {
-        overlay.addEventListener('click', (e) => {
-            if (e.target === overlay) {
-                closeDemoOverlay();
-            }
-        });
-    }
+    menuButton.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('animate-slideDown');
 
-    // Escape key
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            const overlay = document.getElementById('demoOverlay');
-            if (overlay && overlay.classList.contains('show')) {
-                closeDemoOverlay();
-            }
+        // lock scroll
+        document.body.classList.toggle('overflow-hidden');
+
+        // toggle hamburger animation
+        menuButton.classList.toggle('active');
+    });
+
+    // Auto close on resize (desktop)
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024) {
+            mobileMenu.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+            menuButton.classList.remove('active');
         }
     });
 }
 
-// Global functions for overlay (must be defined before component loader)
-function openDemoOverlay() {
-    console.log('Opening demo overlay');
+// ================= MOBILE DROPDOWNS =================
+function initializeMobileDropdowns() {
+    const dropdowns = document.querySelectorAll('.mobile-dropdown');
+
+    dropdowns.forEach(dropdown => {
+        const button = dropdown.querySelector('button');
+        const menu = dropdown.querySelector('.mobile-dropdown-menu');
+        const arrow = dropdown.querySelector('.dropdown-arrow');
+
+        if (!button || !menu) return;
+
+        button.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+
+            // animation
+            menu.classList.toggle('animate-slideDown');
+
+            // rotate arrow
+            if (arrow) arrow.classList.toggle('rotate-180');
+        });
+    });
+}
+
+// ================= DEMO OVERLAY =================
+function initializeDemoOverlay() {
     const overlay = document.getElementById('demoOverlay');
-    if (overlay) {
-        overlay.classList.add('show');
-        document.body.style.overflow = 'hidden';
-    } else {
-        console.error('Overlay not found!');
-        alert('Demo request form would open here.');
+    const closeBtn = document.getElementById('closeDemoOverlay');
+
+    if (!overlay) return;
+
+    // close button
+    if (closeBtn) {
+        closeBtn.onclick = closeDemoOverlay;
     }
+
+    // click outside
+    overlay.onclick = (e) => {
+        if (e.target === overlay) closeDemoOverlay();
+    };
+
+    // ESC key (only once)
+    document.onkeydown = (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('show')) {
+            closeDemoOverlay();
+        }
+    };
+}
+
+// ================= OVERLAY CONTROL =================
+function openDemoOverlay() {
+    const overlay = document.getElementById('demoOverlay');
+    if (!overlay) return;
+
+    overlay.classList.add('show');
+    document.body.classList.add('overflow-hidden');
 }
 
 function closeDemoOverlay() {
     const overlay = document.getElementById('demoOverlay');
-    if (overlay) {
-        overlay.classList.remove('show');
-        document.body.style.overflow = '';
-    }
+    if (!overlay) return;
+
+    overlay.classList.remove('show');
+    document.body.classList.remove('overflow-hidden');
 }
 
-// Load all components when DOM is ready
+// ================= INIT =================
 document.addEventListener('DOMContentLoaded', () => {
-    // Load header
+
     if (document.getElementById('header')) {
         loadComponent('header', '/components/header.html');
     }
-    
-    // Load footer
+
     if (document.getElementById('footer')) {
         loadComponent('footer', '/components/footer.html');
     }
+
 });
