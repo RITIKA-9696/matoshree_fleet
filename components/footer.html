@@ -1,12 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Matoshree Fleet · guaranteed overtaking</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
     <script>
         tailwind.config = {
             darkMode: "class",
@@ -31,12 +35,13 @@
         body {
             font-family: "Inter", sans-serif;
         }
+
         .hero-pattern {
             background-image: linear-gradient(rgba(50, 85, 125, 0.8), rgba(50, 85, 125, 0.6)), url(https://lh3.googleusercontent.com/aida-public/AB6AXuB7Ko05n4fS21dIhuMqdy6yPro09Jrd2YGuww8cstTPSJOwNzep-aCLBlz2iV8mPwhl6QqhT17818N36R_ico0_ZMV5TRqgQO4iwrtY5FnGKOjL7tFUsUnBqQiMBdlzydVH8Ekv3Qs2suOtCZ2odOnG3Xb3e1q7u1xrbbgvpb_bsH_302vY-qTVHfKnVZV-VIr1Gvs52XB8KH86fjQZg-Hyb1tFyn9L999zI3rDkwEnscz29ZDB_MnnaUTKgCDKCV5rNo0Bc3XR-wOY);
             background-size: cover;
             background-position: center;
         }
-        
+
         /* ===== ROAD CONTAINER ===== */
         .image-road-container {
             position: relative;
@@ -65,19 +70,32 @@
         /* Base car styles - ALL absolute positioned */
         .car-image {
             position: absolute;
-            bottom: 0;
+            
+            bottom: 0px;
             height: auto;
             filter: drop-shadow(2px 4px 8px rgba(0, 0, 0, 0.4));
             object-fit: contain;
             will-change: transform;
-            max-height: 55px;
+            max-height: 70px;
+            /* 🔥 Increased from 55px */
         }
 
         /* Size variants */
-        .car-image.small { max-height: 35px; }
-        .car-image.medium { max-height: 45px; }
-        .car-image.large { max-height: 60px; }
-        .car-image.extra-large { max-height: 70px; }
+        .car-image.small {
+            max-height: 80px;
+        }
+
+        .car-image.medium {
+            max-height: 80px;
+        }
+
+        .car-image.large {
+            max-height: 70px;
+        }
+
+        .car-image.extra-large {
+            max-height: 70px;
+        }
 
         /* Opposite lane styling */
         .car-opposite {
@@ -91,45 +109,107 @@
 
         /* Responsive */
         @media (max-width: 768px) {
-            .cars-overlay { bottom: -3px; height: 70px; }
-            .car-image { max-height: 40px; }
-            .car-image.extra-large { max-height: 50px; }
+            .cars-overlay {
+                bottom: -3px;
+                height: 70px;
+            }
+
+            .car-image {
+                max-height: 40px;
+            }
+
+            .car-image.extra-large {
+                max-height: 50px;
+            }
         }
 
-/* ===== ANIMATIONS - GUARANTEED TO WORK ===== */
+        /* ===== ANIMATIONS - GUARANTEED TO WORK ===== */
 
-/* Right to left keyframes - Start far right, end far left */
-@keyframes driveRTL {
-    0% { transform: translateX(150vw); }  /* Start far off-screen right */
-    100% { transform: translateX(-150vw); } /* End far off-screen left */
-}
+        /* Right to left keyframes - Start far right, end far left */
+        @keyframes driveRTL {
+            0% {
+                transform: translateX(150vw);
+            }
 
-/* Left to right keyframes - Start far left, end far right */
-@keyframes driveLTR {
-    0% { transform: translateX(-150vw); } /* Start far off-screen left */
-    100% { transform: translateX(150vw); }  /* End far off-screen right */
-}
+            /* Start far off-screen right */
+            100% {
+                transform: translateX(-150vw);
+            }
 
-/* RIGHT TO LEFT CARS - Three different speeds for overtaking */
-.rtl-car-1 {
-    animation: driveRTL 14s linear 0s infinite;  /* Slow - reference car */
-}
-.rtl-car-2 {
-    animation: driveRTL 20s linear 0s infinite;  /* Fast - will overtake car 1 */
-}
-.rtl-car-3 {
-    animation: driveRTL 30s linear 0s infinite; /* Medium - will interact */
-}
+            /* End far off-screen left */
+        }
 
-/* LEFT TO RIGHT VEHICLES - Two different speeds for overtaking */
-.ltr-car-1 {
-    animation: driveLTR 50s linear 0s infinite;  /* Slow car */
-}
-.ltr-car-2 {
-    animation: driveLTR 30s linear 0s infinite;  /* Fast bus - will overtake car */
-}
+        /* Left to right keyframes - Start far left, end far right */
+        @keyframes driveLTR {
+            0% {
+                transform: translateX(-150vw);
+            }
+
+            /* Start far off-screen left */
+            100% {
+                transform: translateX(150vw);
+            }
+
+            /* End far off-screen right */
+        }
+
+        /* RIGHT TO LEFT CARS - Three different speeds for overtaking */
+        .rtl-car-1 {
+            animation: driveRTL 14s linear 0s infinite;
+            /* Slow - reference car */
+        }
+
+        .rtl-car-2 {
+            animation: driveRTL 20s linear 0s infinite;
+            /* Fast - will overtake car 1 */
+        }
+
+        .rtl-car-3 {
+            animation: driveRTL 30s linear 0s infinite;
+            /* Medium - will interact */
+        }
+
+        /* LEFT TO RIGHT VEHICLES - Two different speeds for overtaking */
+        .ltr-car-1 {
+            animation: driveLTR 50s linear 0s infinite;
+            /* Slow car */
+        }
+
+        .ltr-car-2 {
+            animation: driveLTR 30s linear 0s infinite;
+            /* Fast bus - will overtake car */
+        }
+
+        /* New styles for Standards & Contact Section */
+        .standard-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(2px);
+            transition: all 0.2s ease;
+        }
+
+        .standard-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .contact-icon {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .contact-item:hover .contact-icon {
+            background: #FBBF24;
+            color: #32557D;
+        }
     </style>
 </head>
+
 <body class="bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
     <!-- ========== FOOTER ========== -->
     <footer class="bg-primary text-white">
@@ -140,92 +220,157 @@
                     <div class="flex items-center gap-2 mb-6">
                         <span class="material-symbols-outlined text-accent text-3xl">network_manage</span>
                         <div class="flex flex-col">
-                            <span class="text-xl font-black uppercase tracking-tighter leading-none text-white">MATOSHREE</span>
-                            <span class="text-[8px] font-bold text-sky-blue tracking-widest uppercase">Fleet Solutions Pvt. Ltd.</span>
+                            <span
+                                class="text-xl font-black uppercase tracking-tighter leading-none text-white">MATOSHREE</span>
+                            <span class="text-[8px] font-bold text-sky-blue tracking-widest uppercase">Fleet Solutions
+                                Pvt. Ltd.</span>
                         </div>
                     </div>
                     <p class="text-[#EEF0EE] text-sm mb-6 leading-relaxed">
                         Leading corporate mobility partner with over 20 years of excellence in Pan India operations.
                     </p>
                     <div class="flex gap-4">
-                        <a class="w-8 h-8 rounded bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-sm">public</span></a>
-                        <a class="w-8 h-8 rounded bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-sm">mail</span></a>
-                        <a class="w-8 h-8 rounded bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-sm">share</span></a>
+                        <a class="w-8 h-8 rounded bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors"
+                            href="#"><span class="material-symbols-outlined text-sm">public</span></a>
+                        <a class="w-8 h-8 rounded bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors"
+                            href="#"><span class="material-symbols-outlined text-sm">mail</span></a>
+                        <a class="w-8 h-8 rounded bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors"
+                            href="#"><span class="material-symbols-outlined text-sm">share</span></a>
                     </div>
                 </div>
                 <!-- services -->
                 <div class="md:col-span-2">
                     <h4 class="font-bold text-white mb-6 uppercase text-sm tracking-wider">Services</h4>
                     <ul class="space-y-3 text-sm">
-                        <li><a class="text-[#EEF0EE] hover:text-accent transition-colors" href="#">Employee Transport</a></li>
-                        <li><a class="text-[#EEF0EE] hover:text-accent transition-colors" href="#">Corporate Car Rental</a></li>
-                        <li><a class="text-[#EEF0EE] hover:text-accent transition-colors" href="#">Fleet Management</a></li>
-                        <li><a class="text-[#EEF0EE] hover:text-accent transition-colors" href="#">Luxury Car Rental</a></li>
-                        <li><a class="text-[#EEF0EE] hover:text-accent transition-colors" href="#">Electric Vehicles</a></li>
+                        <li><a class="text-[#EEF0EE] hover:text-accent transition-colors" href="#">Employee
+                                Transport</a></li>
+                        <li><a class="text-[#EEF0EE] hover:text-accent transition-colors" href="#">Corporate Car
+                                Rental</a></li>
+                        <li><a class="text-[#EEF0EE] hover:text-accent transition-colors" href="#">Fleet Management</a>
+                        </li>
+                        <li><a class="text-[#EEF0EE] hover:text-accent transition-colors" href="#">Luxury Car Rental</a>
+                        </li>
+                        <li><a class="text-[#EEF0EE] hover:text-accent transition-colors" href="#">Electric Vehicles</a>
+                        </li>
                     </ul>
                 </div>
-                <!-- branch offices -->
+                <!-- NEW: Standards & Certifications + Contact Details (replacing branch offices) -->
                 <div class="md:col-span-7">
-                    <h4 class="font-bold text-white mb-6 uppercase text-sm tracking-wider">Branch Offices</h4>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 text-[11px]">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- LEFT COLUMN: Standards & Certifications -->
                         <div>
-                            <p class="font-bold text-white mb-1">Delhi</p>
-                            <p class="text-[#EEF0EE]">101, New Delhi House,<br />Barakhamba Road,<br />New Delhi 110001</p>
+                            <h4
+                                class="font-bold text-white mb-5 uppercase text-sm tracking-wider flex items-center gap-2">
+                                <span class="material-symbols-outlined text-accent text-base">verified</span>
+                                Standards & Certifications
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="standard-card flex items-center gap-3 p-2 rounded-lg">
+                                    <span class="material-symbols-outlined text-accent text-2xl">badge</span>
+                                    <div>
+                                        <p class="text-white font-semibold text-sm">Technology Innovation</p>
+                                       
+                                    </div>
+                                </div>
+                                <div class="standard-card flex items-center gap-3 p-2 rounded-lg">
+                                    <span class="material-symbols-outlined text-accent text-2xl">eco</span>
+                                    <div>
+                                        <p class="text-white font-semibold text-sm">Safety</p>
+                                        
+                                        </p>
+                                    </div>
+                                </div>
+                               
+                               
+                               
+                                
+                            </div>
                         </div>
+
+                        <!-- RIGHT COLUMN: Contact Details -->
                         <div>
-                            <p class="font-bold text-white mb-1">NCR</p>
-                            <p class="text-[#EEF0EE]">Plot No. 45, Sector 18,<br />Udyog Vihar,<br />Gurugram 122015</p>
-                        </div>
-                        <div>
-                            <p class="font-bold text-white mb-1">Mumbai</p>
-                            <p class="text-[#EEF0EE]">Harmony, Tower A,<br />Goregaon East,<br />Mumbai 400063</p>
-                        </div>
-                        <div>
-                            <p class="font-bold text-white mb-1">Pune</p>
-                            <p class="text-[#EEF0EE]">Solitaire Business Hub,<br />Viman Nagar,<br />Pune 411014</p>
-                        </div>
-                        <div>
-                            <p class="font-bold text-white mb-1">Bengaluru</p>
-                            <p class="text-[#EEF0EE]">Outer Ring Road,<br />Marathahalli,<br />Bengaluru 560103</p>
-                        </div>
-                        <div>
-                            <p class="font-bold text-white mb-1">Hyderabad</p>
-                            <p class="text-[#EEF0EE]">Hitech City Phase 2,<br />Madhapur,<br />Hyderabad 500081</p>
-                        </div>
-                        <div>
-                            <p class="font-bold text-white mb-1">Chennai</p>
-                            <p class="text-[#EEF0EE]">Old Mahabalipuram Rd,<br />Sholinganallur,<br />Chennai 600119</p>
-                        </div>
-                        <div>
-                            <p class="font-bold text-white mb-1">Indore</p>
-                            <p class="text-[#EEF0EE]">A.B. Road, Scheme 54,<br />Indore,<br />MP 452010</p>
+                            <h4
+                                class="font-bold text-white mb-5 uppercase text-sm tracking-wider flex items-center gap-2">
+                                <span class="material-symbols-outlined text-accent text-base">call</span>
+                                Contact & Support
+                            </h4>
+                            <div class="space-y-4">
+                                <div class="contact-item flex items-start gap-3 group">
+                                    <div class="contact-icon flex-shrink-0 mt-0.5">
+                                        <span
+                                            class="material-symbols-outlined text-white group-hover:text-primary transition-colors text-xl">location_on</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-white text-sm font-medium">Corporate Headquarters</p>
+                                        <p class="text-[#EEF0EE] text-xs leading-relaxed">Matoshree House, 7th Floor,
+                                            MIDC Commercial Complex, Andheri East, Mumbai – 400093, India</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item flex items-start gap-3 group">
+                                    <div class="contact-icon flex-shrink-0 mt-0.5">
+                                        <span
+                                            class="material-symbols-outlined text-white group-hover:text-primary transition-colors text-xl">call</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-white text-sm font-medium">24/7 Customer Helpline</p>
+                                        <p class="text-[#EEF0EE] text-xs">+91 22 4090 1122<br>+91 98700 12345
+                                            (Emergency)</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item flex items-start gap-3 group">
+                                    <div class="contact-icon flex-shrink-0 mt-0.5">
+                                        <span
+                                            class="material-symbols-outlined text-white group-hover:text-primary transition-colors text-xl">mail</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-white text-sm font-medium">Email Support</p>
+                                        <p class="text-[#EEF0EE] text-xs">
+                                           support@matoshreefleet.com</p>
+                                    </div>
+                                </div>
+                               
+                                
+                            </div>
+                           
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-<!-- ===== BOTTOM ROAD WITH GUARANTEED OVERTAKING ===== -->
-<div class="image-road-container">
-    <!-- Background road image -->
-    <img src="/assets/footer.png" alt="Road background">
+        <!-- ===== BOTTOM ROAD WITH GUARANTEED OVERTAKING ===== -->
+        <div class="image-road-container">
+            <!-- Background road image -->
+            <img src="/assets/footer.png" alt="Road background"
+                onerror="this.src='https://placehold.co/1920x200/2C3E50/FFFFFF?text=Highway+Background';">
 
-    <!-- Overlay with absolute positioned vehicles -->
-    <div class="cars-overlay">
-        <!-- RIGHT TO LEFT - Three cars exactly as you had them -->
-        <img src="/assets/car_1.png" alt="Car 1" class="car-image large rtl-car-1" style="transform: translateX(150vw);">
-        <img src="/assets/car_2.png" alt="Car 2" class="car-image medium rtl-car-2" style="transform: translateX(150vw);">
-        <img src="/assets/car_1.png" alt="Car 3" class="car-image large rtl-car-3" style="transform: translateX(150vw);">
-        
-        <!-- LEFT TO RIGHT - Your two vehicles: car5 and bus1 -->
-        <img src="/assets/car5.png" alt="Opposite car" class="car-image extra-large car-opposite ltr-car-1" style="transform: translateX(-150vw);">
-        <img src="/assets/bus1.png" alt="Opposite bus" class="car-image large car-opposite ltr-car-2" style="transform: translateX(-150vw);">
-    </div>
-</div>
+            <!-- Overlay with absolute positioned vehicles -->
+            <div class="cars-overlay">
+                <!-- RIGHT TO LEFT - Three cars exactly as you had them -->
+                <img src="/assets/car_1.png" alt="Car 1" class="car-image  rtl-car-1"
+                    style="transform: translateX(150vw);"
+                    onerror="this.src='https://placehold.co/100x60/3498db/ffffff?text=Car1';">
+                <img src="/assets/car_2.png" alt="Car 2" class="car-image  rtl-car-2"
+                    style="transform: translateX(150vw);"
+                    onerror="this.src='https://placehold.co/110x65/e67e22/ffffff?text=Car2';">
+                <img src="/assets/car_1.png" alt="Car 3" class="car-image  rtl-car-3"
+                    style="transform: translateX(150vw);"
+                    onerror="this.src='https://placehold.co/100x60/3498db/ffffff?text=Car3';">
+
+                <!-- LEFT TO RIGHT - Your two vehicles: car5 and bus1 -->
+                <img src="/assets/car5.png" alt="Opposite car" class="car-image extra-large car-opposite ltr-car-1"
+                    style="transform: translateX(-150vw);"
+                    onerror="this.src='https://placehold.co/120x70/2ecc71/ffffff?text=Car5';">
+                <img src="/assets/bus1.png" alt="Opposite bus" class="car-image large car-opposite ltr-car-2"
+                    style="transform: translateX(-150vw);"
+                    onerror="this.src='https://placehold.co/140x75/f1c40f/ffffff?text=Bus';">
+            </div>
+        </div>
 
         <!-- Bottom footer bar -->
-        <div class="bg-[#1E2F40] py-6">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center text-[10px] text-[#EEF0EE] gap-4">
+        <!-- <div class="bg-[#1E2F40] py-6">
+            <div
+                class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center text-[10px] text-[#EEF0EE] gap-4">
                 <p>© 2024 Matoshree Fleet Solutions Pvt. Ltd. All rights reserved.</p>
                 <div class="flex gap-6 uppercase tracking-widest">
                     <a class="hover:text-accent text-[#EEF0EE] transition" href="#">Privacy Policy</a>
@@ -234,7 +379,8 @@
                 </div>
                 <p class="text-[#EEF0EE]">Designed for Global Mobility Excellence</p>
             </div>
-        </div>
+        </div> -->
     </footer>
 </body>
+
 </html>
