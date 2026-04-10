@@ -74,99 +74,99 @@
     </style>
 
     <style>
-        * {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-        }
+    /* Demo overlay styles */
+    .demo-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(3px);
+        z-index: 9999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        padding: 20px;
+        overflow-y: auto;
+    }
 
-        body {
-            background: #f5f7fb;
-            margin: 0;
-            padding: 0;
-        }
+    .demo-overlay.show {
+        display: flex !important;
+        opacity: 1 !important;
+    }
 
-        .container {
-            max-width: 1280px;
-        }
+    .demo-modal {
+        background: white;
+        max-width: 450px;
+        width: 100%;
+        border-radius: 2rem;
+        box-shadow: 0 25px 50px -12px black;
+        transform: scale(0.95);
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        max-height: 90vh;
+        overflow-y: auto;
+        margin: auto;
+    }
 
-        /* Demo overlay styles */
-        .demo-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(3px);
-            z-index: 9999;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
+    /* Custom scrollbar for modal */
+    .demo-modal::-webkit-scrollbar {
+        width: 6px;
+    }
 
-        .demo-overlay.show {
-            display: flex !important;
-            opacity: 1 !important;
-        }
+    .demo-modal::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
 
-        .demo-modal {
-            background: white;
-            max-width: 450px;
-            width: 90%;
-            border-radius: 2rem;
-            box-shadow: 0 25px 50px -12px black;
-            transform: scale(0.95);
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            max-height: 85vh;
-            overflow-y: auto;
-        }
+    .demo-modal::-webkit-scrollbar-thumb {
+        background: #cbd5e0;
+        border-radius: 10px;
+    }
 
-        .demo-modal .p-8 {
-            padding: 1.5rem !important;
-        }
+    .demo-modal::-webkit-scrollbar-thumb:hover {
+        background: #a0aec0;
+    }
 
-        .demo-modal h3 {
-            font-size: 1.5rem !important;
-            margin-bottom: 0.25rem !important;
-        }
+    .demo-modal .p-8 {
+        padding: 1.5rem !important;
+    }
 
-        .demo-modal p.text-sm {
-            margin-bottom: 1rem !important;
-        }
+    .demo-modal h3 {
+        font-size: 1.5rem !important;
+        margin-bottom: 0.25rem !important;
+    }
 
-        .demo-overlay.show .demo-modal {
-            transform: scale(1);
-        }
+    .demo-modal p.text-sm {
+        margin-bottom: 1rem !important;
+    }
 
-        /* Header scroll effect */
-        .header-scrolled {
-            backdrop-filter: blur(10px);
-            background-color: rgba(255, 255, 255, 0.95);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-        }
+    /* Ensure form fields are properly spaced */
+    .demo-modal .space-y-5 > div {
+        margin-bottom: 0.75rem !important;
+    }
 
-        /* Rotate utility */
-        .rotate-180 {
-            transform: rotate(180deg);
-        }
+    .demo-modal input,
+    .demo-modal select,
+    .demo-modal textarea {
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.5rem;
+        outline: none;
+        transition: all 0.2s;
+    }
 
-        /* Card hover effects */
-        .service-card {
-            transition: all 0.3s ease;
-        }
+    .demo-modal input:focus,
+    .demo-modal select:focus,
+    .demo-modal textarea:focus {
+        border-color: #FBBF24;
+        ring: 2px solid rgba(251, 191, 36, 0.2);
+    }
 
-        .service-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-
-        .stat-card {
-            transition: all 0.3s ease;
-        }
-
-        .stat-card:hover {
-            transform: scale(1.02);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-        }
-    </style>
+    .demo-overlay.show .demo-modal {
+        transform: scale(1);
+    }
+</style>
 </head>
 
 <body class="bg-white dark:bg-background-dark text-slate-900 dark:text-slate-100 transition-colors duration-200">

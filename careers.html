@@ -46,6 +46,30 @@
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
         }
+
+         #uploadArea:hover {
+        transform: translateY(-2px);
+        transition: all 0.3s ease;
+    }
+    
+    #filePreview {
+        animation: slideDown 0.3s ease;
+    }
+    
+    #personalDetails {
+        animation: slideDown 0.3s ease;
+    }
+    
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
     </style>
 
     <style>
@@ -192,7 +216,7 @@
             </section>
             <div class="max-w-7xl mx-auto px-6 py-20">
                 <!-- Why Work With Us -->
-                <section class="mb-24">
+                <section class="mb-10">
                     <div class="text-center mb-16">
                         <h2 class="text-3xl md:text-4xl font-black text-primary mb-4">Why Work With Us</h2>
                         <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-lg">
@@ -234,7 +258,7 @@
                     </div>
                 </section>
                 <!-- Life at Matoshree -->
-                <section class="mb-24">
+                <section class="mb-10">
                     <h2 class="text-3xl font-black text-primary mb-8">Life at Matoshree</h2>
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 h-[500px]">
                         <div class="col-span-2 row-span-2 bg-cover bg-center rounded-xl overflow-hidden shadow-md"
@@ -381,9 +405,9 @@
                         </div> -->
                 <!-- </div> -->
                 <!-- </section> -->
-                <!-- CV Upload -->
+                <!-- CV Upload Section -->
                 <section
-                    class="mb-24 bg-primary/5 rounded-2xl p-10 md:p-16 text-center border-2 border-dashed border-primary/20">
+                    class="mb-6 bg-primary/5 rounded-2xl p-6 md:p-6 text-center border-2 border-dashed border-primary/20">
                     <div class="max-w-xl mx-auto">
                         <div
                             class="size-20 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-6">
@@ -394,16 +418,83 @@
                             We're always looking for talented individuals to join our growing team. Upload your CV and
                             we'll contact you when a matching role opens up.
                         </p>
-                        <div
+
+                        <!-- File Upload Area -->
+                        <div id="uploadArea"
                             class="relative group cursor-pointer bg-white dark:bg-slate-800 rounded-xl p-8 border border-primary/10 hover:border-primary transition-all">
-                            <input class="absolute inset-0 opacity-0 cursor-pointer" type="file" />
+                            <input type="file" id="cvFile" accept=".pdf,.docx,.doc"
+                                class="absolute inset-0 opacity-0 cursor-pointer" />
                             <div class="space-y-2">
                                 <p class="font-bold text-primary">Click to upload or drag and drop</p>
                                 <p class="text-sm text-slate-500">PDF, DOCX up to 10MB</p>
                             </div>
                         </div>
-                        <button
-                            class="mt-8 px-10 py-3 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 transition-all shadow-lg">
+
+                        <!-- File Preview Section -->
+                        <div id="filePreview" class="mt-4 hidden">
+                            <div
+                                class="bg-white dark:bg-slate-800 rounded-lg p-4 border border-primary/20 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-2xl text-primary">description</span>
+                                    <div class="text-left">
+                                        <p id="fileName" class="font-semibold text-sm"></p>
+                                        <p id="fileSize" class="text-xs text-slate-500"></p>
+                                    </div>
+                                </div>
+                                <button onclick="removeFile()" class="text-red-500 hover:text-red-700">
+                                    <span class="material-symbols-outlined text-xl">close</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Personal Details Form (shown after file selection) -->
+                        <div id="personalDetails" class="mt-6 hidden">
+                            <div class="bg-white dark:bg-slate-800 rounded-xl p-6 text-left">
+                                <h3 class="text-xl font-bold text-primary mb-4">Personal Information</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">Full Name *</label>
+                                        <input type="text" id="applicantName"
+                                            class="w-full px-4 py-2 rounded-lg border border-primary/20 focus:border-primary focus:outline-none"
+                                            placeholder="Enter your full name">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">Email Address *</label>
+                                        <input type="email" id="applicantEmail"
+                                            class="w-full px-4 py-2 rounded-lg border border-primary/20 focus:border-primary focus:outline-none"
+                                            placeholder="Enter your email address">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">Phone Number *</label>
+                                        <input type="tel" id="applicantPhone"
+                                            class="w-full px-4 py-2 rounded-lg border border-primary/20 focus:border-primary focus:outline-none"
+                                            placeholder="Enter your phone number">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">Position Applied For</label>
+                                        <select id="appliedPosition"
+                                            class="w-full px-4 py-2 rounded-lg border border-primary/20 focus:border-primary focus:outline-none">
+                                            <option value="">Select a position</option>
+                                            <option>Senior Fleet Coordinator</option>
+                                            <option>Frontend Developer (React)</option>
+                                            <option>Business Development Manager</option>
+                                            <option>Operations Manager</option>
+                                            <option>Other (Specify in message)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">Additional Message</label>
+                                        <textarea id="additionalMessage" rows="3"
+                                            class="w-full px-4 py-2 rounded-lg border border-primary/20 focus:border-primary focus:outline-none"
+                                            placeholder="Tell us why you'd be a great fit..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="submitApplication"
+                            class="mt-8 px-10 py-3 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 transition-all shadow-lg opacity-50 cursor-not-allowed"
+                            disabled>
                             Submit Application
                         </button>
                     </div>
@@ -415,6 +506,139 @@
 
         <!-- Include our component loader -->
         <script src="/js/include.js"></script>
+
+        <script>
+    let selectedFile = null;
+
+    // Handle file selection
+    document.getElementById('cvFile').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            // Validate file type
+            const validTypes = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword'];
+            if (!validTypes.includes(file.type)) {
+                alert('Please upload PDF or DOCX files only');
+                return;
+            }
+            
+            // Validate file size (10MB)
+            if (file.size > 10 * 1024 * 1024) {
+                alert('File size must be less than 10MB');
+                return;
+            }
+            
+            selectedFile = file;
+            
+            // Show file preview
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('fileSize').textContent = (file.size / 1024).toFixed(2) + ' KB';
+            document.getElementById('filePreview').classList.remove('hidden');
+            
+            // Show personal details form
+            document.getElementById('personalDetails').classList.remove('hidden');
+            
+            // Enable submit button (but keep disabled until all fields are filled)
+            checkFormCompletion();
+        }
+    });
+
+    // Remove file
+    function removeFile() {
+        selectedFile = null;
+        document.getElementById('cvFile').value = '';
+        document.getElementById('filePreview').classList.add('hidden');
+        document.getElementById('personalDetails').classList.add('hidden');
+        document.getElementById('submitApplication').disabled = true;
+        document.getElementById('submitApplication').classList.add('opacity-50');
+        document.getElementById('submitApplication').classList.remove('opacity-100');
+    }
+
+    // Check if all required fields are filled
+    function checkFormCompletion() {
+        const name = document.getElementById('applicantName').value.trim();
+        const email = document.getElementById('applicantEmail').value.trim();
+        const phone = document.getElementById('applicantPhone').value.trim();
+        
+        if (selectedFile && name && email && phone) {
+            document.getElementById('submitApplication').disabled = false;
+            document.getElementById('submitApplication').classList.remove('opacity-50');
+            document.getElementById('submitApplication').classList.add('opacity-100');
+        } else {
+            document.getElementById('submitApplication').disabled = true;
+            document.getElementById('submitApplication').classList.add('opacity-50');
+            document.getElementById('submitApplication').classList.remove('opacity-100');
+        }
+    }
+
+    // Add event listeners to form fields
+    document.getElementById('applicantName').addEventListener('input', checkFormCompletion);
+    document.getElementById('applicantEmail').addEventListener('input', checkFormCompletion);
+    document.getElementById('applicantPhone').addEventListener('input', checkFormCompletion);
+
+    // Submit application
+    document.getElementById('submitApplication').addEventListener('click', async function() {
+        if (!selectedFile) {
+            alert('Please select a file first');
+            return;
+        }
+        
+        const name = document.getElementById('applicantName').value.trim();
+        const email = document.getElementById('applicantEmail').value.trim();
+        const phone = document.getElementById('applicantPhone').value.trim();
+        const position = document.getElementById('appliedPosition').value || 'Not specified';
+        const message = document.getElementById('additionalMessage').value || 'No additional message';
+        
+        // Create message for WhatsApp
+        const whatsappMessage = `*📄 NEW JOB APPLICATION - MATOSHREE FLEET SOLUTIONS*
+
+*👤 Applicant Details:*
+• Name: ${name}
+• Email: ${email}
+• Phone: ${phone}
+• Position: ${position}
+
+*📝 Additional Message:*
+${message}
+
+*📎 CV Attachment:*
+${selectedFile.name} (${(selectedFile.size / 1024).toFixed(2)} KB)
+
+*⏰ Submitted:* ${new Date().toLocaleString()}
+
+Please review the CV attachment for more details.`;
+
+        // Encode message for WhatsApp
+        const encodedMessage = encodeURIComponent(whatsappMessage);
+        
+        // WhatsApp number (without + symbol)
+        const whatsappNumber = '8668490185';
+        
+        // Open WhatsApp with message
+        window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+        
+        // Also try to handle file upload via WhatsApp (user will need to manually attach)
+        setTimeout(() => {
+            alert(`Please manually attach your CV file (${selectedFile.name}) to the WhatsApp message for complete application.`);
+        }, 1000);
+        
+        // Reset form after submission (optional)
+        // Uncomment below if you want to reset after submission
+        /*
+        selectedFile = null;
+        document.getElementById('cvFile').value = '';
+        document.getElementById('filePreview').classList.add('hidden');
+        document.getElementById('personalDetails').classList.add('hidden');
+        document.getElementById('applicantName').value = '';
+        document.getElementById('applicantEmail').value = '';
+        document.getElementById('applicantPhone').value = '';
+        document.getElementById('appliedPosition').value = '';
+        document.getElementById('additionalMessage').value = '';
+        document.getElementById('submitApplication').disabled = true;
+        document.getElementById('submitApplication').classList.add('opacity-50');
+        alert('Application submitted successfully!');
+        */
+    });
+</script>
     </div>
 </body>
 

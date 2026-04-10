@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -9,9 +10,10 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
         rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
+    
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    
     <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -34,33 +36,115 @@
     <style>
         body {
             font-family: 'Manrope', sans-serif;
-        }
-
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-    </style>
-
-    <style>
-        * {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-        }
-
-        body {
             background: #f5f7fb;
             margin: 0;
             padding: 0;
         }
 
-        .container {
-            max-width: 1280px;
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
         }
 
-        /* Demo overlay styles (critical - must be in main CSS) */
+        /* Toast notification styles */
+        .toast-notification {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 10000;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            max-width: 380px;
+            font-family: 'Manrope', sans-serif;
+        }
+        
+        .toast-notification.show {
+            transform: translateX(0);
+        }
+        
+        .toast-notification.success {
+            border-left: 4px solid #10b981;
+            background: #f0fdf4;
+        }
+        
+        .toast-notification.error {
+            border-left: 4px solid #ef4444;
+            background: #fef2f2;
+        }
+        
+        .toast-notification.info {
+            border-left: 4px solid #32557D;
+            background: #eff6ff;
+        }
+        
+        /* Button loading state */
+        .btn-loading {
+            opacity: 0.7;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        
+        .btn-loading .btn-text {
+            display: none;
+        }
+        
+        .btn-loading .loading-spinner {
+            display: inline-block;
+        }
+        
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.6s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Form input focus styles */
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            ring: 2px solid #32557D;
+        }
+        
+        /* Field validation styles */
+        .field-error {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+        }
+        
+        .error-message {
+            color: #ef4444;
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+    </style>
+    <style>
+        * { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        body { background: #f5f7fb; margin: 0; padding: 0; }
+        .container { max-width: 1280px; }
+        
+        /* Demo overlay styles */
         .demo-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(0,0,0,0.6);
             backdrop-filter: blur(3px);
             z-index: 9999;
             display: none;
@@ -69,12 +153,12 @@
             opacity: 0;
             transition: opacity 0.3s ease;
         }
-
+        
         .demo-overlay.show {
             display: flex !important;
             opacity: 1 !important;
         }
-
+        
         .demo-modal {
             background: white;
             max-width: 450px;
@@ -83,77 +167,71 @@
             box-shadow: 0 25px 50px -12px black;
             transform: scale(0.95);
             transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            /* Reduced height - make it more compact */
             max-height: 85vh;
             overflow-y: auto;
         }
-
-        /* Make the form more compact */
+        
         .demo-modal .p-8 {
             padding: 1.5rem !important;
         }
-
+        
         .demo-modal h3 {
             font-size: 1.5rem !important;
             margin-bottom: 0.25rem !important;
         }
-
+        
         .demo-modal p.text-sm {
             margin-bottom: 1rem !important;
         }
-
+        
         .demo-modal .space-y-5 {
             gap: 0.75rem !important;
         }
-
-        .demo-modal .space-y-5>div {
+        
+        .demo-modal .space-y-5 > div {
             margin-bottom: 0.5rem !important;
         }
-
+        
         .demo-modal input,
         .demo-modal select {
             padding-top: 0.5rem !important;
             padding-bottom: 0.5rem !important;
         }
-
+        
         .demo-overlay.show .demo-modal {
             transform: scale(1);
         }
-
-        /* Header scroll effect */
+        
         .header-scrolled {
             backdrop-filter: blur(10px);
             background-color: rgba(255, 255, 255, 0.95);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
         }
-
-        /* Rotate utility */
+        
         .rotate-180 {
             transform: rotate(180deg);
         }
-
-        /* Optional: make the form scrollable if content is too tall */
+        
         .demo-modal form {
             max-height: 60vh;
             overflow-y: auto;
             padding-right: 0.5rem;
         }
-
-        /* Style the scrollbar for better appearance */
+        
         .demo-modal form::-webkit-scrollbar {
             width: 4px;
         }
-
+        
         .demo-modal form::-webkit-scrollbar-track {
             background: #f1f1f1;
             border-radius: 4px;
         }
-
+        
         .demo-modal form::-webkit-scrollbar-thumb {
             background: #cbd5e0;
             border-radius: 4px;
         }
-
+        
         .demo-modal form::-webkit-scrollbar-thumb:hover {
             background: #a0aec0;
         }
@@ -161,20 +239,16 @@
 </head>
 
 <body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
-    <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+    <div class="relative flex h-auto min-h-screen w-full flex-col">
         <div class="layout-container flex h-full grow flex-col">
-            <!-- Header placeholder -->
             <div id="header"></div>
-            <!-- Split Hero Section -->
             <main class="flex-1">
                 <div class="max-w-7xl mx-auto px-6 py-12 lg:py-20 grid lg:grid-cols-2 gap-16 items-start">
                     <!-- Left Content: Contact Details -->
                     <div class="space-y-10">
                         <div>
-                            <span class="text-primary font-bold tracking-widest uppercase text-sm mb-4 block">Reach Out
-                                to Us</span>
-                            <h1
-                                class="text-3xl lg:text-4xl font-black text-slate-900 dark:text-white leading-[1.1] mb-6">
+                            <span class="text-primary font-bold tracking-widest uppercase text-sm mb-4 block">Reach Out to Us</span>
+                            <h1 class="text-3xl lg:text-4xl font-black text-slate-900 dark:text-white leading-[1.1] mb-6">
                                 Let's optimize your <span class="text-primary">corporate fleet</span> together.
                             </h1>
                             <p class="text-slate-600 dark:text-slate-400 text-lg leading-relaxed">
@@ -184,181 +258,312 @@
                         </div>
                         <div class="grid sm:grid-cols-2 gap-8">
                             <div class="flex gap-4">
-                                <div
-                                    class="size-12 rounded-xl bg-secondary flex items-center justify-center text-primary shrink-0">
+                                <div class="size-12 rounded-xl bg-secondary flex items-center justify-center text-primary shrink-0">
                                     <span class="material-symbols-outlined">mail</span>
                                 </div>
                                 <div>
                                     <h3 class="font-bold text-slate-900 dark:text-white">Email Us</h3>
-                                    <!-- <p class="text-slate-600 dark:text-slate-400 text-sm">info@matoshreefleet.com</p> -->
                                     <p class="text-slate-600 dark:text-slate-400 text-sm">support@matoshreefleet.com</p>
                                 </div>
                             </div>
                             <div class="flex gap-4">
-                                <div
-                                    class="size-12 rounded-xl bg-secondary flex items-center justify-center text-primary shrink-0">
+                                <div class="size-12 rounded-xl bg-secondary flex items-center justify-center text-primary shrink-0">
                                     <span class="material-symbols-outlined">call</span>
                                 </div>
                                 <div>
                                     <h3 class="font-bold text-slate-900 dark:text-white">Call Us</h3>
-                                    <p class="text-slate-600 dark:text-slate-400 text-sm">+91 20 1234 5678</p>
+                                    <p class="text-slate-600 dark:text-slate-400 text-sm">9527808383</p>
                                     <p class="text-slate-600 dark:text-slate-400 text-sm">Mon - Fri, 9am - 6pm</p>
                                 </div>
                             </div>
                             <div class="flex gap-4 sm:col-span-2">
-                                <div
-                                    class="size-12 rounded-xl bg-secondary flex items-center justify-center text-primary shrink-0">
+                                <div class="size-12 rounded-xl bg-secondary flex items-center justify-center text-primary shrink-0">
                                     <span class="material-symbols-outlined">location_on</span>
                                 </div>
                                 <div>
-                                    <h3 class="font-bold text-slate-900 dark:text-white">Main Headquarters</h3>
-                                    <p class="text-slate-600 dark:text-slate-400 text-sm max-w-xs">Matoshree Heights,
-                                        Business District, Senapati Bapat Road, Pune, Maharashtra 411016</p>
+                                    <h3 class="font-bold text-slate-900 dark:text-white">Location</h3>
+                                    <p class="text-slate-600 dark:text-slate-400 text-sm max-w-xs">Matoshree Fleet Solutions Pvt. Ltd.<br />
+                                        Sr. No.126, Flat No. 408, Lotus Garden, Manjari Bk, Pune, Maharashtra 412307</p>
                                 </div>
                             </div>
                         </div>
-                      
                     </div>
-                    <!-- Right Content: Contact Form -->
-                    <div
-                        class="bg-white dark:bg-slate-900 p-8 lg:p-12 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800">
-                        <form action="#" class="space-y-6">
+                    
+                    <!-- Right Content: Contact Form with EmailJS -->
+                    <div class="bg-white dark:bg-slate-900 p-8 lg:p-12 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800">
+                        <form id="contactForm" class="space-y-6">
                             <div class="grid md:grid-cols-2 gap-6">
                                 <div class="flex flex-col gap-2">
-                                    <label class="text-sm font-bold text-slate-700 dark:text-slate-300">Full
-                                        Name</label>
-                                    <input
+                                    <label class="text-sm font-bold text-slate-700 dark:text-slate-300">Full Name *</label>
+                                    <input id="user_name"
                                         class="rounded-lg border-slate-200 dark:border-slate-700 bg-secondary dark:bg-slate-800 focus:ring-primary focus:border-primary px-4 py-3"
-                                        placeholder="John Doe" type="text" />
+                                        placeholder="Enter Name" type="text" required />
+                                    <div class="error-message" id="name_error">Please enter your name</div>
                                 </div>
                                 <div class="flex flex-col gap-2">
-                                    <label class="text-sm font-bold text-slate-700 dark:text-slate-300">Company
-                                        Email</label>
-                                    <input
+                                    <label class="text-sm font-bold text-slate-700 dark:text-slate-300">Company Email *</label>
+                                    <input id="user_email"
                                         class="rounded-lg border-slate-200 dark:border-slate-700 bg-secondary dark:bg-slate-800 focus:ring-primary focus:border-primary px-4 py-3"
-                                        placeholder="john@company.com" type="email" />
+                                        placeholder="name@company.com" type="email" required />
+                                    <div class="error-message" id="email_error">Please enter a valid email address</div>
                                 </div>
                             </div>
                             <div class="grid md:grid-cols-2 gap-6">
                                 <div class="flex flex-col gap-2">
-                                    <label class="text-sm font-bold text-slate-700 dark:text-slate-300">Phone
-                                        Number</label>
-                                    <input
+                                    <label class="text-sm font-bold text-slate-700 dark:text-slate-300">Phone Number *</label>
+                                    <input id="user_phone"
                                         class="rounded-lg border-slate-200 dark:border-slate-700 bg-secondary dark:bg-slate-800 focus:ring-primary focus:border-primary px-4 py-3"
-                                        placeholder="+91 00000 00000" type="tel" />
+                                        placeholder="+91 00000 00000" type="tel" required />
+                                    <div class="error-message" id="phone_error">Please enter your phone number</div>
                                 </div>
                                 <div class="flex flex-col gap-2">
-                                    <label class="text-sm font-bold text-slate-700 dark:text-slate-300">Fleet
-                                        Size</label>
-                                    <select
-                                        class="rounded-lg border-slate-200 dark:border-slate-700 bg-secondary dark:bg-slate-800 focus:ring-primary focus:border-primary px-4 py-3">
-                                        <option>1-10 Vehicles</option>
-                                        <option>11-50 Vehicles</option>
-                                        <option>50+ Vehicles</option>
+                                    <label class="text-sm font-bold text-slate-700 dark:text-slate-300">Fleet Size *</label>
+                                    <select id="fleet_size"
+                                        class="rounded-lg border-slate-200 dark:border-slate-700 bg-secondary dark:bg-slate-800 focus:ring-primary focus:border-primary px-4 py-3"
+                                        required>
+                                        <option value="">Select fleet size</option>
+                                        <option value="1-10 Vehicles">1-10 Vehicles</option>
+                                        <option value="11-50 Vehicles">11-50 Vehicles</option>
+                                        <option value="51-100 Vehicles">51-100 Vehicles</option>
+                                        <option value="100+ Vehicles">100+ Vehicles</option>
                                     </select>
+                                    <div class="error-message" id="fleet_error">Please select fleet size</div>
                                 </div>
                             </div>
                             <div class="flex flex-col gap-2">
-                                <label class="text-sm font-bold text-slate-700 dark:text-slate-300">How can we
-                                    help?</label>
-                                <textarea
+                                <label class="text-sm font-bold text-slate-700 dark:text-slate-300">How can we help? *</label>
+                                <textarea id="message"
                                     class="rounded-lg border-slate-200 dark:border-slate-700 bg-secondary dark:bg-slate-800 focus:ring-primary focus:border-primary px-4 py-3"
-                                    placeholder="Tell us about your fleet requirements..." rows="4"></textarea>
+                                    placeholder="Tell us about your fleet requirements..." rows="4" required></textarea>
+                                <div class="error-message" id="message_error">Please describe your requirements</div>
                             </div>
-                            <button
-                                class="w-full bg-primary text-white font-bold py-4 rounded-lg shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform">
-                                Send Inquiry
+                            <button type="submit" id="submitBtn"
+                                class="w-full bg-primary text-white font-bold py-4 rounded-lg shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform flex items-center justify-center gap-2">
+                                <span class="btn-text">Send Inquiry</span>
+                                <span class="loading-spinner"></span>
                             </button>
-                            <p class="text-xs text-center text-slate-500">By clicking send, you agree to our privacy
-                                policy and terms of service.</p>
+                            <p class="text-xs text-center text-slate-500">By clicking send, you agree to our privacy policy and terms of service.</p>
                         </form>
                     </div>
                 </div>
-                <!-- Full Width Map Section -->
-                <!-- <div class="w-full h-[500px] bg-slate-200 relative overflow-hidden mt-12">
-                    <div class="absolute inset-0 bg-cover bg-center"
-                        data-alt="Stylized map showing business location in Pune India" data-location="Pune"
-                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC8KDQ4fHsCpYOHtuLazxUmtw_481X9wr-pgcLN0kDaCH6R7jkxmD2VjvbSFkm0XGJAbnDsdOREtqU0x8jqgMos4mNZNW5DVDa9_mqpKwpFL8SpzS6HUHsJ14ciPjKs5Bq-XVq_fUObyjTLl0Wr-dBw3PJXS1GKZP_RrI2f4pQAtJ0g-IRGTsjtWYUVchkmkdjlqbv5O_twkxBS6Du0LT3tOjUn_Ka4gacDTkkTA0kwFLpvdESiBfpYFDed-rQayuhQxIFsoYN-NJsj");'>
-                        <div
-                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
-                            <div
-                                class="size-16 bg-primary rounded-full flex items-center justify-center text-white shadow-2xl ring-4 ring-white">
-                                <span class="material-symbols-outlined text-3xl">location_on</span>
-                            </div>
-                            <div
-                                class="mt-4 bg-white dark:bg-slate-900 px-6 py-3 rounded-xl shadow-xl border border-slate-100 dark:border-slate-800 text-center">
-                                <p class="font-bold">Matoshree Fleet HQ</p>
-                                <p class="text-xs text-slate-500">Senapati Bapat Road, Pune</p>
-                            </div>
-                        </div>
-                    </div>
-                </div> -->
-                <!-- Regional Offices Section -->
-                <!-- <section class="max-w-7xl mx-auto px-6 py-20">
-                    <div class="text-center mb-16">
-                        <h2 class="text-3xl font-black text-slate-900 dark:text-white mb-4">Our Regional Presence</h2>
-                        <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Strategic hubs across major
-                            Indian cities to ensure seamless fleet operations and 24/7 support for your corporate
-                            mobility.</p>
-                    </div>
-                    <div class="grid md:grid-cols-3 gap-8">
-                        <div
-                            class="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-shadow group">
-                            <div
-                                class="size-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
-                                <span class="material-symbols-outlined">apartment</span>
-                            </div>
-                            <h3 class="text-xl font-bold mb-3">Pune Office</h3>
-                            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
-                                Unit 402, Matoshree Heights, <br />SB Road, Pune 411016
-                            </p>
-                            <a class="text-primary font-bold text-sm flex items-center gap-2 group-hover:underline"
-                                href="#">
-                                Get Directions <span class="material-symbols-outlined text-sm">arrow_forward</span>
-                            </a>
-                        </div>
-                        <div
-                            class="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-shadow group">
-                            <div
-                                class="size-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
-                                <span class="material-symbols-outlined">location_city</span>
-                            </div>
-                            <h3 class="text-xl font-bold mb-3">Mumbai Hub</h3>
-                            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
-                                Level 8, BKC One, Bandra Kurla Complex,<br />Mumbai 400051
-                            </p>
-                            <a class="text-primary font-bold text-sm flex items-center gap-2 group-hover:underline"
-                                href="#">
-                                Get Directions <span class="material-symbols-outlined text-sm">arrow_forward</span>
-                            </a>
-                        </div>
-                        <div
-                            class="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-shadow group">
-                            <div
-                                class="size-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
-                                <span class="material-symbols-outlined">domain</span>
-                            </div>
-                            <h3 class="text-xl font-bold mb-3">Bangalore Center</h3>
-                            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
-                                15th Floor, UB City, Vittal Mallya Road,<br />Bengaluru 560001
-                            </p>
-                            <a class="text-primary font-bold text-sm flex items-center gap-2 group-hover:underline"
-                                href="#">
-                                Get Directions <span class="material-symbols-outlined text-sm">arrow_forward</span>
-                            </a>
-                        </div>
-                    </div>
-                </section> -->
             </main>
-
         </div>
     </div>
 
-    <!-- Footer placeholder -->
     <div id="footer"></div>
-
-    <!-- Include our component loader -->
     <script src="/js/include.js"></script>
+
+    <script>
+        // ============================================
+        // ✅ EmailJS Credentials (CORRECTED)
+        // ============================================
+        
+        const EMAILJS_PUBLIC_KEY = "JAPdWH0SGA0HeG1PL";
+        const EMAILJS_SERVICE_ID = "service_pexm2ug";
+        const EMAILJS_TEMPLATE_ID = "template_pmm3xds";  // ✅ Updated Template ID
+        
+        // ============================================
+        // Initialize EmailJS
+        // ============================================
+        (function initEmailJS() {
+            try {
+                emailjs.init(EMAILJS_PUBLIC_KEY);
+                console.log("✅ EmailJS initialized successfully");
+                console.log("📧 Service ID:", EMAILJS_SERVICE_ID);
+                console.log("📝 Template ID:", EMAILJS_TEMPLATE_ID);
+            } catch (error) {
+                console.error("❌ Failed to initialize EmailJS:", error);
+            }
+        })();
+
+        // Toast notification function
+        function showToast(message, type = 'info') {
+            // Remove existing toast
+            const existingToast = document.querySelector('.toast-notification');
+            if (existingToast) existingToast.remove();
+            
+            // Create new toast
+            const toast = document.createElement('div');
+            toast.className = `toast-notification ${type}`;
+            
+            let icon = '';
+            let iconColor = '';
+            
+            if (type === 'success') {
+                icon = '✓';
+                iconColor = '#10b981';
+            } else if (type === 'error') {
+                icon = '✗';
+                iconColor = '#ef4444';
+            } else {
+                icon = 'ℹ';
+                iconColor = '#32557D';
+            }
+            
+            toast.innerHTML = `
+                <div style="width: 24px; height: 24px; border-radius: 50%; background: ${iconColor}20; display: flex; align-items: center; justify-content: center; color: ${iconColor}; font-weight: bold; font-size: 16px;">${icon}</div>
+                <div style="flex: 1; font-size: 0.875rem; color: #1f2937; line-height: 1.4;">${message}</div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Show with animation
+            setTimeout(() => toast.classList.add('show'), 10);
+            
+            // Auto hide after 4 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // Form validation
+        function validateForm() {
+            let isValid = true;
+            
+            // Get form elements
+            const name = document.getElementById('user_name');
+            const email = document.getElementById('user_email');
+            const phone = document.getElementById('user_phone');
+            const fleetSize = document.getElementById('fleet_size');
+            const message = document.getElementById('message');
+            
+            // Reset errors
+            document.querySelectorAll('.error-message').forEach(el => el.classList.remove('show'));
+            document.querySelectorAll('input, select, textarea').forEach(el => el.classList.remove('field-error'));
+            
+            // Validate name
+            if (!name.value.trim()) {
+                document.getElementById('name_error').classList.add('show');
+                name.classList.add('field-error');
+                isValid = false;
+            }
+            
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email.value.trim() || !emailRegex.test(email.value)) {
+                document.getElementById('email_error').classList.add('show');
+                email.classList.add('field-error');
+                isValid = false;
+            }
+            
+            // Validate phone
+            if (!phone.value.trim()) {
+                document.getElementById('phone_error').classList.add('show');
+                phone.classList.add('field-error');
+                isValid = false;
+            }
+            
+            // Validate fleet size
+            if (!fleetSize.value) {
+                document.getElementById('fleet_error').classList.add('show');
+                fleetSize.classList.add('field-error');
+                isValid = false;
+            }
+            
+            // Validate message
+            if (!message.value.trim()) {
+                document.getElementById('message_error').classList.add('show');
+                message.classList.add('field-error');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+
+        // Handle form submission
+        const form = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        if (form) {
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Validate form
+                if (!validateForm()) {
+                    showToast('Please fill all required fields correctly', 'error');
+                    return;
+                }
+                
+                // Show loading state
+                submitBtn.classList.add('btn-loading');
+                submitBtn.disabled = true;
+                
+                // Prepare template parameters
+                const templateParams = {
+                    from_name: document.getElementById('user_name').value,
+                    from_email: document.getElementById('user_email').value,
+                    from_phone: document.getElementById('user_phone').value,
+                    fleet_size: document.getElementById('fleet_size').value,
+                    message: document.getElementById('message').value,
+                    to_email: 'support@matoshreefleet.com',
+                    reply_to: document.getElementById('user_email').value
+                };
+                
+                console.log("📤 Sending email with params:", templateParams);
+                
+                try {
+                    // Send email using EmailJS
+                    const response = await emailjs.send(
+                        EMAILJS_SERVICE_ID,
+                        EMAILJS_TEMPLATE_ID,
+                        templateParams
+                    );
+                    
+                    console.log('✅ Email sent successfully!', response);
+                    showToast('✓ Inquiry sent successfully! We\'ll get back to you soon.', 'success');
+                    
+                    // Reset form
+                    form.reset();
+                    
+                } catch (error) {
+                    console.error('❌ Email sending failed:', error);
+                    console.error('Error details:', error.text || error.message);
+                    
+                    if (error.text) {
+                        if (error.text.includes('template')) {
+                            showToast('Template error. Please verify your EmailJS template configuration.', 'error');
+                        } else if (error.text.includes('service')) {
+                            showToast('Service error. Please check your EmailJS service configuration.', 'error');
+                        } else {
+                            showToast('Failed to send inquiry. Please try again or call us directly.', 'error');
+                        }
+                    } else {
+                        showToast('Network error. Please check your internet connection and try again.', 'error');
+                    }
+                } finally {
+                    // Remove loading state
+                    submitBtn.classList.remove('btn-loading');
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+        
+        // Real-time validation (remove error when user types)
+        const inputs = document.querySelectorAll('#user_name, #user_email, #user_phone, #fleet_size, #message');
+        inputs.forEach(input => {
+            input.addEventListener('input', function() {
+                this.classList.remove('field-error');
+                let errorId = '';
+                if (this.id === 'user_name') errorId = 'name_error';
+                else if (this.id === 'user_email') errorId = 'email_error';
+                else if (this.id === 'user_phone') errorId = 'phone_error';
+                else if (this.id === 'fleet_size') errorId = 'fleet_error';
+                else if (this.id === 'message') errorId = 'message_error';
+                
+                const errorEl = document.getElementById(errorId);
+                if (errorEl) errorEl.classList.remove('show');
+            });
+        });
+        
+        console.log('📧 EmailJS Contact Form Ready!');
+        console.log('✅ Configuration complete:');
+        console.log('   - Public Key: ' + EMAILJS_PUBLIC_KEY.substring(0, 10) + '...');
+        console.log('   - Service ID: ' + EMAILJS_SERVICE_ID);
+        console.log('   - Template ID: ' + EMAILJS_TEMPLATE_ID);
+        console.log('💡 The form is now ready to send emails!');
+    </script>
+    <script src="./js/include.js"></script>
 </body>
 
 </html>
