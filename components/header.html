@@ -1,392 +1,657 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Matoshree Fleet Solutions | Demo Request</title>
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        .demo-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(3px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            padding: 1rem;
-            z-index: 1000;
-            transition: all 0.3s ease;
-        }
-        .demo-overlay.show {
-            display: flex;
-        }
-        .demo-modal {
-            width: 100%;
-            max-width: 500px;
-            max-height: 90vh;
-            background: white;
-            border-radius: 28px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
-            overflow-y: auto;
-            overflow-x: hidden;
-            animation: modalPopIn 0.35s cubic-bezier(0.21, 1.11, 0.35, 1);
-        }
-        .demo-modal::-webkit-scrollbar {
-            width: 5px;
-        }
-        .demo-modal::-webkit-scrollbar-track {
-            background: #f1f1f1;
-            border-radius: 10px;
-        }
-        .demo-modal::-webkit-scrollbar-thumb {
-            background: #f0b142;
-            border-radius: 10px;
-        }
-        @keyframes modalPopIn {
-            from {
-                opacity: 0;
-                transform: scale(0.92) translateY(15px);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
-        }
-        @media (max-width: 640px) {
-            .demo-modal {
-                max-height: 85vh;
-                border-radius: 24px;
-            }
-        }
-        input, textarea {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            font-size: 0.95rem;
-            transition: all 0.2s;
-            background-color: #fafcff;
-        }
-        input:focus, textarea:focus {
-            outline: none;
-            border-color: #f0b142;
-            box-shadow: 0 0 0 3px rgba(240, 177, 66, 0.2);
-            background-color: white;
-        }
-        .mobile-menu-button.active .menu-bar-top {
-            transform: rotate(45deg) translate(3px, 3px);
-        }
-        .mobile-menu-button.active .menu-bar-middle {
-            opacity: 0;
-            transform: translateX(-10px);
-        }
-        .mobile-menu-button.active .menu-bar-bottom {
-            transform: rotate(-45deg) translate(3px, -3px);
-        }
-        .animate-slideDown {
-            animation: slideDown 0.3s ease-out;
-        }
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-10px);}
-            to { opacity: 1; transform: translateY(0);}
-        }
-        .rotate-180 {
-            transform: rotate(180deg);
-        }
-    </style>
-</head>
-<body class="bg-gray-50">
-
-    <!-- DEMO OVERLAY -->
-    <div id="demoOverlay" class="demo-overlay">
-        <div class="demo-modal">
-            <div class="sticky top-0 bg-white z-10 border-b border-gray-100 px-6 pt-4 pb-2 flex justify-between items-center">
-                <div class="flex items-center gap-2">
-                    <span class="text-2xl">📅</span>
-                    <div>
-                        <h3 class="text-xl font-bold text-[#041d3e]">Schedule A Demo</h3>
-                        <p class="text-xs text-gray-500">See our platform in action</p>
-                    </div>
-                </div>
-                <button onclick="closeDemoOverlay()" class="text-gray-400 hover:text-gray-700 transition-all bg-gray-100 hover:bg-gray-200 rounded-full p-2">
-                    <span class="material-icons-round text-xl">close</span>
-                </button>
+<!-- ========== REQUEST DEMO OVERLAY ========== -->
+<!-- Demo Overlay -->
+<div id="demoOverlay" class="demo-overlay">
+    <div class="demo-modal">
+        <div class="p-8">
+            <!-- Close button -->
+            <button onclick="closeDemoOverlay()" class="absolute right-4 top-4 text-gray-400 hover:text-gray-600 transition">
+                <span class="material-icons-round">close</span>
+            </button>
+            
+            <div class="text-center mb-4">
+                <span class="text-4xl block mb-2">📅</span>
+                <h3 class="text-2xl font-bold text-primary">Schedule A Demo</h3>
+                <p class="text-sm text-gray-500 mt-1">See our platform in action</p>
             </div>
             
-            <div class="px-6 pb-6 pt-2">
-                <!-- CHANGE: Use button with type="button" instead of submit -->
-                <form id="demoForm" class="space-y-4">
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">Full Name <span class="text-red-500">*</span></label>
-                        <input type="text" id="demoName" required placeholder="Enter your full name">
-                    </div>
-                    
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">Company Name <span class="text-red-500">*</span></label>
-                        <input type="text" id="demoCompany" required placeholder="Enter your company name">
-                    </div>
-                    
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">Email Address <span class="text-red-500">*</span></label>
-                        <input type="email" id="demoEmail" required placeholder="you@company.com">
-                    </div>
-                    
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">Phone Number <span class="text-red-500">*</span></label>
-                        <input type="tel" id="demoPhone" required placeholder="Enter your phone number">
-                    </div>
-                    
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">Preferred Date & Time</label>
-                        <input type="datetime-local" id="demoDateTime">
-                    </div>
-                    
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-1">Additional Requirements</label>
-                        <textarea id="demoMessage" rows="3" placeholder="Tell us about your fleet requirements..."></textarea>
-                    </div>
-                    
-                    <!-- CHANGE: Use type="button" instead of "submit" -->
-                    <button type="button" id="demoSubmitBtn" class="w-full bg-gradient-to-r from-[#0066cc] to-[#004a99] text-white font-semibold py-3 rounded-xl hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2">
-                        Request Demo via WhatsApp
-                    </button>
-                </form>
+            <form id="demoForm" onsubmit="sendDemoRequest(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Full Name *</label>
+                    <input type="text" id="demoName" required placeholder="Enter your full name">
+                </div>
                 
-                <p class="text-xs text-center text-gray-400 mt-5 pb-2">
-                    <span class="inline-flex items-center gap-1">🔒 Our team will contact you within 24 hours</span>
-                </p>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Company Name *</label>
+                    <input type="text" id="demoCompany" required placeholder="Enter your company name">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Email Address *</label>
+                    <input type="email" id="demoEmail" required placeholder="Enter your email address">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Phone Number *</label>
+                    <input type="tel" id="demoPhone" required placeholder="Enter your phone number">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Preferred Date & Time</label>
+                    <input type="datetime-local" id="demoDateTime">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Additional Requirements</label>
+                    <textarea id="demoMessage" rows="3" placeholder="Tell us about your fleet requirements..."></textarea>
+                </div>
+                
+                <button type="submit" class="w-full bg-gradient-to-r from-primary to-primary/80 text-white font-semibold py-3 rounded-xl hover:shadow-lg transition-all duration-300">
+                    Request Demo
+                </button>
+            </form>
+            
+            <p class="text-xs text-center text-gray-400 mt-4">
+                Our team will contact you within 24 hours
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header class="bg-white shadow-lg sticky top-0 z-50 transition-all duration-500" id="mainHeader">
+    <!-- TOP BAR: CAB ATTACHMENTS / CORPORATE ENQUIRY / REQUEST A DEMO / ATTACH CAR TO COMPANY -->
+    <div class="bg-gradient-to-r from-[#041d3e] to-[#0a2b5a] text-white py-2 border-b border-gray-200/20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-between items-center gap-y-1">
+                <!-- LEFT side numbers -->
+                <div class="flex items-center flex-wrap gap-x-4 gap-y-1 text-xs sm:text-sm">
+                    <!-- cab attachments -->
+                    <div class="flex items-start space-x-1 border-r border-white/30 pr-3">
+                        <div class="flex flex-col leading-tight">
+                            <span class="font-semibold text-[#f0b142] text-xs sm:text-sm text-center">CAB
+                                ATTACHMENTS</span>
+                            <span class="text-white font-mono text-[10px] sm:text-xs ml-1">+91-9999-2222-01 /
+                                +91-9999-644-907</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: REQUEST A DEMO -->
+                <div class="flex items-center space-x-3">
+                    <!-- corporate enquiry -->
+                    <div class="flex items-start space-x-1 border-r border-white/30 pr-3">
+                        <div class="flex flex-col leading-tight">
+                            <span class="font-semibold text-[#f0b142] text-xs sm:text-sm text-center">Corporate
+                                Enquiry</span>
+                            <span class="text-white font-mono text-[10px] sm:text-xs ml-1">9527808383 / 8668490185</span>
+                        </div>
+                    </div>
+                    <!-- REQUEST A DEMO button -->
+                    <button onclick="openDemoOverlay()"
+                        class="flex items-center space-x-1 text-xs bg-white/10 hover:bg-white/20 px-3 py-1 rounded-full transition cursor-pointer">
+                        <svg class="w-3.5 h-3.5 text-[#f0b142]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <span class="text-white">CORPORATE DEMO</span>
+                    </button>
+                    <!-- ATTACH CAR TO COMPANY button -->
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- HEADER -->
-    <header class="bg-white shadow-lg sticky top-0 z-50 transition-all duration-500" id="mainHeader">
-        <div class="bg-gradient-to-r from-[#041d3e] to-[#0a2b5a] text-white py-2 border-b border-gray-200/20">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-wrap justify-between items-center gap-y-1">
-                    <div class="flex items-center flex-wrap gap-x-4 gap-y-1 text-xs sm:text-sm">
-                        <div class="flex items-start space-x-1 border-r border-white/30 pr-3">
-                            <div class="flex flex-col leading-tight">
-                                <span class="font-semibold text-[#f0b142] text-xs sm:text-sm text-center">CAB ATTACHMENTS</span>
-                                <span class="text-white font-mono text-[10px] sm:text-xs ml-1">+91-9999-2222-01 / +91-9999-644-907</span>
-                            </div>
-                        </div>
+    <!-- main header: logo + nav + search/quote -->
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center py-3">
+            <!-- Logo -->
+            <div class="flex items-center space-x-3 cursor-pointer group">
+                <!-- Logo Image -->
+                <img src="/assets/matoshree_logo.png" alt="Matoshree Logo"
+                    class="w-16 h-auto max-h-16 object-contain transition-all duration-500 group-hover:scale-110 group-hover:rotate-1">
+
+                <!-- Text -->
+                <div class="leading-tight font-semibold transition-all duration-500">
+                    <div class="text-blue-900 group-hover:text-[#f0b142] tracking-wide">
+                        MATOSHREE FLEET
                     </div>
-                    <div class="flex items-center space-x-3">
-                        <div class="flex items-start space-x-1 border-r border-white/30 pr-3">
-                            <div class="flex flex-col leading-tight">
-                                <span class="font-semibold text-[#f0b142] text-xs sm:text-sm text-center">Corporate Enquiry</span>
-                                <span class="text-white font-mono text-[10px] sm:text-xs ml-1">9527808383 / 8668490185</span>
-                            </div>
-                        </div>
-                        <button onclick="openDemoOverlay()" class="flex items-center space-x-1 text-xs bg-white/10 hover:bg-white/20 px-3 py-1 rounded-full transition cursor-pointer">
-                            <svg class="w-3.5 h-3.5 text-[#f0b142]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                            <span class="text-white">CORPORATE DEMO</span>
-                        </button>
+                    <div class="text-[#f0b142] group-hover:text-blue-900 text-sm">
+                        SOLUTIONS
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center py-3">
-                <div class="flex items-center space-x-3 cursor-pointer group">
-                    <img src="/assets/matoshree_logo.png" alt="Matoshree Logo" class="w-16 h-auto max-h-16 object-contain transition-all duration-500 group-hover:scale-110" onerror="this.src='https://placehold.co/64x64?text=Matoshree'; this.onerror=null;">
-                    <div class="leading-tight font-semibold">
-                        <div class="text-blue-900 group-hover:text-[#f0b142] tracking-wide">MATOSHREE FLEET</div>
-                        <div class="text-[#f0b142] group-hover:text-blue-900 text-sm">SOLUTIONS</div>
+
+            <!-- Mobile menu button (Hamburger) -->
+            <button class="mobile-menu-button lg:hidden flex flex-col items-center justify-center w-10 h-10 rounded-full hover:bg-gray-100 transition-all duration-300 relative z-20" aria-label="Toggle menu">
+                <span class="menu-bar-top w-5 h-0.5 bg-blue-900 rounded-full transition-all duration-300 mb-1.5"></span>
+                <span class="menu-bar-middle w-5 h-0.5 bg-blue-900 rounded-full transition-all duration-300 mb-1.5"></span>
+                <span class="menu-bar-bottom w-5 h-0.5 bg-blue-900 rounded-full transition-all duration-300"></span>
+            </button>
+
+            <!-- Desktop Navigation - COMPLETE WITH ALL ITEMS AND STYLES -->
+            <nav class="hidden lg:flex items-center space-x-0.5">
+                <!-- Home -->
+                <div class="relative group px-2">
+                    <a href="/index.html" class="nav-link relative py-2 font-medium inline-flex items-center 
+text-blue-900 transition-all duration-300 
+hover:text-[#f0b142]">
+                        <span>Home</span>
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out"></span>
+                        <span
+                            class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-l from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out delay-100"></span>
+                    </a>
+                </div>
+
+                <!-- About Us dropdown -->
+                <div class="relative group px-2">
+                    <button class="nav-link relative py-2 font-medium inline-flex items-center 
+text-blue-900 transition-all duration-300 
+hover:text-[#f0b142]">
+                        <span>About Us</span>
+                        <svg class="w-3.5 h-3.5 ml-1 transform group-hover:rotate-180 transition-all duration-500"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out"></span>
+                        <span
+                            class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-l from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out delay-100"></span>
+                    </button>
+                    <div
+                        class="absolute left-0 mt-3 w-[220px] bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-500 transform origin-top scale-90 group-hover:scale-100 border border-gray-100 z-50">
+                        <div class="h-1 bg-gradient-to-r from-[#0066cc] via-[#f0b142] to-[#0066cc] rounded-t-2xl"></div>
+                        <div class="p-4">
+                            <div class="grid grid-cols-1 gap-2">
+                                <a href="/About_Us/overview.html"
+                                    class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Overview</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <button class="mobile-menu-button lg:hidden flex flex-col items-center justify-center w-10 h-10 rounded-full hover:bg-gray-100 transition-all duration-300 relative z-20" aria-label="Toggle menu">
-                    <span class="menu-bar-top w-5 h-0.5 bg-blue-900 rounded-full transition-all duration-300 mb-1.5"></span>
-                    <span class="menu-bar-middle w-5 h-0.5 bg-blue-900 rounded-full transition-all duration-300 mb-1.5"></span>
-                    <span class="menu-bar-bottom w-5 h-0.5 bg-blue-900 rounded-full transition-all duration-300"></span>
-                </button>
-                <nav class="hidden lg:flex items-center space-x-0.5">
-                    <div class="relative group px-2"><a href="/index.html" class="relative py-2 font-medium inline-flex items-center text-blue-900 hover:text-[#f0b142]"><span>Home</span></a></div>
-                    <div class="relative group px-2"><button class="relative py-2 font-medium inline-flex items-center text-blue-900 hover:text-[#f0b142]"><span>About Us</span><svg class="w-3.5 h-3.5 ml-1 transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button></div>
-                    <div class="relative group px-2"><button class="relative py-2 font-medium inline-flex items-center text-blue-900 hover:text-[#f0b142]"><span>Services</span><svg class="w-3.5 h-3.5 ml-1 transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button></div>
-                    <div class="relative group px-2"><button class="relative py-2 font-medium inline-flex items-center text-blue-900 hover:text-[#f0b142]"><span>Standards</span><svg class="w-3.5 h-3.5 ml-1 transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></button></div>
-                    <div class="relative group px-2"><a href="/careers.html" class="relative py-2 font-medium inline-flex items-center text-blue-900 hover:text-[#f0b142]"><span>Careers</span></a></div>
-                    <div class="relative group px-2"><a href="/contact.html" class="relative py-2 font-medium inline-flex items-center text-blue-900 hover:text-[#f0b142]"><span>Contact Us</span></a></div>
-                </nav>
-            </div>
-            <div class="mobile-menu hidden lg:hidden py-4 border-t border-gray-100">
-                <nav class="flex flex-col space-y-3">
-                    <a href="/" class="text-gray-700 hover:text-[#0066cc] py-2 px-3 rounded-lg hover:bg-gray-50">Home</a>
-                    <div class="mobile-dropdown"><button class="w-full text-left text-gray-700 py-2 px-3 rounded-lg hover:bg-gray-50 flex items-center justify-between"><span>About Us</span><svg class="w-4 h-4 transition dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></button><div class="mobile-dropdown-menu hidden pl-6 mt-2 space-y-2"><a href="/About_Us/overview.html" class="block py-2 text-sm text-gray-600">Overview</a></div></div>
-                    <div class="mobile-dropdown"><button class="w-full text-left text-gray-700 py-2 px-3 rounded-lg hover:bg-gray-50 flex items-center justify-between"><span>Services</span><svg class="w-4 h-4 transition dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></button><div class="mobile-dropdown-menu hidden pl-6 mt-2 space-y-2"><a href="/Services/Employee-Transport.html" class="block py-2 text-sm">Employee Transport</a><a href="/Services/corporateCar-Rentals.html" class="block py-2 text-sm">Corporate Car Rental</a><a href="/Services/corporateFleet-Management.html" class="block py-2 text-sm">Fleet Management</a><a href="/Services/luxuryRental.html" class="block py-2 text-sm">Luxury Car Rentals</a><a href="/Services/electricFleet.html" class="block py-2 text-sm text-green-600">Electric Fleet</a></div></div>
-                    <div class="mobile-dropdown"><button class="w-full text-left text-gray-700 py-2 px-3 rounded-lg hover:bg-gray-50 flex items-center justify-between"><span>Standards</span><svg class="w-4 h-4 transition dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></button><div class="mobile-dropdown-menu hidden pl-6 mt-2 space-y-2"><a href="/Standards/technology.html" class="block py-2 text-sm">Technology</a><a href="/Standards/safety.html" class="block py-2 text-sm">Safety</a></div></div>
-                    <a href="/careers.html" class="text-gray-700 hover:text-[#0066cc] py-2 px-3 rounded-lg hover:bg-gray-50">Careers</a>
-                    <a href="/contact.html" class="text-gray-700 hover:text-[#0066cc] py-2 px-3 rounded-lg hover:bg-gray-50">Contact Us</a>
-                </nav>
-            </div>
+
+                <!-- Services Mega menu -->
+                <div class="relative group px-2">
+                    <button class="nav-link relative py-2 font-medium inline-flex items-center 
+text-blue-900 transition-all duration-300 
+hover:text-[#f0b142]">
+                        <span>Services</span>
+                        <svg class="w-3.5 h-3.5 ml-1 transform group-hover:rotate-180 transition-all duration-500"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out"></span>
+                        <span
+                            class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-l from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out delay-100"></span>
+                    </button>
+                    <div
+                        class="absolute left-0 mt-3 w-[260px] bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-500 transform origin-top scale-90 group-hover:scale-100 border border-gray-100 z-50">
+                        <div class="h-1 bg-gradient-to-r from-[#0066cc] via-[#f0b142] to-[#0066cc] rounded-t-2xl"></div>
+                        <div class="p-4">
+                            <div class="grid grid-cols-1 gap-2">
+                                <a href="../Services/Employee-Transport.html"
+                                    class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Employee
+                                    Transport</a>
+                                <a href="../Services/corporateCar-Rentals.html"
+                                    class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Corporate Car
+                                    Rental</a>
+                                <a href="../Services/corporateFleet-Management.html"
+                                    class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Fleet
+                                    Management</a>
+                                <a href="../Services/luxuryRental.html"
+                                    class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Luxury Car
+                                    Rentals</a>
+                                <a href="../Services/electricFleet.html"
+                                    class="block px-3 py-2 text-sm text-green-600 hover:bg-green-50">Electric Fleet
+                                    <span
+                                        class="ml-2 text-[10px] bg-green-100 text-green-600 px-1.5 py-0.5 rounded-full animate-pulse">New</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Standards dropdown -->
+                <div class="relative group px-2">
+                    <button class="nav-link relative py-2 font-medium inline-flex items-center 
+text-blue-900 transition-all duration-300 
+hover:text-[#f0b142]">
+                        <span>Standards</span>
+                        <svg class="w-3.5 h-3.5 ml-1 transform group-hover:rotate-180" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out"></span>
+                        <span
+                            class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-l from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out delay-100"></span>
+                    </button>
+                    <div
+                        class="absolute left-0 mt-3 w-[200px] bg-white rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-500 transform origin-top scale-90 group-hover:scale-100 border border-gray-100 z-50">
+                        <div class="h-1 bg-gradient-to-r from-[#0066cc] via-[#f0b142] to-[#0066cc] rounded-t-2xl"></div>
+                        <div class="p-4">
+                            <a href="/Standards/technology.html"
+                                class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Technology</a>
+                            <a href="/Standards/safety.html"
+                                class="block px-3 py-2 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-blue-50 hover:text-[#0066cc] rounded-lg transition hover:translate-x-1">Safety</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Careers -->
+                <div class="relative group px-2">
+                    <a href="/careers.html" class="nav-link relative py-2 font-medium inline-flex items-center 
+text-blue-900 transition-all duration-300 
+hover:text-[#f0b142]">
+                        <span>Careers</span>
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out"></span>
+                        <span
+                            class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-l from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out delay-100"></span>
+                    </a>
+                </div>
+
+                <!-- Contact Us -->
+                <div class="relative group px-2">
+                    <a href="/contact.html" class="nav-link relative py-2 font-medium inline-flex items-center 
+text-blue-900 transition-all duration-300 
+hover:text-[#f0b142]">
+                        <span>Contact Us</span>
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out"></span>
+                        <span
+                            class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-l from-[#0066cc] to-[#f0b142] group-hover:w-full transition-all duration-300 ease-out delay-100"></span>
+                    </a>
+                </div>
+            </nav>
         </div>
-    </header>
 
-    
+        <!-- Mobile menu (hidden by default) - COMPLETE WITH ALL ITEMS -->
+        <div class="mobile-menu hidden lg:hidden py-4 border-t border-gray-100">
+            <nav class="flex flex-col space-y-3">
+                <a href="/" class="text-gray-700 hover:text-[#0066cc] py-2 px-3 rounded-lg hover:bg-gray-50">Home</a>
 
-    <script>
-        // ========== DEMO OVERLAY FUNCTIONS ==========
-        window.openDemoOverlay = function() {
-            const overlay = document.getElementById('demoOverlay');
-            if (overlay) {
-                overlay.classList.add('show');
-                document.body.style.overflow = 'hidden';
-            }
-        }
+                <div class="mobile-dropdown">
+                    <button
+                        class="w-full text-left text-gray-700 py-2 px-3 rounded-lg hover:bg-gray-50 flex items-center justify-between">
+                        <span>About Us</span>
+                        <svg class="w-4 h-4 transform transition dropdown-arrow" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="mobile-dropdown-menu hidden pl-6 mt-2 space-y-2">
+                        <a href="/About_Us/overview.html" class="block py-2 text-sm text-gray-600">Overview</a>
+                    </div>
+                </div>
 
-        window.closeDemoOverlay = function() {
-            const overlay = document.getElementById('demoOverlay');
-            if (overlay) {
-                overlay.classList.remove('show');
-                document.body.style.overflow = '';
-            }
-        }
+                <div class="mobile-dropdown">
+                    <button
+                        class="w-full text-left text-gray-700 py-2 px-3 rounded-lg hover:bg-gray-50 flex items-center justify-between">
+                        <span>Services</span>
+                        <svg class="w-4 h-4 transition dropdown-arrow" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="mobile-dropdown-menu hidden pl-6 mt-2 space-y-2">
+                        <a href="/Services/Employee-Transport.html" class="block py-2 text-sm">Employee Transport</a>
+                        <a href="/Services/corporateCar-Rentals.html" class="block py-2 text-sm">Corporate Car Rental</a>
+                        <a href="/Services/corporateFleet-Management.html" class="block py-2 text-sm">Fleet
+                            Management</a>
+                        <a href="/Services/luxuryRental.html" class="block py-2 text-sm">Luxury Car Rentals</a>
+                        <a href="/Services/electricFleet.html" class="block py-2 text-sm text-green-600">Electric
+                            Fleet</a>
+                    </div>
+                </div>
 
-        // MAIN FUNCTION - sends WhatsApp message
-        window.sendDemoRequest = function() {
-            console.log("sendDemoRequest triggered - opening WhatsApp");
-            
-            // Get form values
-            const name = document.getElementById('demoName')?.value.trim();
-            const company = document.getElementById('demoCompany')?.value.trim();
-            const email = document.getElementById('demoEmail')?.value.trim();
-            const phone = document.getElementById('demoPhone')?.value.trim();
-            const datetime = document.getElementById('demoDateTime')?.value;
-            const message = document.getElementById('demoMessage')?.value.trim();
-            
-            // Validation
-            if (!name || !company || !email || !phone) {
-                alert("❌ Please fill all required fields (*)");
-                return false;
-            }
-            
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                alert("❌ Please enter a valid email address");
-                return false;
-            }
-            
-            if (phone.length < 10) {
-                alert("❌ Please enter a valid phone number");
-                return false;
-            }
-            
-            // Format datetime
-            let formattedDateTime = "";
-            if (datetime) {
-                const dateObj = new Date(datetime);
-                formattedDateTime = dateObj.toLocaleString('en-IN', { 
-                    day: 'numeric', month: 'short', year: 'numeric', 
-                    hour: '2-digit', minute: '2-digit' 
-                });
-            }
-            
-            // Create WhatsApp message
-            const demoMsg = `📊 *MATOSHREE FLEET - DEMO REQUEST* 📊\n` +
-                `━━━━━━━━━━━━━━━━━━━━━━━━\n` +
-                `👤 *Name:* ${name}\n` +
-                `🏢 *Company:* ${company}\n` +
-                `📧 *Email:* ${email}\n` +
-                `📞 *Phone:* ${phone}\n` +
-                `${formattedDateTime ? `📅 *Preferred Time:* ${formattedDateTime}\n` : ''}` +
-                `${message ? `💬 *Requirements:* ${message}\n` : ''}` +
-                `━━━━━━━━━━━━━━━━━━━━━━━━\n` +
-                `⏱️ *Request Sent:* ${new Date().toLocaleString('en-IN')}\n` +
-                `✨ *Matoshree Fleet Solutions* – Safe, Smart, Sustainable.`;
-            
-            const whatsappUrl = `https://wa.me/918668490185?text=${encodeURIComponent(demoMsg)}`;
-            
-            // Open WhatsApp in new tab
-            window.open(whatsappUrl, '_blank');
-            
-            // Success message
-            alert(`✅ Thank you ${name}! Your demo request has been sent via WhatsApp. Our fleet expert will reach out shortly.`);
-            
-            // Close overlay and reset form
-            window.closeDemoOverlay();
-            document.getElementById('demoForm').reset();
-            
-            return false;
-        }
+                <div class="mobile-dropdown">
+                    <button
+                        class="w-full text-left text-gray-700 py-2 px-3 rounded-lg hover:bg-gray-50 flex items-center justify-between">
+                        <span>Standards</span>
+                        <svg class="w-4 h-4 transition dropdown-arrow" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="mobile-dropdown-menu hidden pl-6 mt-2 space-y-2">
+                        <a href="/Standards/technology.html" class="block py-2 text-sm">Technology</a>
+                        <a href="/Standards/safety.html" class="block py-2 text-sm">Safety</a>
+                    </div>
+                </div>
 
-        // ========== MOBILE MENU ==========
-        function initializeMobileMenu() {
-            const menuButton = document.querySelector('.mobile-menu-button');
-            const mobileMenu = document.querySelector('.mobile-menu');
-            if (!menuButton || !mobileMenu) return;
-            menuButton.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-                mobileMenu.classList.toggle('animate-slideDown');
-                document.body.classList.toggle('overflow-hidden');
-                menuButton.classList.toggle('active');
-            });
-            window.addEventListener('resize', () => {
-                if (window.innerWidth >= 1024) {
-                    mobileMenu.classList.add('hidden');
-                    document.body.classList.remove('overflow-hidden');
-                    if(menuButton) menuButton.classList.remove('active');
-                }
-            });
-        }
-        
-        function initializeMobileDropdowns() {
-            document.querySelectorAll('.mobile-dropdown').forEach(dropdown => {
-                const button = dropdown.querySelector('button');
-                const menu = dropdown.querySelector('.mobile-dropdown-menu');
-                const arrow = dropdown.querySelector('.dropdown-arrow');
-                if (!button || !menu) return;
-                button.addEventListener('click', () => {
-                    menu.classList.toggle('hidden');
-                    if (arrow) arrow.classList.toggle('rotate-180');
-                });
-            });
-        }
-        
-        // Initialize button click handler (not form submit)
-        function initDemoButton() {
-            const demoBtn = document.getElementById('demoSubmitBtn');
-            if (demoBtn) {
-                // Remove any existing listeners
-                demoBtn.removeEventListener('click', window.sendDemoRequest);
-                // Add click listener
-                demoBtn.addEventListener('click', window.sendDemoRequest);
-                console.log("Demo button handler initialized");
-            }
-        }
-        
-        // Overlay click outside to close
-        function initOverlayClose() {
-            const overlay = document.getElementById('demoOverlay');
-            if (overlay) {
-                overlay.addEventListener('click', (e) => {
-                    if (e.target === overlay) window.closeDemoOverlay();
-                });
-                document.addEventListener('keydown', (e) => {
-                    if (e.key === 'Escape' && overlay.classList.contains('show')) window.closeDemoOverlay();
-                });
-            }
+                <a href="/careers.html"
+                    class="text-gray-700 hover:text-[#0066cc] py-2 px-3 rounded-lg hover:bg-gray-50">Careers</a>
+                <a href="/contact.html"
+                    class="text-gray-700 hover:text-[#0066cc] py-2 px-3 rounded-lg hover:bg-gray-50">Contact Us</a>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<!-- Styles for the header and overlay -->
+<style>
+    .nav-link {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .nav-link .absolute {
+        opacity: 0.8;
+        filter: blur(0.5px);
+    }
+
+    .social-link::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 1px;
+        background: linear-gradient(to right, #f0b142, #0066cc);
+        transition: width 0.3s ease;
+    }
+
+    .social-link:hover::after {
+        width: 100%;
+    }
+
+    @keyframes slideDownFade {
+        0% {
+            opacity: 0;
+            transform: translateY(-10px) scale(0.95);
         }
 
-        
-        
-        // Initialize everything when DOM is ready
-        document.addEventListener('DOMContentLoaded', () => {
-            initializeMobileMenu();
-            initializeMobileDropdowns();
-            initDemoButton();
-            initOverlayClose();
-            console.log("Page loaded - Demo button ready (no form submission)");
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .group:hover .group-hover\:scale-100 {
+        animation: slideDownFade 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .book-appointment-btn::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+    }
+
+    .book-appointment-btn:hover::before {
+        width: 200%;
+        height: 200%;
+    }
+
+    @keyframes softPulse {
+
+        0%,
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        50% {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+    }
+
+    .animate-pulse {
+        animation: softPulse 2s ease-in-out infinite;
+    }
+
+    /* Hamburger menu animation */
+    .mobile-menu-button.active .menu-bar-top {
+        transform: rotate(45deg) translate(3px, 3px);
+    }
+
+    .mobile-menu-button.active .menu-bar-middle {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    .mobile-menu-button.active .menu-bar-bottom {
+        transform: rotate(-45deg) translate(3px, -3px);
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-slideDown {
+        animation: slideDown 0.3s ease-out;
+    }
+
+    .rotate-180 {
+        transform: rotate(180deg);
+    }
+
+    /* Overlay fix (mobile safe) */
+    .demo-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.6);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        padding: 16px;
+        z-index: 999;
+    }
+
+    .demo-overlay.show {
+        display: flex;
+    }
+
+    /* Modal responsive */
+    .demo-modal {
+        width: 100%;
+        max-width: 500px;
+        border-radius: 16px;
+        background: white;
+    }
+
+    /* Mobile scroll fix */
+    @media (max-width: 640px) {
+        .demo-modal {
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+    }
+</style>
+
+<script>
+    // ================= COMPONENT LOADER =================
+    async function loadComponent(elementId, componentPath) {
+        try {
+            const response = await fetch(componentPath);
+            const html = await response.text();
+            document.getElementById(elementId).innerHTML = html;
+
+            if (elementId === 'header') {
+                initializeMobileMenu();
+                initializeMobileDropdowns();
+                initializeDemoOverlay();
+            }
+
+        } catch (error) {
+            console.error(`Error loading component from ${componentPath}:`, error);
+        }
+    }
+
+    // ================= MOBILE MENU =================
+    function initializeMobileMenu() {
+        const menuButton = document.querySelector('.mobile-menu-button');
+        const mobileMenu = document.querySelector('.mobile-menu');
+
+        if (!menuButton || !mobileMenu) return;
+
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('animate-slideDown');
+
+            // lock scroll
+            document.body.classList.toggle('overflow-hidden');
+
+            // toggle hamburger animation
+            menuButton.classList.toggle('active');
         });
-        // ✅ MOVE HERE
-    document.getElementById('demoForm').addEventListener('submit', function(e) {
-        e.preventDefault();
+
+        // Auto close on resize (desktop)
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024) {
+                mobileMenu.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+                menuButton.classList.remove('active');
+            }
+        });
+    }
+
+    // ================= MOBILE DROPDOWNS =================
+    function initializeMobileDropdowns() {
+        const dropdowns = document.querySelectorAll('.mobile-dropdown');
+
+        dropdowns.forEach(dropdown => {
+            const button = dropdown.querySelector('button');
+            const menu = dropdown.querySelector('.mobile-dropdown-menu');
+            const arrow = dropdown.querySelector('.dropdown-arrow');
+
+            if (!button || !menu) return;
+
+            button.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+
+                // animation
+                menu.classList.toggle('animate-slideDown');
+
+                // rotate arrow
+                if (arrow) arrow.classList.toggle('rotate-180');
+            });
+        });
+    }
+
+    // ================= DEMO OVERLAY =================
+    function initializeDemoOverlay() {
+        const overlay = document.getElementById('demoOverlay');
+        const closeBtn = document.getElementById('closeDemoOverlay');
+
+        if (!overlay) return;
+
+        // close button
+        if (closeBtn) {
+            closeBtn.onclick = closeDemoOverlay;
+        }
+
+        // click outside
+        overlay.onclick = (e) => {
+            if (e.target === overlay) closeDemoOverlay();
+        };
+
+        // ESC key (only once)
+        document.onkeydown = (e) => {
+            if (e.key === 'Escape' && overlay.classList.contains('show')) {
+                closeDemoOverlay();
+            }
+        };
+    }
+
+    // ================= OVERLAY CONTROL =================
+   function openDemoOverlay() {
+        const overlay = document.getElementById('demoOverlay');
+        if (overlay) {
+            overlay.classList.add('show');
+            document.body.style.overflow = 'hidden'; // Prevent body scroll when overlay is open
+        }
+    }
+    
+    function closeDemoOverlay() {
+        const overlay = document.getElementById('demoOverlay');
+        if (overlay) {
+            overlay.classList.remove('show');
+            document.body.style.overflow = ''; // Restore body scroll
+        }
+    }
+    
+    // Close overlay when clicking outside
+    document.getElementById('demoOverlay')?.addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeDemoOverlay();
+        }
     });
 
-    console.log("Page loaded - Demo button ready (no form submission)");
-    </script>
-</body>
-</html>
+    // Handle demo form submission
+    function sendDemoRequest(event) {
+        event.preventDefault();
+        
+        const name = document.getElementById('demoName')?.value;
+        const company = document.getElementById('demoCompany')?.value;
+        const email = document.getElementById('demoEmail')?.value;
+        const phone = document.getElementById('demoPhone')?.value;
+        const datetime = document.getElementById('demoDateTime')?.value;
+        const message = document.getElementById('demoMessage')?.value;
+        
+        const demoMessage = `📊 *DEMO REQUEST - MATOSHREE FLEET SOLUTIONS* 📊\n\n` +
+            `👤 *Name:* ${name}\n` +
+            `🏢 *Company:* ${company}\n` +
+            `📧 *Email:* ${email}\n` +
+            `📞 *Phone:* ${phone}\n` +
+            `${datetime ? `📅 *Preferred Time:* ${new Date(datetime).toLocaleString()}\n` : ''}` +
+            `${message ? `💬 *Message:* ${message}\n` : ''}` +
+            `━━━━━━━━━━━━━━━━━━━━\n` +
+            `⏱️ *Requested on:* ${new Date().toLocaleString()}`;
+        
+        const encodedMessage = encodeURIComponent(demoMessage);
+        const whatsappNumber = '8668490185';
+        const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+        
+        window.open(whatsappUrl, '_blank');
+        alert(`Thank you ${name}! Your demo request has been sent. We'll contact you shortly.`);
+        closeDemoOverlay();
+        
+        // Reset form
+        event.target.reset();
+    }
+    
+    // Attach demo button click handler (if you have a Schedule Demo button)
+    document.querySelector('button:contains("Schedule A Demo")')?.addEventListener('click', openDemoOverlay);
+    
+    // Alternative: Add click handler to any button with "demo" in class or text
+    document.querySelectorAll('button').forEach(btn => {
+        if (btn.textContent.includes('Schedule A Demo') || btn.textContent.includes('Demo')) {
+            btn.addEventListener('click', openDemoOverlay);
+        }
+    });
+
+    // ================= INIT =================
+    document.addEventListener('DOMContentLoaded', () => {
+        initializeMobileMenu();
+        initializeMobileDropdowns();
+        initializeDemoOverlay();
+
+        if (document.getElementById('header')) {
+            loadComponent('header', '/components/header.html');
+        }
+
+        if (document.getElementById('footer')) {
+            loadComponent('footer', '/components/footer.html');
+        }
+    });
+</script>
