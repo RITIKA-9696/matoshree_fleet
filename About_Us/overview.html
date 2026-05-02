@@ -36,149 +36,31 @@
         .border-brand-yellow { border-color: #FFC107; }
     </style>
 
-    <style>
-        * {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-        }
-
-        body {
-            background: #f5f7fb;
-            margin: 0;
-            padding: 0;
-        }
-
-        .container {
-            max-width: 1280px;
-        }
-
-        /* Demo overlay styles (critical - must be in main CSS) */
-        .demo-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(3px);
-            z-index: 9999;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .demo-overlay.show {
-            display: flex !important;
-            opacity: 1 !important;
-        }
-
-        .demo-modal {
-            background: white;
-            max-width: 450px;
-            width: 90%;
-            border-radius: 2rem;
-            box-shadow: 0 25px 50px -12px black;
-            transform: scale(0.95);
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            /* Reduced height - make it more compact */
-            max-height: 85vh;
-            overflow-y: auto;
-        }
-
-        /* Make the form more compact */
-        .demo-modal .p-8 {
-            padding: 1.5rem !important;
-        }
-
-        .demo-modal h3 {
-            font-size: 1.5rem !important;
-            margin-bottom: 0.25rem !important;
-        }
-
-        .demo-modal p.text-sm {
-            margin-bottom: 1rem !important;
-        }
-
-        .demo-modal .space-y-5 {
-            gap: 0.75rem !important;
-        }
-
-        .demo-modal .space-y-5>div {
-            margin-bottom: 0.5rem !important;
-        }
-
-        .demo-modal input,
-        .demo-modal select {
-            padding-top: 0.5rem !important;
-            padding-bottom: 0.5rem !important;
-        }
-
-        .demo-overlay.show .demo-modal {
-            transform: scale(1);
-        }
-
-        /* Header scroll effect */
-        .header-scrolled {
-            backdrop-filter: blur(10px);
-            background-color: rgba(255, 255, 255, 0.95);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        /* Rotate utility */
-        .rotate-180 {
-            transform: rotate(180deg);
-        }
-
-        /* Optional: make the form scrollable if content is too tall */
-        .demo-modal form {
-            max-height: 60vh;
-            overflow-y: auto;
-            padding-right: 0.5rem;
-        }
-
-        /* Style the scrollbar for better appearance */
-        .demo-modal form::-webkit-scrollbar {
-            width: 4px;
-        }
-
-        .demo-modal form::-webkit-scrollbar-track {
-            background: #f1f1f1;
-            border-radius: 4px;
-        }
-
-        .demo-modal form::-webkit-scrollbar-thumb {
-            background: #cbd5e0;
-            border-radius: 4px;
-        }
-
-        .demo-modal form::-webkit-scrollbar-thumb:hover {
-            background: #a0aec0;
-        }
-    </style>
+   
 </head>
 
 <body class="bg-[#fcfcfc] text-slate-900 font-display">
     <!-- Header placeholder -->
     <div id="header"></div>
     <main>
-        <section class="relative h-[450px] flex items-center justify-center overflow-hidden">
+        <!-- <section class="relative h-[450px] flex items-center justify-center overflow-hidden">
             <div class="absolute inset-0 z-0">
-                <!-- <div class="absolute inset-0 bg-black/40 z-10"></div> -->
-                <img alt="Luxury Fleet" class="w-full h-full object-cover" src="/assets/about-us-banner.jpg" />
+             
+                <img alt="Luxury Fleet" class="w-full h-[450px] object-cover" src="/assets/about-us-banner.jpg" />
             </div>
 
-        </section>
+        </section> -->
 
         <!-- 2nd section -->
         <section class="py-14 px-6 lg:px-20 bg-white">
-            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-2 gap-12 items-center">
                 <div class="relative">
                     <!-- Cab Tours & Travels Related Image -->
                     <div class="relative rounded-lg shadow-lg overflow-hidden group">
                         <img alt="Fleet of Corporate Cars" class="rounded shadow-lg w-full h-[400px] object-cover"
-                            src="https://images.pexels.com/photos/163016/car-rental-transportation-travel-163016.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-                            onerror="this.src='https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'">
+                            src="/assets/about-us-banner.jpg">
 
-                        <!-- Decorative elements -->
-                        <div class="absolute inset-0 bg-gradient-to-r from-[#041d3e]/20 to-transparent"></div>
+                        
 
                         <!-- Badge -->
                         <div
@@ -205,15 +87,17 @@
                 </div>
                 <div>
                     <h2 class="text-3xl font-bold text-primary mb-6">Overview</h2>
+
                     <p class="text-slate-600 leading-relaxed mb-6">
-                        Matoshree Fleet Solutions is a premier leader in corporate mobility, established with a vision
-                        to redefine fleet management standards. We specialize in providing safe, reliable, and premium
-                        transportation for top-tier organizations across the nation.
+                        Matoshree Fleet Solutions stands as a trusted name in corporate mobility, founded with a mission
+                        to elevate fleet management standards. We deliver safe, dependable, and high-quality
+                        transportation services to leading organizations across the country.
                     </p>
+
                     <p class="text-slate-600 leading-relaxed">
-                        With over two decades of experience, we have grown from a local service to a national
-                        powerhouse. Our commitment to excellence ensures that every ride—from daily commutes to
-                        executive transfers—is handled with professional care.
+                        Backed by more than 10+ years of industry experience, we have expanded from a regional provider
+                        into a nationwide presence. Our dedication to quality ensures that every journey—whether daily
+                        employee transport or executive travel—is managed with precision and professionalism.
                     </p>
                 </div>
             </div>
@@ -224,7 +108,7 @@
             <div class="max-w-7xl mx-auto">
                 <h2 class="text-primary text-3xl font-black text-center mb-12 uppercase tracking-tight">Why Choose Us?
                 </h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                <div class="grid grid-cols-2 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
                     <div class="flex items-start gap-4">
                         <span class="material-symbols-outlined text-brand-yellow font-bold">check_circle</span>
                         <div>
@@ -277,24 +161,24 @@
                             <div class="w-10 h-1 border-t-4 border-brand-yellow"></div>
                             <h2 class="text-primary text-2xl font-black uppercase tracking-tight">Our Vision</h2>
                         </div>
-                        <p class="text-slate-600 mb-6">We strive to be the benchmark for safety, reliability, and
-                            sustainability in employee transportation and fleet management solutions.</p>
+                        <p class="text-slate-600 mb-6">We strive to be the leading provider of Fleet
+                            Management and Car Rental services, providing
+                            cutting-edge transportation solutions that go beyond
+                            the expectations of our customers and stakeholders.</p>
                         <ul class="space-y-3">
                             <li class="flex items-center gap-3 text-sm text-slate-700">
                                 <span class="material-symbols-outlined text-brand-yellow text-[18px]">check</span>
-                                Premium, courteous, and comfortable services.
+                                2-way Messaging
                             </li>
                             <li class="flex items-center gap-3 text-sm text-slate-700">
                                 <span class="material-symbols-outlined text-brand-yellow text-[18px]">check</span>
-                                Zero-compromise approach to passenger security.
+                                Real-Time Tracking
                             </li>
                         </ul>
                     </div>
                     <div class="flex-1 relative">
                         <img alt="Vision - Modern Fleet Management"
-                            class="rounded w-full object-cover h-[300px] shadow-lg"
-                            src="https://images.pexels.com/photos/2102587/pexels-photo-2102587.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-                            onerror="this.src='https://images.unsplash.com/photo-1494976388531-d1058494cdd8?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'">
+                            class="rounded w-full object-cover h-[300px] shadow-lg" src="/assets/home-bg.jpg">
                         <div
                             class="absolute bottom-4 right-4 bg-brand-yellow text-primary px-3 py-1 rounded-lg text-xs font-bold shadow-lg">
                             Future Ready
@@ -309,16 +193,19 @@
                             <div class="w-10 h-1 border-t-4 border-brand-yellow"></div>
                             <h2 class="text-primary text-2xl font-black uppercase tracking-tight">Our Mission</h2>
                         </div>
-                        <p class="text-slate-600 mb-6">To provide fully integrated and comprehensive travel solutions
-                            for corporate partners through operational excellence.</p>
+                        <p class="text-slate-600 mb-6">Our mission is to become the leading provider of
+                            travel services in our local and regional markets,
+                            offering class, sustainable Fleet and Car Rental
+                            services that are the first choice for customers.</p>
                         <ul class="space-y-3">
                             <li class="flex items-center gap-3 text-sm text-slate-700">
                                 <span class="material-symbols-outlined text-brand-yellow text-[18px]">check</span>
-                                Ensure satisfaction through transparency and cost-effectiveness.
+                                Enterprise Connectivity for Corporate
+                                Customers
                             </li>
                             <li class="flex items-center gap-3 text-sm text-slate-700">
                                 <span class="material-symbols-outlined text-brand-yellow text-[18px]">check</span>
-                                Maintain sustainable growth while providing rewarding careers.
+                                Fuel Consumption Monitoring
                             </li>
                         </ul>
                     </div>

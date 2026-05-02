@@ -53,15 +53,25 @@
     </style>
 
     <style>
-        * { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-        body { background: #f5f7fb; margin: 0; padding: 0; }
-        .container { max-width: 1280px; }
-        
+        * {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1280px;
+        }
+
         /* Demo overlay styles (critical - must be in main CSS) */
         .demo-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.6);
+            background: rgba(0, 0, 0, 0.6);
             backdrop-filter: blur(3px);
             z-index: 9999;
             display: none;
@@ -70,12 +80,12 @@
             opacity: 0;
             transition: opacity 0.3s ease;
         }
-        
+
         .demo-overlay.show {
             display: flex !important;
             opacity: 1 !important;
         }
-        
+
         .demo-modal {
             background: white;
             max-width: 450px;
@@ -88,73 +98,73 @@
             max-height: 85vh;
             overflow-y: auto;
         }
-        
+
         /* Make the form more compact */
         .demo-modal .p-8 {
             padding: 1.5rem !important;
         }
-        
+
         .demo-modal h3 {
             font-size: 1.5rem !important;
             margin-bottom: 0.25rem !important;
         }
-        
+
         .demo-modal p.text-sm {
             margin-bottom: 1rem !important;
         }
-        
+
         .demo-modal .space-y-5 {
             gap: 0.75rem !important;
         }
-        
-        .demo-modal .space-y-5 > div {
+
+        .demo-modal .space-y-5>div {
             margin-bottom: 0.5rem !important;
         }
-        
+
         .demo-modal input,
         .demo-modal select {
             padding-top: 0.5rem !important;
             padding-bottom: 0.5rem !important;
         }
-        
+
         .demo-overlay.show .demo-modal {
             transform: scale(1);
         }
-        
+
         /* Header scroll effect */
         .header-scrolled {
             backdrop-filter: blur(10px);
             background-color: rgba(255, 255, 255, 0.95);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
         }
-        
+
         /* Rotate utility */
         .rotate-180 {
             transform: rotate(180deg);
         }
-        
+
         /* Optional: make the form scrollable if content is too tall */
         .demo-modal form {
             max-height: 60vh;
             overflow-y: auto;
             padding-right: 0.5rem;
         }
-        
+
         /* Style the scrollbar for better appearance */
         .demo-modal form::-webkit-scrollbar {
             width: 4px;
         }
-        
+
         .demo-modal form::-webkit-scrollbar-track {
             background: #f1f1f1;
             border-radius: 4px;
         }
-        
+
         .demo-modal form::-webkit-scrollbar-thumb {
             background: #cbd5e0;
             border-radius: 4px;
         }
-        
+
         .demo-modal form::-webkit-scrollbar-thumb:hover {
             background: #a0aec0;
         }
@@ -162,11 +172,11 @@
 </head>
 
 <body class="font-sans bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200">
-     <!-- Header placeholder -->
+    <!-- Header placeholder -->
     <div id="header"></div>
     <section class="relative h-[400px] flex items-center overflow-hidden">
         <img alt="Professional Driver" class="absolute inset-0 w-full h-full object-cover"
-            src="/assets/safety-banner.jpg"/>
+            src="/assets/safety-banner.jpg" />
         <!-- <div class="absolute inset-0 bg-primary/60 dark:bg-black/70"></div> -->
         <div class="absolute inset-0 opacity-20 pointer-events-none">
             <div class="grid grid-cols-6 h-full p-10 gap-10">
@@ -177,165 +187,190 @@
             </div>
         </div>
         <div class="relative max-w-7xl mx-auto px-6 w-full text-center md:text-left">
-            <h1 class="text-5xl md:text-5xl font-display font-extrabold text-white text-center tracking-tight">
+            <h1 class="text-3xl md:text-3xl font-display font-extrabold text-white text-center tracking-tight">
                 SAFETY <span class="text-secondary">STANDARDS</span>
             </h1>
-          
+
         </div>
     </section>
+
+    <!-- -------------- -->
     <main class="py-12 bg-slate-50 dark:bg-slate-950">
         <div class="max-w-7xl mx-auto px-6 space-y-12 section-zigzag">
+
+            <!-- 1 -->
             <div
                 class="flex flex-col md:flex-row items-stretch bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-800">
                 <div class="md:w-1/3 bg-secondary p-12 flex flex-col items-center justify-center text-center">
                     <div class="w-32 h-32 bg-white rounded-full flex items-center justify-center mb-6 shadow-md">
                         <span class="material-icons text-primary text-6xl">build_circle</span>
                     </div>
-                    <h3 class="text-2xl font-display font-bold text-primary uppercase leading-tight">Training for
-                        Maintenance of Vehicles</h3>
+                    <h3 class="text-2xl font-display font-bold text-primary uppercase leading-tight">
+                        Vehicle Maintenance Training
+                    </h3>
                 </div>
                 <div class="md:w-2/3 p-10 flex flex-col justify-center">
                     <ul class="space-y-4">
                         <li class="flex gap-4">
                             <span class="material-icons text-accent">check_circle</span>
-                            <p>Regular full-day vehicle health checks conducted by certified experts.</p>
+                            <p>Comprehensive vehicle inspections conducted regularly by certified professionals.</p>
                         </li>
                         <li class="flex gap-4">
                             <span class="material-icons text-accent">check_circle</span>
-                            <p>Drivers trained in basic troubleshooting and emergency breakdown handling.</p>
+                            <p>Drivers equipped with essential troubleshooting skills for on-road issues.</p>
                         </li>
                         <li class="flex gap-4">
                             <span class="material-icons text-accent">check_circle</span>
-                            <p>Continuous awareness programs on the latest mechanical upgrades.</p>
+                            <p>Ongoing training sessions to keep teams updated with latest vehicle technologies.</p>
                         </li>
                     </ul>
                 </div>
             </div>
+
+            <!-- 2 -->
             <div
                 class="flex flex-col md:flex-row items-stretch bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-800">
                 <div class="md:w-1/3 bg-secondary p-12 flex flex-col items-center justify-center text-center">
                     <div class="w-32 h-32 bg-white rounded-full flex items-center justify-center mb-6 shadow-md">
                         <span class="material-icons text-primary text-6xl">add_road</span>
                     </div>
-                    <h3 class="text-2xl font-display font-bold text-primary uppercase leading-tight">Road Safety
-                        Awareness</h3>
+                    <h3 class="text-2xl font-display font-bold text-primary uppercase leading-tight">
+                        Road Safety Programs
+                    </h3>
                 </div>
                 <div class="md:w-2/3 p-10 flex flex-col justify-center">
                     <ul class="space-y-4">
                         <li class="flex gap-4">
                             <span class="material-icons text-accent">check_circle</span>
-                            <p>Strict "Zero Rash Driving" policy enforced through telematics monitoring.</p>
+                            <p>Strict driving standards enforced through real-time monitoring systems.</p>
                         </li>
                         <li class="flex gap-4">
                             <span class="material-icons text-accent">check_circle</span>
-                            <p>Regular workshops on defensive driving techniques and traffic regulations.</p>
+                            <p>Workshops focused on defensive driving and adherence to traffic laws.</p>
                         </li>
                         <li class="flex gap-4">
                             <span class="material-icons text-accent">check_circle</span>
-                            <p>Quarterly safety refreshers to keep protocols top-of-mind for every driver.</p>
+                            <p>Periodic refresher sessions to reinforce safety awareness.</p>
                         </li>
                     </ul>
                 </div>
             </div>
+
+            <!-- 3 -->
             <div
                 class="flex flex-col md:flex-row items-stretch bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-800">
                 <div class="md:w-1/3 bg-secondary p-12 flex flex-col items-center justify-center text-center">
                     <div class="w-32 h-32 bg-white rounded-full flex items-center justify-center mb-6 shadow-md">
                         <span class="material-icons text-primary text-6xl">verified_user</span>
                     </div>
-                    <h3 class="text-2xl font-display font-bold text-primary uppercase leading-tight">Ensuring Safety
-                        &amp; Security</h3>
+                    <h3 class="text-2xl font-display font-bold text-primary uppercase leading-tight">
+                        Safety & Security Measures
+                    </h3>
                 </div>
                 <div class="md:w-2/3 p-10 flex flex-col justify-center">
                     <ul class="space-y-3">
                         <li class="flex gap-3"><span class="material-icons text-accent text-sm">circle</span>
-                            <p>24/7 GPS Tracking &amp; Real-time Route Monitoring.</p>
+                            <p>Real-time GPS tracking with continuous route monitoring.</p>
                         </li>
                         <li class="flex gap-3"><span class="material-icons text-accent text-sm">circle</span>
-                            <p>Specialized safety measures for female commuters during late shifts.</p>
+                            <p>Enhanced safety provisions for late-hour commuters.</p>
                         </li>
                         <li class="flex gap-3"><span class="material-icons text-accent text-sm">circle</span>
-                            <p>Panic buttons installed in all cabs with direct control room link.</p>
+                            <p>Emergency alert systems connected directly to control centers.</p>
                         </li>
                         <li class="flex gap-3"><span class="material-icons text-accent text-sm">circle</span>
-                            <p>Hands-free mobile communication mandatory for all vehicles.</p>
+                            <p>Mandatory hands-free communication protocols for drivers.</p>
                         </li>
                     </ul>
                 </div>
             </div>
+
+            <!-- 4 -->
             <div
                 class="flex flex-col md:flex-row items-stretch bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-800">
                 <div class="md:w-1/3 bg-secondary p-12 flex flex-col items-center justify-center text-center">
                     <div class="w-32 h-32 bg-white rounded-full flex items-center justify-center mb-6 shadow-md">
                         <span class="material-icons text-primary text-6xl">school</span>
                     </div>
-                    <h3 class="text-2xl font-display font-bold text-primary uppercase leading-tight">Driver's Training
-                        Academy</h3>
+                    <h3 class="text-2xl font-display font-bold text-primary uppercase leading-tight">
+                        Driver Training Programs
+                    </h3>
                 </div>
                 <div class="md:w-2/3 p-10 flex flex-col justify-center">
-                    <p class="mb-4 text-slate-500 font-medium">Our in-house Training Department operates two core
-                        programs:</p>
+                    <p class="mb-4 text-slate-500 font-medium">Our internal training structure includes:</p>
                     <div class="grid md:grid-cols-2 gap-6">
                         <div class="bg-slate-50 dark:bg-slate-800 p-4 rounded-lg">
-                            <h4 class="font-bold text-primary dark:text-accent mb-2">Induction Program</h4>
-                            <p class="text-sm">Ethics, job procedures, safety measures, and legal compliances for new
-                                recruits.</p>
+                            <h4 class="font-bold text-primary dark:text-accent mb-2">Onboarding Program</h4>
+                            <p class="text-sm">Covers ethics, operational procedures, safety standards, and compliance.
+                            </p>
                         </div>
                         <div class="bg-slate-50 dark:bg-slate-800 p-4 rounded-lg">
-                            <h4 class="font-bold text-primary dark:text-accent mb-2">Routine Training</h4>
-                            <p class="text-sm">Fortnightly updates and feedback sessions for all existing staff and
-                                drivers.</p>
+                            <h4 class="font-bold text-primary dark:text-accent mb-2">Ongoing Training</h4>
+                            <p class="text-sm">Regular updates, feedback sessions, and performance improvement programs.
+                            </p>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <!-- 5 -->
             <div
                 class="flex flex-col md:flex-row items-stretch bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-800">
                 <div class="md:w-1/3 bg-secondary p-12 flex flex-col items-center justify-center text-center">
                     <div class="w-32 h-32 bg-white rounded-full flex items-center justify-center mb-6 shadow-md">
                         <span class="material-icons text-primary text-6xl">support_agent</span>
                     </div>
-                    <h3 class="text-2xl font-display font-bold text-primary uppercase leading-tight">Quick Response Team
-                        (QRT)</h3>
+                    <h3 class="text-2xl font-display font-bold text-primary uppercase leading-tight">
+                        Emergency Response Team
+                    </h3>
                 </div>
                 <div class="md:w-2/3 p-10 flex flex-col justify-center">
+
                     <div class="flex gap-4 items-start">
                         <span class="bg-primary/10 text-primary p-3 rounded-full">
                             <span class="material-icons">alarm</span>
                         </span>
                         <div>
-                            <p class="font-bold">24/7 Dedicated Control Room</p>
-                            <p class="text-slate-600 dark:text-slate-400 mt-1">Our team is always on standby to provide
-                                backup cabs and instant technical assistance during any emergency.</p>
+                            <p class="font-bold">24/7 Control Support</p>
+                            <p class="text-slate-600 dark:text-slate-400 mt-1">
+                                Dedicated team available round-the-clock for assistance and backup arrangements.
+                            </p>
                         </div>
                     </div>
+
                     <hr class="my-6 border-slate-200 dark:border-slate-700" />
+
                     <div class="flex gap-4 items-start">
                         <span class="bg-primary/10 text-primary p-3 rounded-full">
                             <span class="material-icons">minor_crash</span>
                         </span>
                         <div>
-                            <p class="font-bold">Rapid Mobilization</p>
-                            <p class="text-slate-600 dark:text-slate-400 mt-1">Strategic positioning of mobile backup
-                                cabs ensures we reach any breakdown location within minutes.</p>
+                            <p class="font-bold">Quick Deployment</p>
+                            <p class="text-slate-600 dark:text-slate-400 mt-1">
+                                Strategically positioned support vehicles ensure rapid response during breakdowns.
+                            </p>
                         </div>
                     </div>
+
                 </div>
             </div>
+
+            <!-- 6 -->
             <div
                 class="flex flex-col md:flex-row items-stretch bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-800">
                 <div class="md:w-1/3 bg-secondary p-12 flex flex-col items-center justify-center text-center">
                     <div class="w-32 h-32 bg-white rounded-full flex items-center justify-center mb-6 shadow-md">
                         <span class="material-icons text-primary text-6xl">person_search</span>
                     </div>
-                    <h3 class="text-2xl font-display font-bold text-primary uppercase leading-tight">Rigorous
-                        Recruitment</h3>
+                    <h3 class="text-2xl font-display font-bold text-primary uppercase leading-tight">
+                        Structured Recruitment Process
+                    </h3>
                 </div>
                 <div class="md:w-2/3 p-10 flex flex-col justify-center">
                     <div class="grid md:grid-cols-2 gap-4">
                         <div class="flex items-center gap-3">
                             <span class="material-icons text-green-500">task_alt</span>
-                            <span class="text-sm font-medium">Police Verification Mandatory</span>
+                            <span class="text-sm font-medium">Mandatory Police Verification</span>
                         </div>
                         <div class="flex items-center gap-3">
                             <span class="material-icons text-green-500">task_alt</span>
@@ -347,36 +382,40 @@
                         </div>
                         <div class="flex items-center gap-3">
                             <span class="material-icons text-green-500">task_alt</span>
-                            <span class="text-sm font-medium">Practical Driving Trial</span>
+                            <span class="text-sm font-medium">Driving Assessment</span>
                         </div>
                     </div>
                     <p class="mt-6 text-sm text-slate-500 italic border-l-4 border-accent pl-4">
-                        Every driver undergoes a 15-day observation period before being deployed to client service.
+                        Each driver completes an observation period before being assigned to client operations.
                     </p>
                 </div>
             </div>
+
+            <!-- 7 -->
             <div
                 class="flex flex-col md:flex-row items-stretch bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-800">
                 <div class="md:w-1/3 bg-secondary p-12 flex flex-col items-center justify-center text-center">
                     <div class="w-32 h-32 bg-white rounded-full flex items-center justify-center mb-6 shadow-md">
                         <span class="material-icons text-primary text-6xl">emergency</span>
                     </div>
-                    <h3 class="text-2xl font-display font-bold text-primary uppercase leading-tight">Crisis Management
+                    <h3 class="text-2xl font-display font-bold text-primary uppercase leading-tight">
+                        Contingency Planning
                     </h3>
                 </div>
                 <div class="md:w-2/3 p-10 flex flex-col justify-center">
-                    <p class="font-bold text-primary dark:text-accent mb-4">Business Continuity Plan</p>
+                    <p class="font-bold text-primary dark:text-accent mb-4">Operational Continuity Strategy</p>
                     <ul class="space-y-3 text-sm">
-                        <li>• Deployment of up to 100 vehicles within 15 days for scale-up requests.</li>
-                        <li>• Real-time traffic diversion strategy via Central Control Room.</li>
-                        <li>• Sufficient backup fleet maintained for immediate contingency response.</li>
-                        <li>• All staff trained in alternative route mapping for major urban zones.</li>
+                        <li>• Scalable fleet deployment for urgent expansion needs.</li>
+                        <li>• Real-time route adjustments managed through central control systems.</li>
+                        <li>• Backup vehicles available for immediate response.</li>
+                        <li>• Staff trained for alternate routing in urban environments.</li>
                     </ul>
                 </div>
             </div>
+
         </div>
     </main>
-     <!-- Footer placeholder -->
+    <!-- Footer placeholder -->
     <div id="footer"></div>
 
     <!-- Include our component loader -->

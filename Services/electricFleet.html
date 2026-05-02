@@ -65,123 +65,7 @@
         }
     </style>
 
-    <style>
-        * {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-        }
-
-        body {
-            background: #f5f7fb;
-            margin: 0;
-            padding: 0;
-        }
-
-        .container {
-            max-width: 1280px;
-        }
-
-        /* Demo overlay styles (critical - must be in main CSS) */
-        .demo-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(3px);
-            z-index: 9999;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .demo-overlay.show {
-            display: flex !important;
-            opacity: 1 !important;
-        }
-
-        .demo-modal {
-            background: white;
-            max-width: 450px;
-            width: 90%;
-            border-radius: 2rem;
-            box-shadow: 0 25px 50px -12px black;
-            transform: scale(0.95);
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            /* Reduced height - make it more compact */
-            max-height: 85vh;
-            overflow-y: auto;
-        }
-
-        /* Make the form more compact */
-        .demo-modal .p-8 {
-            padding: 1.5rem !important;
-        }
-
-        .demo-modal h3 {
-            font-size: 1.5rem !important;
-            margin-bottom: 0.25rem !important;
-        }
-
-        .demo-modal p.text-sm {
-            margin-bottom: 1rem !important;
-        }
-
-        .demo-modal .space-y-5 {
-            gap: 0.75rem !important;
-        }
-
-        .demo-modal .space-y-5>div {
-            margin-bottom: 0.5rem !important;
-        }
-
-        .demo-modal input,
-        .demo-modal select {
-            padding-top: 0.5rem !important;
-            padding-bottom: 0.5rem !important;
-        }
-
-        .demo-overlay.show .demo-modal {
-            transform: scale(1);
-        }
-
-        /* Header scroll effect */
-        .header-scrolled {
-            backdrop-filter: blur(10px);
-            background-color: rgba(255, 255, 255, 0.95);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        /* Rotate utility */
-        .rotate-180 {
-            transform: rotate(180deg);
-        }
-
-        /* Optional: make the form scrollable if content is too tall */
-        .demo-modal form {
-            max-height: 60vh;
-            overflow-y: auto;
-            padding-right: 0.5rem;
-        }
-
-        /* Style the scrollbar for better appearance */
-        .demo-modal form::-webkit-scrollbar {
-            width: 4px;
-        }
-
-        .demo-modal form::-webkit-scrollbar-track {
-            background: #f1f1f1;
-            border-radius: 4px;
-        }
-
-        .demo-modal form::-webkit-scrollbar-thumb {
-            background: #cbd5e0;
-            border-radius: 4px;
-        }
-
-        .demo-modal form::-webkit-scrollbar-thumb:hover {
-            background: #a0aec0;
-        }
-    </style>
+   
 </head>
 
 <body class="font-sans antialiased text-gray-800">
@@ -198,72 +82,72 @@
             <div class="absolute inset-0 z-0">
                 <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80"
                     alt="Electric Car Fleet" class="w-full h-full object-cover">
-                <!-- Dark Gradient Overlay -->
-                <div class="absolute inset-0 bg-gradient-to-r from-primary-900/95 via-primary-800/90 to-transparent">
-                </div>
+                
             </div>
 
-            <!-- Content (stays above the overlay) -->
-            <div class="relative z-10 max-w-4xl">
+            <!-- Content -->
+            <div class="relative z-10 max-w-3xl">
+
                 <!-- EV Badge -->
                 <div
                     class="inline-flex items-center gap-2 bg-amber-400/20 backdrop-blur-sm text-amber-300 px-4 py-2 rounded-full mb-6 border border-amber-400/30">
-                    <i class="fas fa-charging-station text-amber-400"></i>
-                    <span class="text-sm font-semibold">Zero Emission • Sustainable • Future Ready</span>
+                    <i class="fas fa-charging-station text-amber-600"></i>
+                    <span class="text-sm font-semibold text-amber-200">Zero Emission • Eco-Friendly • Future Driven</span>
                 </div>
 
-                <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight mb-6">
-                    <span class="block text-white drop-shadow-lg">TRANSFORMING EMPLOYEE COMMUTES</span>
-                    <span class="block text-amber-400 drop-shadow-lg">WITH OUR ELECTRIC FLEET FOR CORPORATES</span>
+                <h1 class="text-3xl md:text-3xl lg:text-3xl font-extrabold leading-tight mb-6">
+                    <span class="block text-white drop-shadow-lg">REVOLUTIONIZING EMPLOYEE TRANSPORT</span>
+                    <span class="block text-amber-400 drop-shadow-lg">WITH OUR ELECTRIC MOBILITY SOLUTIONS</span>
                 </h1>
 
                 <p
                     class="text-lg md:text-xl text-gray-100 mb-8 max-w-3xl drop-shadow-md backdrop-blur-sm bg-black/10 p-4 rounded-xl">
-                    In today's fast-evolving world, sustainability drives corporate decisions. Matoshree Fleet Travels leads
-                    sustainable mobility in India with its Electric Fleets, promoting eco-friendly employee transport.
-                    We envision businesses seamlessly integrating environmental responsibility into daily operations.
+                    In a rapidly evolving world, sustainability has become central to business decisions. Matoshree
+                    Fleet Travels is driving the shift toward greener mobility with its electric fleet, enabling
+                    organizations to adopt environmentally responsible employee transportation with ease.
                 </p>
 
-                <!-- Stats Badges -->
+                <!-- Stats -->
                 <div class="flex flex-wrap gap-6 mb-8">
                     <div class="flex items-center gap-2">
                         <i class="fas fa-car text-amber-400"></i>
-                        <span class="text-sm">200+ EVs</span>
+                        <span class="text-sm">500+ Electric Vehicles</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <i class="fas fa-city text-amber-400"></i>
-                        <span class="text-sm">10+ Cities</span>
+                        <span class="text-sm">Pan India Coverage</span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <i class="fas fa-tree text-amber-400"></i>
-                        <span class="text-sm">5000+ Tons CO₂ Saved</span>
+                        <i class="fas fa-leaf text-amber-400"></i>
+                        <span class="text-sm">5000+ daily commuters</span>
                     </div>
                 </div>
 
+                <!-- CTA -->
                 <div class="flex flex-wrap gap-4">
-                    <a href="#contact"
-                        class="inline-flex items-center gap-2 bg-amber-400 text-primary-900 font-bold px-8 py-4 rounded-full hover:bg-amber-300 transition-all shadow-lg transform hover:scale-105">
-                        <i class="fas fa-bolt"></i> Explore EV Fleet
+                    <a href="/contact.html"
+                        class="inline-flex items-center gap-2 bg-amber-400 text-white font-bold px-8 py-2 rounded-full hover:bg-amber-300 transition-all shadow-lg transform hover:scale-105">
+                        <i class="fas fa-bolt"></i> Discover EV Fleet
                     </a>
-                    <a href="tel:+919999644907"
-                        class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md border-2 border-white/40 text-white px-8 py-4 rounded-full font-semibold hover:bg-white/30 transition-all transform hover:scale-105">
-                        <i class="fas fa-phone-alt"></i> +91-9999-644-907
+                    <a href="tel:+919527808383"
+                        class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md border-2 border-white/40 text-white px-8 py-2 rounded-full font-semibold hover:bg-white/30 transition-all transform hover:scale-105">
+                        <i class="fas fa-phone-alt"></i> +91-9527808383
                     </a>
                 </div>
 
                 <!-- Trust Indicators -->
                 <div class="mt-8 flex items-center gap-4 text-sm text-gray-200">
-                    <div class="flex items-center gap-1">
+                    <!-- <div class="flex items-center gap-1">
                         <i class="fas fa-shield-alt text-amber-400"></i>
                         <span>ISO Certified</span>
-                    </div>
+                    </div> -->
                     <div class="flex items-center gap-1">
                         <i class="fas fa-certificate text-amber-400"></i>
-                        <span>Govt. Approved</span>
+                        <span>Government Approved</span>
                     </div>
                     <div class="flex items-center gap-1">
                         <i class="fas fa-users text-amber-400"></i>
-                        <span>10k+ Corporate Clients</span>
+                        <span>15k+ Business Clients</span>
                     </div>
                 </div>
             </div>
@@ -275,200 +159,305 @@
 
         <!-- ===== LEADING THE WAY SECTION ===== -->
         <section class="mb-8">
-            
-            <h3 class="text-3xl md:text-4xl font-bold text-primary-900 mb-2 text-center">IN SUSTAINABLE CORPORATE EV MOBILITY</h3>
+
+            <h3 class="text-3xl md:text-3xl font-bold text-primary-900 mb-2 text-center">
+                POWERING NEXT-GEN CORPORATE ELECTRIC MOBILITY
+            </h3>
+
             <div class="grid md:grid-cols-2 gap-8 items-center">
+
                 <div class="space-y-4 text-gray-700">
-                    <p class="text-lg">With over 10+ years of experience in the transportation industry, Matoshree Fleet Travels
-                        is a key player in India's green revolution. As an early adopter of the Government of India's
-                        electric fleet initiative, we have been at the forefront of sustainable transportation.</p>
-                    <p>We drive sustainability with a growing fleet of electric vehicles for employee transportation and
-                        corporate rentals. As companies embrace greener practices, we are building a nationwide EV
-                        ecosystem that meets corporate transportation needs while promoting a cleaner, healthier
-                        environment.</p>
-                    <p>By integrating electric fleets for corporate needs, we reduce carbon footprints, cut air
-                        pollution, and contribute to a greener future. Our commitment to innovation ensures efficient,
-                        future-ready EV solutions in India.</p>
-                    <p class="font-semibold text-primary-900 text-xl pt-2">Join us in driving toward an electrified
-                        tomorrow!</p>
+
+                    <p class="">
+                        Backed by a decade of hands-on industry experience, Matoshree Fleet Travels is actively shaping
+                        the transition towards clean transportation in India. Our early involvement in national EV
+                        initiatives has positioned us among forward-thinking mobility providers.
+                    </p>
+
+                    <p>
+                        We offer a continuously expanding range of electric vehicles tailored for employee commute
+                        programs and corporate travel. As organizations move toward environmentally responsible
+                        practices, we deliver scalable solutions that align with both operational efficiency and
+                        sustainability goals.
+                    </p>
+
+                    <p>
+                        Our approach helps organizations lower emissions, improve air quality, and adopt smarter
+                        mobility strategies. Through advanced systems and consistent service quality, we ensure
+                        dependable EV-based transportation across the country.
+                    </p>
+
+
+
                 </div>
+
                 <div class="bg-blue-50 p-6 rounded-2xl">
-                    <img src="../assets/Electric.png" alt="Electric Fleet India"
+                    <img src="/assets/electric-fleet-home.jpeg" alt="Electric Fleet India"
                         class="rounded-xl shadow-lg w-full h-auto">
                 </div>
+
             </div>
+
         </section>
 
         <!-- ===== REVOLUTIONIZING SECTION ===== -->
         <section class="mb-6 bg-gray-50 p-8 md:p-12 rounded-3xl" style="background-color: #cbd5e0;">
-            <h2 class="text-3xl md:text-3xl font-bold text-primary-900 mb-4 text-center">Revolutionizing Corporate Transportation
-                with Electric Fleets</h2>
-            <p class="text-lg text-gray-700 max-w-7xl text-center">Matoshree Fleet Travels' electric vehicle initiative is transforming how
-                companies approach employee and corporate transportation. Our EV fleet addresses critical environmental
-                concerns, reduces reliance on traditional fuel sources, and embraces advanced technology for a cleaner,
-                greener future. With every journey, we are accelerating the transition towards an eco-friendly
-                transportation ecosystem—one that prioritizes environmental sustainability without compromising on
-                quality or efficiency.</p>
+
+            <h2 class="text-3xl md:text-3xl font-bold text-primary-900 mb-4 text-center">
+                Advancing Corporate Mobility with Electric Vehicles
+            </h2>
+
+            <p class="text-lg text-gray-700 max-w-7xl text-center">
+                Matoshree Fleet Solutions is reshaping corporate transportation through its electric mobility
+                initiatives.
+                By introducing EV-based solutions, we help organizations move away from conventional fuel dependency
+                while addressing key environmental challenges. Our approach combines modern technology with responsible
+                mobility practices to deliver efficient, future-ready transportation. Every journey contributes to
+                building a cleaner and more sustainable ecosystem—without compromising on performance, comfort, or
+                reliability.
+            </p>
+
         </section>
 
         <!-- ===== WHY CHOOSE US - BENEFITS GRID ===== -->
         <section class="mb-6 py-8" style="background-color: #EEF0EE;">
-            <h2 class="text-3xl md:text-3xl font-bold text-primary-900 mb-8 text-center">Why Choose Matoshree Fleet Travels'
-                Electric Fleets for Employee Transportation?</h2>
-            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-10">When you choose Matoshree Fleet Travels' electric fleet,
-                you're partnering with a company committed to driving sustainable and innovative corporate mobility.
-                Here's why businesses trust us:</p>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
-                <!-- Benefit Card 1 -->
+            <h2 class="text-3xl md:text-3xl font-bold text-primary-900 mb-8 text-center">
+                Why Opt for Matoshree Fleet Solutions’ Electric Mobility Services?
+            </h2>
+
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-10">
+                Choosing our electric fleet means aligning with a forward-thinking mobility partner focused on
+                sustainability, efficiency, and innovation. Here’s what makes our solutions stand out:
+            </p>
+
+            <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
+
+                <!-- Card 1 -->
                 <div
                     class="benefit-card bg-white p-6 rounded-xl shadow border border-gray-100 flex flex-col items-center text-center">
                     <div class="benefit-icon text-4xl mb-3"><i class="fas fa-leaf"></i></div>
-                    <h3 class="font-bold text-xl text-primary-900 mb-2">Reduced Carbon Footprint</h3>
-                    <p class="text-gray-600">Significantly lower emissions with our zero-emission electric fleet.</p>
+                    <h3 class="font-bold text-xl text-primary-900 mb-2">Lower Environmental Impact</h3>
+                    <p class="text-gray-600">
+                        Our electric fleet helps minimize emissions, supporting cleaner and greener urban environments.
+                    </p>
                 </div>
-                <!-- Benefit Card 2 -->
+
+                <!-- Card 2 -->
                 <div
                     class="benefit-card bg-white p-6 rounded-xl shadow border border-gray-100 flex flex-col items-center text-center">
                     <div class="benefit-icon text-4xl mb-3"><i class="fas fa-coins"></i></div>
-                    <h3 class="font-bold text-xl text-primary-900 mb-2">Cost-Effective Solutions</h3>
-                    <p class="text-gray-600">Reduce fuel and maintenance costs with efficient EV operations.</p>
+                    <h3 class="font-bold text-xl text-primary-900 mb-2">Optimized Operational Costs</h3>
+                    <p class="text-gray-600">
+                        Efficient EV usage leads to reduced fuel dependency and lower maintenance expenses.
+                    </p>
                 </div>
-                <!-- Benefit Card 3 -->
+
+                <!-- Card 3 -->
                 <div
                     class="benefit-card bg-white p-6 rounded-xl shadow border border-gray-100 flex flex-col items-center text-center">
                     <div class="benefit-icon text-4xl mb-3"><i class="fas fa-heartbeat"></i></div>
-                    <h3 class="font-bold text-xl text-primary-900 mb-2">Improved Employee Health & Air Quality</h3>
-                    <p class="text-gray-600">Zero tailpipe emissions contribute to cleaner air in your city.</p>
+                    <h3 class="font-bold text-xl text-primary-900 mb-2">Cleaner Air & Healthier Commutes</h3>
+                    <p class="text-gray-600">
+                        Zero-emission vehicles contribute to improved air quality and a healthier environment for
+                        employees.
+                    </p>
                 </div>
-                <!-- Benefit Card 4 -->
+
+                <!-- Card 4 -->
                 <div
                     class="benefit-card bg-white p-6 rounded-xl shadow border border-gray-100 flex flex-col items-center text-center">
                     <div class="benefit-icon text-4xl mb-3"><i class="fas fa-microchip"></i></div>
-                    <h3 class="font-bold text-xl text-primary-900 mb-2">Technologically Driven Operations</h3>
-                    <p class="text-gray-600">Advanced telematics and fleet management for optimal efficiency.</p>
+                    <h3 class="font-bold text-xl text-primary-900 mb-2">Smart Fleet Management</h3>
+                    <p class="text-gray-600">
+                        Technology-driven systems enable better monitoring, route planning, and overall efficiency.
+                    </p>
                 </div>
-                <!-- Benefit Card 5 -->
+
+                <!-- Card 5 -->
                 <div
                     class="benefit-card bg-white p-6 rounded-xl shadow border border-gray-100 flex flex-col items-center text-center">
                     <div class="benefit-icon text-4xl mb-3"><i class="fas fa-charging-station"></i></div>
-                    <h3 class="font-bold text-xl text-primary-900 mb-2">Efficient Charging Infrastructure</h3>
-                    <p class="text-gray-600">Robust charging network ensuring maximum vehicle uptime.</p>
+                    <h3 class="font-bold text-xl text-primary-900 mb-2">Reliable Charging Network</h3>
+                    <p class="text-gray-600">
+                        Strong charging support ensures smooth operations and minimal downtime for vehicles.
+                    </p>
                 </div>
-                <!-- Benefit Card 6 -->
+
+                <!-- Card 6 -->
                 <div
                     class="benefit-card bg-white p-6 rounded-xl shadow border border-gray-100 flex flex-col items-center text-center">
                     <div class="benefit-icon text-4xl mb-3"><i class="fas fa-shield-alt"></i></div>
-                    <h3 class="font-bold text-xl text-primary-900 mb-2">Secure and Safe Rides</h3>
-                    <p class="text-gray-600">Trained drivers, GPS tracking, and 24/7 support for complete safety.</p>
+                    <h3 class="font-bold text-xl text-primary-900 mb-2">Safe & Secure Travel</h3>
+                    <p class="text-gray-600">
+                        Professional drivers, real-time tracking, and round-the-clock support ensure complete safety.
+                    </p>
                 </div>
+
             </div>
+
         </section>
 
         <!-- ===== THE FUTURE IS HERE SECTION ===== -->
         <section class="mb-6 bg-amber-50 p-8 md:p-12 rounded-3xl">
+
             <div class="grid md:grid-cols-2 gap-10 items-center">
+
+                <!-- Content -->
                 <div>
-                    <h2 class="text-3xl md:text-3xl font-bold text-primary-900 mb-4">The Future of Sustainable
-                        Transportation is Here</h2>
-                    <p class="text-lg text-gray-700 mb-4">At Matoshree Fleet Travels, we're at the forefront of the electric mobility
-                        revolution with our eco-friendly, cost-efficient, and safe electric vehicle fleet. We help
-                        businesses reduce their carbon footprint, improve operational efficiency, and enhance employee
-                        well-being.</p>
-                    <p class="text-lg text-gray-700 mb-4">By choosing Matoshree Fleet Travels, you're making a positive environmental
-                        impact while driving your company toward a more sustainable and cost-effective future.</p>
-                    <p class="text-xl font-bold text-primary-900">Together, we can create a smarter, greener tomorrow
-                        where sustainable transportation is the standard.</p>
+                    <h2 class="text-3xl md:text-3xl font-bold text-primary-900 mb-4">
+                        Shaping the Future of Sustainable Mobility
+                    </h2>
+
+                    <p class="text-lg text-gray-700 mb-4">
+                        Matoshree Fleet Solutions is driving innovation in electric mobility through its environmentally
+                        responsible, efficient, and dependable EV fleet. Our solutions enable organizations to adopt
+                        cleaner transportation while improving operational performance and employee experience.
+                    </p>
+
+                    <p class="text-lg text-gray-700 mb-4">
+                        By partnering with us, businesses can move towards reduced environmental impact while achieving
+                        greater cost efficiency and smarter mobility management.
+                    </p>
+
+                    <p class="text-xl font-bold text-primary-900">
+                        Let’s build a future where intelligent and eco-conscious transportation becomes the new
+                        standard.
+                    </p>
                 </div>
+
+                <!-- Image -->
                 <div class="flex justify-center">
-                   <img src="/assets/electric-fleet-home.jpeg" alt="">
+                    <img src="/assets/about-us-banner.jpg" alt="Electric Fleet" class="rounded-xl shadow-lg">
                 </div>
+
             </div>
+
         </section>
 
         <!-- ===== PAN INDIA ELECTRIC CABS WITH FLIP CARDS ===== -->
         <section class="mb-12 py-8 rounded-lg" style="background-color: #32557D;">
-            <h2 class="text-3xl md:text-3xl font-bold text-white mb-4 text-center ">Pan India Electric Cab Services</h2>
-            <p class="text-gray-200 mb-10 text-lg text-center">Matoshree Fleet Travels is proud to offer emission free comfortable electric
-                cab services in India's key cities for everyday work commutes. Whether you're in Delhi, Gurugram, Noida,
-                Mumbai, Pune, Bengaluru, Hyderabad, Chennai, Indore or Kolkata, our EV services guarantee
-                sustainability, safety, and reliability for all corporate and business-related travels.</p>
+
+            <h2 class="text-3xl md:text-3xl font-bold text-white mb-4 text-center">
+                Nationwide Electric Cab Services
+            </h2>
+
+            <p class="text-gray-200 mb-10 text-lg text-center">
+                Matoshree Fleet Solutions delivers eco-friendly and comfortable electric cab services across India for
+                daily corporate commuting. Designed for efficiency and reliability, our EV-based transportation ensures
+                safe, sustainable, and seamless travel for all business and professional needs.
+            </p>
 
         </section>
 
         <!-- ===== FAQ SECTION ===== -->
         <section class="mb-8" id="faq">
-            <h2 class="text-3xl md:text-3xl font-bold text-primary-900 mb-8">Electric Fleet Services FAQs</h2>
+
+            <h2 class="text-3xl md:text-3xl font-bold text-primary-900 mb-8">
+                Electric Fleet Services FAQs
+            </h2>
+
             <div class="space-y-4">
-                <details class="group bg-white border border-gray-200 rounded-xl p-6" style="background-color: #EEF0EE;">
+
+                <!-- FAQ 1 -->
+                <details class="group bg-white border border-gray-200 rounded-xl p-6"
+                    style="background-color: #EEF0EE;">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
-                        <span class="font-semibold text-lg text-primary-900">What types of electric vehicles are in your
-                            fleet?</span>
+                        <span class="font-semibold text-lg text-primary-900">
+                            What kinds of electric vehicles are available in your fleet?
+                        </span>
                         <i class="fas fa-chevron-down group-open:rotate-180 transition-transform text-amber-400"></i>
                     </summary>
-                    <p class="mt-4 text-gray-700">Our fleet features premium electric vehicles from leading brands like
-                        Tata, Mahindra, Hyundai and more. We offer a diverse selection of sedans and SUVs tailored to
-                        meet the unique requirements of corporate transportation, ensuring eco-friendly, comfortable,
-                        and reliable travel solutions.</p>
+                    <p class="mt-4 text-gray-700">
+                        Our fleet includes a range of modern electric sedans and SUVs designed for corporate use. These
+                        vehicles are selected to deliver efficient, comfortable, and environmentally responsible
+                        transportation.
+                    </p>
                 </details>
-                <details class="group bg-white border border-gray-200 rounded-xl p-6" style="background-color: #EEF0EE;">
+
+                <!-- FAQ 2 -->
+                <details class="group bg-white border border-gray-200 rounded-xl p-6"
+                    style="background-color: #EEF0EE;">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
-                        <span class="font-semibold text-lg text-primary-900">What are the benefits of switching to an
-                            electric fleet?</span>
+                        <span class="font-semibold text-lg text-primary-900">
+                            What advantages does an electric fleet offer to businesses?
+                        </span>
                         <i class="fas fa-chevron-down group-open:rotate-180 transition-transform text-amber-400"></i>
                     </summary>
-                    <p class="mt-4 text-gray-700">Electric mobility reduces carbon emissions, lowers fuel costs,
-                        provides quiet and comfortable rides, and aligns with corporate sustainability goals. It
-                        promotes environmental responsibility and supports green initiatives, making electric fleets an
-                        ideal choice for businesses in India.</p>
+                    <p class="mt-4 text-gray-700">
+                        Electric mobility helps reduce emissions, lower fuel dependency, and provide quieter rides. It
+                        also supports corporate sustainability goals while improving overall travel efficiency.
+                    </p>
                 </details>
-                <details class="group bg-white border border-gray-200 rounded-xl p-6" style="background-color: #EEF0EE;">
+
+                <!-- FAQ 3 -->
+                <details class="group bg-white border border-gray-200 rounded-xl p-6"
+                    style="background-color: #EEF0EE;">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
-                        <span class="font-semibold text-lg text-primary-900">In which cities do you operate electric
-                            cabs?</span>
+                        <span class="font-semibold text-lg text-primary-900">
+                            Do you offer electric cab services across India?
+                        </span>
                         <i class="fas fa-chevron-down group-open:rotate-180 transition-transform text-amber-400"></i>
                     </summary>
-                    <p class="mt-4 text-gray-700">Yes, we operate our electric cabs in some of the major cities across India.</p>
+                    <p class="mt-4 text-gray-700">
+                        Yes, our electric cab services are available across multiple locations nationwide, ensuring
+                        consistent support for corporate mobility wherever required.
+                    </p>
                 </details>
-                <details class="group bg-white border border-gray-200 rounded-xl p-6" style="background-color: #EEF0EE;">
+
+                <!-- FAQ 4 -->
+                <details class="group bg-white border border-gray-200 rounded-xl p-6"
+                    style="background-color: #EEF0EE;">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
-                        <span class="font-semibold text-lg text-primary-900">How can I book an electric cab for my
-                            company?</span>
+                        <span class="font-semibold text-lg text-primary-900">
+                            What is the process to book an electric cab service?
+                        </span>
                         <i class="fas fa-chevron-down group-open:rotate-180 transition-transform text-amber-400"></i>
                     </summary>
-                    <p class="mt-4 text-gray-700">You can easily fill out the contact form on our website or contacting
-                        us directly at +91-9999-644-907 or info@seahawktravels.in Our team will be happy to assist you
-                        for electric cab services across India.</p>
+                    <p class="mt-4 text-gray-700">
+                        You can submit your request through our website contact form or reach out to our team directly
+                        via phone or email. Our support team will guide you through the booking process.
+                    </p>
                 </details>
-                <details class="group bg-white border border-gray-200 rounded-xl p-6" style="background-color: #EEF0EE;">
+
+                <!-- FAQ 5 -->
+                <details class="group bg-white border border-gray-200 rounded-xl p-6"
+                    style="background-color: #EEF0EE;">
                     <summary class="flex justify-between items-center cursor-pointer list-none">
-                        <span class="font-semibold text-lg text-primary-900">How does Matoshree Fleet ensure
-                            cost-effectiveness with EVs?</span>
+                        <span class="font-semibold text-lg text-primary-900">
+                            How do electric fleets help reduce operational costs?
+                        </span>
                         <i class="fas fa-chevron-down group-open:rotate-180 transition-transform text-amber-400"></i>
                     </summary>
-                    <p class="mt-4 text-gray-700">Matoshree Fleet offers cost-effective, eco-friendly electric fleet
-                        solutions that significantly benefit businesses. These include lower fuel and maintenance costs,
-                        reduced carbon emissions, and a sustainable transportation solution. Our electric vehicles help
-                        companies save on operational expenses while supporting eco-friendly practices and meeting
-                        sustainability goals, making them an ideal choice for corporate transportation.</p>
+                    <p class="mt-4 text-gray-700">
+                        Electric vehicles generally require less maintenance and eliminate fuel costs, leading to
+                        significant savings over time. They also help businesses align with sustainability targets while
+                        improving long-term cost efficiency.
+                    </p>
                 </details>
+
             </div>
+
         </section>
 
         <!-- ===== CONTACT/CTA SECTION WITH FORM ===== -->
         <section class="cta-gradient text-white p-8 md:p-12 rounded-3xl mb-8" id="contact">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Drive Your Corporate Fleet into the Future?</h2>
-                <p class="text-lg mb-8">Contact us today to learn how our electric fleet can transform your corporate transportation and
+                <h2 class="text-3xl md:text-3xl font-bold mb-4">Ready to Drive Your Corporate Fleet into the Future?
+                </h2>
+                <p class="text-lg mb-8">Contact us today to learn how our electric fleet can transform your corporate
+                    transportation and
                     sustainability efforts.</p>
-                    <button class="bg-amber-400 hover:bg-amber-500 text-white font-bold py-2 px-4 rounded-full transition duration-300"><a href="/contact.html">Contact Us</a></button>
-                        
-                    </button>
+                <button
+                    class="bg-amber-400 hover:bg-amber-500 text-white font-bold py-2 px-4 rounded-full transition duration-300"><a
+                        href="/contact.html">Contact Us</a></button>
+
+                </button>
         </section>
     </div>
 
-      <!-- Footer placeholder -->
- <div id="footer" style="background-color: #0a2540;"></div>
+    <!-- Footer placeholder -->
+    <div id="footer" style="background-color: #0a2540;"></div>
 
     <!-- Component Loader -->
     <script src="../js/include.js"></script>

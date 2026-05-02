@@ -47,15 +47,25 @@
     </style>
 
     <style>
-        * { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-        body { background: #f5f7fb; margin: 0; padding: 0; }
-        .container { max-width: 1280px; }
-        
+        * {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1280px;
+        }
+
         /* Demo overlay styles (critical - must be in main CSS) */
         .demo-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.6);
+            background: rgba(0, 0, 0, 0.6);
             backdrop-filter: blur(3px);
             z-index: 9999;
             display: none;
@@ -64,12 +74,12 @@
             opacity: 0;
             transition: opacity 0.3s ease;
         }
-        
+
         .demo-overlay.show {
             display: flex !important;
             opacity: 1 !important;
         }
-        
+
         .demo-modal {
             background: white;
             max-width: 450px;
@@ -82,73 +92,73 @@
             max-height: 85vh;
             overflow-y: auto;
         }
-        
+
         /* Make the form more compact */
         .demo-modal .p-8 {
             padding: 1.5rem !important;
         }
-        
+
         .demo-modal h3 {
             font-size: 1.5rem !important;
             margin-bottom: 0.25rem !important;
         }
-        
+
         .demo-modal p.text-sm {
             margin-bottom: 1rem !important;
         }
-        
+
         .demo-modal .space-y-5 {
             gap: 0.75rem !important;
         }
-        
-        .demo-modal .space-y-5 > div {
+
+        .demo-modal .space-y-5>div {
             margin-bottom: 0.5rem !important;
         }
-        
+
         .demo-modal input,
         .demo-modal select {
             padding-top: 0.5rem !important;
             padding-bottom: 0.5rem !important;
         }
-        
+
         .demo-overlay.show .demo-modal {
             transform: scale(1);
         }
-        
+
         /* Header scroll effect */
         .header-scrolled {
             backdrop-filter: blur(10px);
             background-color: rgba(255, 255, 255, 0.95);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
         }
-        
+
         /* Rotate utility */
         .rotate-180 {
             transform: rotate(180deg);
         }
-        
+
         /* Optional: make the form scrollable if content is too tall */
         .demo-modal form {
             max-height: 60vh;
             overflow-y: auto;
             padding-right: 0.5rem;
         }
-        
+
         /* Style the scrollbar for better appearance */
         .demo-modal form::-webkit-scrollbar {
             width: 4px;
         }
-        
+
         .demo-modal form::-webkit-scrollbar-track {
             background: #f1f1f1;
             border-radius: 4px;
         }
-        
+
         .demo-modal form::-webkit-scrollbar-thumb {
             background: #cbd5e0;
             border-radius: 4px;
         }
-        
+
         .demo-modal form::-webkit-scrollbar-thumb:hover {
             background: #a0aec0;
         }
@@ -157,7 +167,7 @@
 
 <body
     class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200 transition-colors duration-300">
-     <!-- Header placeholder -->
+    <!-- Header placeholder -->
     <div id="header"></div>
 
     <!-- ----------------------- -->
@@ -167,7 +177,7 @@
         <!-- <div class="absolute inset-0 hero-overlay"></div> -->
         <div class="relative z-10 text-center px-4">
             <h1
-                class="text-5xl md:text-7xl font-display font-extrabold text-secondary tracking-tight mb-4 drop-shadow-lg">
+                class="text-3xl md:text-3xl font-display font-extrabold text-secondary tracking-tight mb-4 drop-shadow-lg">
                 TECHNOLOGY</h1>
             <div class="h-1.5 w-24 bg-secondary mx-auto rounded-full"></div>
         </div>
@@ -187,29 +197,75 @@
     <!-- ---------------- -->
     <section class="py-10 bg-background-light dark:bg-background-dark">
         <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+
+            <!-- Image -->
             <div class="relative group">
                 <div
                     class="absolute -inset-4 bg-primary/10 rounded-2xl blur-xl group-hover:bg-primary/20 transition-all">
                 </div>
-                <img alt="Process Automation"
-                    class="relative rounded-2xl shadow-2xl border border-white/20 dark:border-slate-700"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGrEg8tQp0ISnK38-HlnVw_oniBSl3hjFwHPQ5AomZf4jrLfbzW4f6YshoTYiENEYa5vgHxfFwEOs8yS8n-KGaY729DIZW4VmjiYxD07-tqofP5jnM0OxFm7lS-aExIY7oR0CMluwatz-q59okzMqd9v2INqM0ELiqXZzbeK48c71WgFAFasZT-JNUErPQssGTYF7aIQxtL3DeIwxunIIwWE0_oaAfYIE9W8YhSXTa-yF1PMEn33paEeDWShTLLOU-d1ijjs-5QK9d" />
+
+                <img alt="Process Automation System"
+                    src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80"
+                    class="relative rounded-2xl shadow-2xl border border-white/20 dark:border-slate-700 w-full object-cover aspect-[4/3]" />
             </div>
+
+            <!-- Content -->
             <div>
-                <h2 class="text-3xl font-display font-bold text-primary dark:text-white mb-6">Advanced Process
-                    Automation</h2>
+                <h2 class="text-3xl font-display font-bold text-primary dark:text-white mb-6">
+                    Intelligent Process Automation
+                </h2>
+
                 <p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
-                    Our process automation system is designed to optimize every aspect of your transportation needs. By
-                    staying ahead of the curve with the latest technological advancements, we continuously enhance our
-                    systems to deliver unparalleled efficiency and precision.
+                    Our automation-driven systems are built to streamline and enhance every aspect of corporate
+                    transportation. By leveraging modern technologies, we continuously refine our processes to deliver
+                    higher efficiency, accuracy, and seamless operational control.
                 </p>
-                <button
+
+                <button onclick="openModal()"
                     class="flex items-center gap-2 text-primary dark:text-secondary font-bold hover:gap-4 transition-all">
-                    Explore Our Ecosystem <span class="material-symbols-outlined">arrow_forward</span>
+                    Discover Our Platform
+                    <span class="material-symbols-outlined">arrow_forward</span>
                 </button>
             </div>
+
         </div>
     </section>
+
+    <!-- Modal Overlay -->
+    <div id="modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+
+        <!-- Modal Box -->
+        <div class="bg-white dark:bg-slate-900 max-w-2xl w-full mx-4 p-8 rounded-2xl shadow-2xl relative">
+
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-500 hover:text-red-500 text-2xl">
+                ✕
+            </button>
+
+            <!-- Content -->
+            <h2 class="text-2xl font-bold text-primary mb-4">
+                Intelligent Process Automation
+            </h2>
+
+            <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+                Our platform leverages advanced automation technologies to optimize every stage of corporate
+                transportation operations. From real-time fleet tracking to automated scheduling and reporting, we
+                ensure seamless execution with minimal manual intervention.
+            </p>
+
+            <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+                Integrated systems manage vehicle maintenance, driver allocation, and operational analytics, enabling
+                businesses to improve efficiency and reduce operational costs. The platform is designed to adapt to
+                evolving business needs with scalable and intelligent solutions.
+            </p>
+
+            <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                With data-driven insights and centralized control, organizations can achieve better decision-making,
+                enhanced transparency, and a more streamlined mobility ecosystem.
+            </p>
+
+        </div>
+    </div>
 
     <!-- --------------------- -->
     <section class="py-10 bg-white dark:bg-slate-900">
@@ -255,36 +311,56 @@
     <!-- --------------------- -->
     <section class="py-10 bg-background-light dark:bg-background-dark">
         <div class="max-w-7xl mx-auto px-6 flex flex-col gap-24">
+
+            <!-- Section 1 -->
             <div class="grid md:grid-cols-2 gap-12 items-center">
+
+                <!-- Text -->
                 <div class="order-2 md:order-1">
-                    <h2 class="text-3xl font-display font-bold text-primary dark:text-white mb-6">GPS and Data Analytics
-                        Integration</h2>
+                    <h2 class="text-3xl font-display font-bold text-primary dark:text-white mb-6">
+                        GPS & Data Intelligence Integration
+                    </h2>
+
                     <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
-                        Our installed GPS technology is complemented by advanced data analytics, empowering us to
-                        consistently improve operational performance. This data-driven approach allows us to identify
-                        trends, enhance accuracy, and provide actionable insights for better decision-making.
+                        Our GPS-enabled systems are enhanced with advanced analytics capabilities, allowing us to
+                        continuously improve operational efficiency. By leveraging data insights, we identify patterns,
+                        optimize routes, and support smarter, faster decision-making across transportation operations.
                     </p>
                 </div>
+
+                <!-- Image -->
                 <div class="order-1 md:order-2">
-                    <img alt="Analytics" class="rounded-2xl shadow-xl"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1CKDegweVJkni1Dk7zpPoAo3i7bc2PldFsftyqpdd2iYYYkIxjme0eF9x6RKQSeM_PaQpCk0RX6RDgI3RNt7sEn082mEbOoIKnCNyQ9SmdBisNEvl3-drC-b_32Q_Lw7yeY8Fi5tgWGmJImL_3i-xYyyoBhwf-sRc2KybmLbtDt1ElMcVfsKf2qrNuO--ozEEeDbowY6GYPY9LT41lT7VO3lNp6lKZMBqawkk0fpD_OZM4Zwg6uHlbI2iV2eFitnRoW0LQM25B4vd" />
+                    <img alt="GPS Analytics"
+                        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80"
+                        class="rounded-2xl shadow-xl w-full object-cover aspect-[4/3]" />
                 </div>
             </div>
+
+            <!-- Section 2 -->
             <div class="grid md:grid-cols-2 gap-12 items-center">
+
+                <!-- Image -->
                 <div>
-                    <img alt="Mobile User" class="rounded-2xl shadow-xl"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuABkxAgn4vvP7l-fLanHMLJ4Y2knaUqdve6DrkxwehQ3XKgeh6ASrZgjkLI2t0SudJ_PTxTqX14azwHGvPz4R26cb3abpZBY34fnro2dOtiM9lVcC4mL_D_zfxRCYTatA04pLt5xhD_3fQlDAgdivxx07Mqee9WKLTCa4X2qWGAk6HzqJBRk0trbCx0QRBz0FzS-wyCOmLAxZQmide3cLaL8wzP_v_AMLD-nQeBqwKIvTY8mfpLPTSBYGU9T3GfFGyNQDK87E5MIDjV" />
+                    <img alt="User Friendly Interface"
+                        src="https://images.unsplash.com/photo-1587614382346-4ec70e388b28?auto=format&fit=crop&w=900&q=80"
+                        class="rounded-2xl shadow-xl w-full object-cover aspect-[4/3]" />
                 </div>
+
+                <!-- Text -->
                 <div>
-                    <h2 class="text-3xl font-display font-bold text-primary dark:text-white mb-6">User-Friendly
-                        Solutions</h2>
+                    <h2 class="text-3xl font-display font-bold text-primary dark:text-white mb-6">
+                        Simplified & User-Centric Systems
+                    </h2>
+
                     <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
-                        With our user-friendly automated system, the margin for error is significantly reduced. This not
-                        only enhances drivers' performance but also ensures seamless and efficient operations, setting a
-                        new benchmark in the transport sector.
+                        Our intuitive platform minimizes manual errors while enhancing operational control. Designed for
+                        ease of use, it improves driver performance and ensures smooth coordination across all
+                        processes, delivering a more reliable and efficient transportation experience.
                     </p>
                 </div>
+
             </div>
+
         </div>
     </section>
 
@@ -292,7 +368,7 @@
     <section class="py-10 bg-white dark:bg-slate-900 overflow-hidden">
         <div class="max-w-7xl mx-auto px-6">
             <div class="relative flex flex-col items-center">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-center w-full">
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-12 items-center w-full">
                     <div class="flex flex-col gap-16 order-2 md:order-1">
                         <div class="flex items-start gap-6">
                             <div
@@ -352,11 +428,21 @@
             </div>
         </div>
     </section>
-     <!-- Footer placeholder -->
+    <!-- Footer placeholder -->
     <div id="footer"></div>
 
     <!-- Include our component loader -->
     <script src="/js/include.js"></script>
+
+    <script>
+        function openModal() {
+            document.getElementById("modal").classList.remove("hidden");
+        }
+
+        function closeModal() {
+            document.getElementById("modal").classList.add("hidden");
+        }
+    </script>
 
 </body>
 

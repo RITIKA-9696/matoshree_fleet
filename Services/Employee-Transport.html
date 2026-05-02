@@ -39,123 +39,607 @@
             },
         }
     </script>
-    <style>
-        * {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  <style>
+      * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            background: #f5f7fb;
-            margin: 0;
-            padding: 0;
+            font-family: system-ui, 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background: #f5f7fc;
+            min-height: 100vh;
         }
 
-        .container {
-            max-width: 1280px;
-        }
-
-        /* Demo overlay styles (critical - must be in main CSS) */
+        /* ===== OVERLAY - FIXED WITH SCROLL ===== */
         .demo-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(3px);
-            z-index: 9999;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
             display: none;
-            align-items: center;
             justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
+            align-items: center;
+            padding: 20px;
+            z-index: 9999;
+            overflow-y: auto;
         }
 
         .demo-overlay.show {
-            display: flex !important;
-            opacity: 1 !important;
+            display: flex;
         }
 
+        /* ===== MODAL - SCROLLABLE CONTENT ===== */
         .demo-modal {
-            background: white;
-            max-width: 450px;
-            width: 90%;
-            border-radius: 2rem;
-            box-shadow: 0 25px 50px -12px black;
-            transform: scale(0.95);
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            /* Reduced height - make it more compact */
-            max-height: 85vh;
+            width: 100%;
+            max-width: 550px;
+            background: #fff;
+            border-radius: 28px;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+            animation: modalFadeIn 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            max-height: 90vh;
             overflow-y: auto;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* Make the form more compact */
-        .demo-modal .p-8 {
-            padding: 1.5rem !important;
+        /* Custom scrollbar for modal */
+        .demo-modal::-webkit-scrollbar {
+            width: 6px;
         }
 
-        .demo-modal h3 {
-            font-size: 1.5rem !important;
-            margin-bottom: 0.25rem !important;
+        .demo-modal::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
         }
 
-        .demo-modal p.text-sm {
-            margin-bottom: 1rem !important;
+        .demo-modal::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
         }
 
-        .demo-modal .space-y-5 {
-            gap: 0.75rem !important;
+        .demo-modal::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
         }
 
-        .demo-modal .space-y-5>div {
-            margin-bottom: 0.5rem !important;
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.96) translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
         }
 
-        .demo-modal input,
-        .demo-modal select {
-            padding-top: 0.5rem !important;
-            padding-bottom: 0.5rem !important;
+        /* CONTENT */
+        .demo-content {
+            padding: 32px 28px 36px 28px;
         }
 
-        .demo-overlay.show .demo-modal {
+        /* CLOSE BUTTON - STICKY */
+        .close-modal-btn {
+            position: sticky;
+            top: 16px;
+            right: 16px;
+            float: right;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            z-index: 10;
+            margin-bottom: -36px;
+        }
+
+        .close-modal-btn:hover {
+            background: #e2e8f0;
+            transform: rotate(90deg);
+        }
+
+        /* Clearfix for sticky close button */
+        .demo-content {
+            clear: both;
+        }
+
+        .material-icons-round {
+            font-family: 'Material Icons Round';
+            font-size: 22px;
+        }
+
+        /* ===== FORM - FIXED ALIGNMENT ===== */
+        .demo-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* FIELD GROUP */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        /* LABEL */
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 6px;
+            letter-spacing: -0.2px;
+        }
+
+        .form-group label span {
+            color: #ef4444;
+        }
+
+        /* INPUT FIX - CRITICAL: width 100%, box-sizing border-box */
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 16px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.2s;
+            background-color: #fefefe;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #f0b142;
+            box-shadow: 0 0 0 3px rgba(240, 177, 66, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        /* BUTTON */
+        .btn-gradient {
+            margin-top: 8px;
+            padding: 14px 18px;
+            border-radius: 40px;
+            background: linear-gradient(105deg, #0a2b5a 0%, #1e4a76 100%);
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 14px rgba(10, 43, 90, 0.2);
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(105deg, #0f3466, #235b8c);
+        }
+
+        /* Typography */
+        .text-center {
+            text-align: center;
+        }
+        .text-4xl {
+            font-size: 2.5rem;
+        }
+        .font-bold {
+            font-weight: 700;
+        }
+        .text-primary {
+            color: #0a2b5a;
+        }
+        .text-gray-500 {
+            color: #64748b;
+        }
+        .text-sm {
+            font-size: 0.875rem;
+        }
+        .text-xs {
+            font-size: 0.7rem;
+        }
+        .text-gray-400 {
+            color: #94a3b8;
+        }
+        .mb-2 {
+            margin-bottom: 0.5rem;
+        }
+        .mb-6 {
+            margin-bottom: 1.5rem;
+        }
+        .mt-1 {
+            margin-top: 0.25rem;
+        }
+        .mt-4 {
+            margin-top: 1rem;
+        }
+        .block {
+            display: block;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 640px) {
+            .demo-content {
+                padding: 24px 20px 28px 20px;
+            }
+            .form-group input,
+            .form-group textarea {
+                padding: 10px 14px;
+            }
+            .demo-overlay {
+                align-items: flex-start;
+                padding: 16px;
+            }
+            .demo-modal {
+                margin: auto;
+            }
+        }
+
+        /* ===== ORIGINAL HEADER STYLES (PRESERVED) ===== */
+        header {
+            background: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .bg-gradient-to-r {
+            background: linear-gradient(to right, #041d3e, #0a2b5a);
+        }
+        .text-white {
+            color: white;
+        }
+        
+        .flex {
+            display: flex;
+        }
+        .justify-between {
+            justify-content: space-between;
+        }
+        .items-center {
+            align-items: center;
+        }
+        .flex-wrap {
+            flex-wrap: wrap;
+        }
+        .gap-x-4 {
+            column-gap: 1rem;
+        }
+        .gap-y-1 {
+            row-gap: 0.25rem;
+        }
+        .py-2 {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+        .py-3 {
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+        }
+        .px-4 {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        .px-3 {
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+        }
+        .font-semibold {
+            font-weight: 600;
+        }
+        .rounded-full {
+            border-radius: 9999px;
+        }
+        .cursor-pointer {
+            cursor: pointer;
+        }
+        .leading-tight {
+            line-height: 1.2;
+        }
+        .relative {
+            position: relative;
+        }
+        .absolute {
+            position: absolute;
+        }
+        .bottom-0 {
+            bottom: 0;
+        }
+        .left-0 {
+            left: 0;
+        }
+        .right-0 {
+            right: 0;
+        }
+        .w-0 {
+            width: 0px;
+        }
+        .h-0\.5 {
+            height: 0.125rem;
+        }
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+        .duration-300 {
+            transition-duration: 300ms;
+        }
+        .duration-500 {
+            transition-duration: 500ms;
+        }
+        .ease-out {
+            transition-timing-function: cubic-bezier(0,0,0.2,1);
+        }
+        .delay-100 {
+            transition-delay: 100ms;
+        }
+        .group:hover .group-hover\:w-full {
+            width: 100%;
+        }
+        .invisible {
+            visibility: hidden;
+        }
+        .opacity-0 {
+            opacity: 0;
+        }
+        .group:hover .group-hover\:visible {
+            visibility: visible;
+        }
+        .group:hover .group-hover\:opacity-100 {
+            opacity: 1;
+        }
+        .transform {
+            transform: translateZ(0);
+        }
+        .origin-top {
+            transform-origin: top;
+        }
+        .scale-90 {
+            transform: scale(0.95);
+        }
+        .group:hover .group-hover\:scale-100 {
             transform: scale(1);
         }
-
-        /* Header scroll effect */
-        .header-scrolled {
-            backdrop-filter: blur(10px);
-            background-color: rgba(255, 255, 255, 0.95);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        .shadow-2xl {
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.02);
         }
-
-        /* Rotate utility */
+        .rounded-2xl {
+            border-radius: 1rem;
+        }
+        .rounded-t-2xl {
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+        }
+        .border {
+            border-width: 1px;
+        }
+        .border-gray-100 {
+            border-color: #f3f4f6;
+        }
+        .p-4 {
+            padding: 1rem;
+        }
+        .grid {
+            display: grid;
+        }
+        .grid-cols-1 {
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+        }
+        .gap-2 {
+            gap: 0.5rem;
+        }
+        .text-gray-700 {
+            color: #374151;
+        }
+        .hover\:bg-gradient-to-r:hover {
+            background-image: linear-gradient(to right, #eff6ff, transparent);
+        }
+        .hover\:text-\[\#0066cc\]:hover {
+            color: #0066cc;
+        }
+        .rounded-lg {
+            border-radius: 0.5rem;
+        }
+        .hover\:translate-x-1:hover {
+            transform: translateX(0.25rem);
+        }
+        .w-3\.5 {
+            width: 0.875rem;
+        }
+        .h-3\.5 {
+            height: 0.875rem;
+        }
+        .ml-1 {
+            margin-left: 0.25rem;
+        }
+        .group-hover\:rotate-180 {
+            transform: rotate(180deg);
+        }
+        .mt-3 {
+            margin-top: 0.75rem;
+        }
+        .w-\[220px\] {
+            width: 220px;
+        }
+        .w-\[260px\] {
+            width: 260px;
+        }
+        .w-\[200px\] {
+            width: 200px;
+        }
+        .text-green-600 {
+            color: #16a34a;
+        }
+        .bg-green-50 {
+            background-color: #f0fdf4;
+        }
+        .animate-pulse {
+            animation: softPulse 2s ease-in-out infinite;
+        }
+        @keyframes softPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        .ml-2 {
+            margin-left: 0.5rem;
+        }
+        .text-\[10px\] {
+            font-size: 10px;
+        }
+        .px-1\.5 {
+            padding-left: 0.375rem;
+            padding-right: 0.375rem;
+        }
+        .py-0\.5 {
+            padding-top: 0.125rem;
+            padding-bottom: 0.125rem;
+        }
+        .border-r {
+            border-right-width: 1px;
+        }
+        .border-white\/30 {
+            border-color: rgba(255,255,255,0.3);
+        }
+        .pr-3 {
+            padding-right: 0.75rem;
+        }
+        .space-x-1 > * + * {
+            margin-left: 0.25rem;
+        }
+        .space-x-3 > * + * {
+            margin-left: 0.75rem;
+        }
+        .space-x-0\.5 > * + * {
+            margin-left: 0.125rem;
+        }
+        .inline-flex {
+            display: inline-flex;
+        }
+        .z-50 {
+            z-index: 50;
+        }
+        .sticky {
+            position: sticky;
+        }
+        .top-0 {
+            top: 0;
+        }
+        .shadow-lg {
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Logo styles */
+        .w-16 {
+            width: 4rem;
+        }
+        .h-auto {
+            height: auto;
+        }
+        .max-h-16 {
+            max-height: 4rem;
+        }
+        .object-contain {
+            object-fit: contain;
+        }
+        .group-hover\:scale-110:hover {
+            transform: scale(1.1);
+        }
+        .group-hover\:rotate-1:hover {
+            transform: rotate(1deg);
+        }
+        
+        /* Mobile menu */
+        .mobile-menu-button {
+            display: none;
+        }
+        @media (max-width: 1024px) {
+            .mobile-menu-button {
+                display: flex;
+            }
+        }
+        /* Desktop nav visible by default */
+        .desktop-nav {
+            display: flex;
+        }
+        @media (max-width: 1024px) {
+            .desktop-nav {
+                display: none;
+            }
+        }
+        .mobile-menu {
+            background: white;
+            border-top: 1px solid #e5e7eb;
+        }
+        .hidden {
+            display: none;
+        }
+        .mobile-dropdown-menu {
+            padding-left: 1.5rem;
+        }
         .rotate-180 {
             transform: rotate(180deg);
         }
-
-        /* Optional: make the form scrollable if content is too tall */
-        .demo-modal form {
-            max-height: 60vh;
-            overflow-y: auto;
-            padding-right: 0.5rem;
+        .animate-slideDown {
+            animation: slideDown 0.3s ease-out;
         }
-
-        /* Style the scrollbar for better appearance */
-        .demo-modal form::-webkit-scrollbar {
-            width: 4px;
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-
-        .demo-modal form::-webkit-scrollbar-track {
-            background: #f1f1f1;
-            border-radius: 4px;
+        .overflow-hidden {
+            overflow: hidden;
         }
-
-        .demo-modal form::-webkit-scrollbar-thumb {
-            background: #cbd5e0;
-            border-radius: 4px;
+        .bg-blue-900 {
+            background-color: #1e3a8a;
         }
-
-        .demo-modal form::-webkit-scrollbar-thumb:hover {
-            background: #a0aec0;
+        .hover\:bg-gray-50:hover {
+            background-color: #f9fafb;
         }
-    </style>
+        .hover\:bg-gray-100:hover {
+            background-color: #f3f4f6;
+        }
+        .text-blue-900 {
+            color: #1e3a8a;
+        }
+        .hover\:text-\[\#f0b142\]:hover {
+            color: #f0b142;
+        }
+        .tracking-wide {
+            letter-spacing: 0.025em;
+        }
+        
+        /* Animation keyframes for dropdown */
+        @keyframes slideDownFade {
+            0% {
+                opacity: 0;
+                transform: translateY(-10px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .group:hover .group-hover\:scale-100 {
+            animation: slideDownFade 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+  </style>
 </head>
 
 <body
@@ -173,22 +657,22 @@
                 <span
                     class="inline-block py-1 px-3 rounded-full bg-secondary/20 text-secondary text-sm font-bold tracking-wider uppercase mb-4">Corporate
                     Excellence</span>
-                <h1 class="text-white text-5xl md:text-6xl font-black leading-tight mb-6">
+                <h1 class="text-white text-3xl md:text-4xl font-black leading-tight mb-6">
                     Safe and Reliable Employee Transportation
                 </h1>
-                <p class="text-slate-200 text-xl mb-8 leading-relaxed">
+                <p class="text-slate-200 text-lg mb-8 leading-relaxed">
                     Enhance corporate productivity with our seamless, tech-enabled commute solutions tailored for your
                     modern workforce.
                 </p>
                 <div class="flex flex-wrap gap-4">
-                    <button
-                        class="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all">
-                        Explore Solutions
-                    </button>
-                    <button
+                    <a href="/contact.html"
+                        class="inline-block bg-primary hover:bg-primary/90 text-white px-8 py-2 rounded-xl font-semibold text-md transition-all">
+                        Contact Us
+                    </a>
+                    <!-- <button
                         class="bg-white/10 hover:bg-white/20 text-white backdrop-blur-sm border border-white/30 px-8 py-4 rounded-xl font-bold text-lg transition-all">
                         Our Fleet
-                    </button>
+                    </button> -->
                 </div>
             </div>
         </div>
@@ -196,10 +680,10 @@
     <!-- Service Overview Section -->
     <section class="py-10 px-4 bg-white dark:bg-slate-900/50">
         <div class="max-w-5xl mx-auto text-center">
-            <h2 class="text-primary dark:text-secondary text-3xl md:text-4xl font-bold mb-8">Corporate Transport
+            <h2 class="text-primary dark:text-secondary text-3xl md:text-3xl font-bold mb-8">Corporate Transport
                 Redefined</h2>
             <div class="h-1.5 w-24 bg-primary mx-auto mb-8 rounded-full"></div>
-            <p class="text-slate-600 dark:text-slate-400 text-lg md:text-xl leading-relaxed">
+            <p class="text-slate-600 dark:text-slate-400 text-lg md:text-lg leading-relaxed">
                 Matoshree Fleet Solutions provides end-to-end employee transport services designed to prioritize safety,
                 punctuality, and cost-efficiency. Our mission is to transform the daily commute into a stress-free
                 experience that boosts employee well-being and allows them to focus on what matters most—their work.
@@ -210,12 +694,16 @@
     <section class="py-10 px-4 bg-background-light dark:bg-background-dark">
         <div class="max-w-7xl mx-auto">
             <div class="mb-16 text-center">
-                <h2 class="text-slate-900 dark:text-white text-3xl md:text-4xl font-bold mb-4">Key Benefits for Your
-                    Organization</h2>
-                <p class="text-neutral-accent text-lg">Experience a smarter way to manage your corporate fleet with
-                    specialized features.</p>
+                <h2 class="text-slate-900 dark:text-white text-3xl md:text-3xl font-bold mb-4">
+                    Core Benefits for Your Business
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 text-lg">
+                    Discover a more efficient way to manage your corporate fleet with intelligent solutions.
+                </p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
                 <!-- Benefit 1 -->
                 <div
                     class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-neutral-accent/10 hover:shadow-xl hover:border-primary/30 transition-all group">
@@ -224,10 +712,13 @@
                         <span
                             class="material-symbols-outlined text-primary group-hover:text-white text-3xl">location_on</span>
                     </div>
-                    <h3 class="text-xl font-bold mb-3 dark:text-white">GPS Tracking</h3>
-                    <p class="text-slate-600 dark:text-slate-400">Real-time monitoring of all vehicles ensures maximum
-                        security and transparency for both employees and management.</p>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">Live GPS Tracking</h3>
+                    <p class="text-slate-600 dark:text-slate-400">
+                        Continuous tracking of vehicles provides enhanced visibility, safety, and transparency for both
+                        staff and management.
+                    </p>
                 </div>
+
                 <!-- Benefit 2 -->
                 <div
                     class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-neutral-accent/10 hover:shadow-xl hover:border-primary/30 transition-all group">
@@ -236,10 +727,13 @@
                         <span
                             class="material-symbols-outlined text-primary group-hover:text-white text-3xl">verified_user</span>
                     </div>
-                    <h3 class="text-xl font-bold mb-3 dark:text-white">Verified Drivers</h3>
-                    <p class="text-slate-600 dark:text-slate-400">Rigorous background checks, behavioral training, and
-                        professional certification for every chauffeur in our fleet.</p>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">Trained & Verified Drivers</h3>
+                    <p class="text-slate-600 dark:text-slate-400">
+                        Every driver undergoes strict verification, behavioral training, and certification to ensure
+                        professional service.
+                    </p>
                 </div>
+
                 <!-- Benefit 3 -->
                 <div
                     class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-neutral-accent/10 hover:shadow-xl hover:border-primary/30 transition-all group">
@@ -248,10 +742,12 @@
                         <span
                             class="material-symbols-outlined text-primary group-hover:text-white text-3xl">support_agent</span>
                     </div>
-                    <h3 class="text-xl font-bold mb-3 dark:text-white">24/7 Support</h3>
-                    <p class="text-slate-600 dark:text-slate-400">Our dedicated helpdesk is operational round the clock
-                        to provide immediate assistance for any transit-related concerns.</p>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">Round-the-Clock Support</h3>
+                    <p class="text-slate-600 dark:text-slate-400">
+                        Our support team is available 24/7 to assist with any travel-related issues instantly.
+                    </p>
                 </div>
+
                 <!-- Benefit 4 -->
                 <div
                     class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-neutral-accent/10 hover:shadow-xl hover:border-primary/30 transition-all group">
@@ -260,10 +756,13 @@
                         <span
                             class="material-symbols-outlined text-primary group-hover:text-white text-3xl">trending_down</span>
                     </div>
-                    <h3 class="text-xl font-bold mb-3 dark:text-white">Cost Optimization</h3>
-                    <p class="text-slate-600 dark:text-slate-400">Advanced route optimization algorithms to reduce
-                        travel time, fuel consumption, and overall corporate logistics costs.</p>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">Cost Efficiency</h3>
+                    <p class="text-slate-600 dark:text-slate-400">
+                        Intelligent route planning helps minimize travel time, reduce fuel usage, and optimize overall
+                        operational costs.
+                    </p>
                 </div>
+
                 <!-- Benefit 5 -->
                 <div
                     class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-neutral-accent/10 hover:shadow-xl hover:border-primary/30 transition-all group">
@@ -272,10 +771,13 @@
                         <span
                             class="material-symbols-outlined text-primary group-hover:text-white text-3xl">health_and_safety</span>
                     </div>
-                    <h3 class="text-xl font-bold mb-3 dark:text-white">Safety First</h3>
-                    <p class="text-slate-600 dark:text-slate-400">Strict adherence to national safety protocols, regular
-                        vehicle maintenance, and emergency response training.</p>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">Enhanced Safety</h3>
+                    <p class="text-slate-600 dark:text-slate-400">
+                        Compliance with safety standards, routine vehicle checks, and emergency preparedness ensure
+                        secure travel at all times.
+                    </p>
                 </div>
+
                 <!-- Benefit 6 -->
                 <div
                     class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-neutral-accent/10 hover:shadow-xl hover:border-primary/30 transition-all group">
@@ -284,74 +786,98 @@
                         <span
                             class="material-symbols-outlined text-primary group-hover:text-white text-3xl">devices_fold</span>
                     </div>
-                    <h3 class="text-xl font-bold mb-3 dark:text-white">Tech Integration</h3>
-                    <p class="text-slate-600 dark:text-slate-400">Automated billing, employee mobile apps, and detailed
-                        reporting dashboards for corporate HR and facilities teams.</p>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">Smart Technology Integration</h3>
+                    <p class="text-slate-600 dark:text-slate-400">
+                        Features like automated invoicing, employee apps, and detailed analytics dashboards streamline
+                        management for corporate teams.
+                    </p>
                 </div>
+
             </div>
         </div>
     </section>
     <!-- Why Choose Us Section -->
     <section class="py-10 px-4 bg-primary text-white">
         <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12">
+
+            <!-- Left Content -->
             <div class="lg:w-1/2">
-                <h2 class="text-4xl font-black mb-6">Why Choose Matoshree Fleet?</h2>
-                <p class="text-xl text-secondary/90 mb-10 leading-relaxed">
-                    With decades of experience in fleet management, we understand that employee transportation isn't
-                    just about moving people—it's about reliability and care.
+                <h2 class="text-3xl font-black mb-6">Why Choose Matoshree Fleet Solutions?</h2>
+
+                <p class="text-lg text-secondary/90 mb-10 leading-relaxed">
+                    Backed by years of expertise in fleet operations, we know that employee transportation is not just
+                    about commuting—it’s about consistency, safety, and trust.
                 </p>
+
                 <ul class="space-y-6">
+
                     <li class="flex items-start gap-4">
                         <span class="material-symbols-outlined text-secondary">check_circle</span>
                         <div>
-                            <h4 class="text-xl font-bold">Unmatched Fleet Variety</h4>
-                            <p class="text-neutral-accent">From sedans and SUVs to premium shuttle buses, we have
-                                vehicles for every corporate need.</p>
+                            <h4 class="text-lg font-bold">Diverse Fleet Options</h4>
+                            <p class="text-neutral-accent">
+                                From comfortable sedans and SUVs to high-capacity shuttle buses, we cater to every
+                                business requirement.
+                            </p>
                         </div>
                     </li>
+
                     <li class="flex items-start gap-4">
                         <span class="material-symbols-outlined text-secondary">check_circle</span>
                         <div>
-                            <h4 class="text-xl font-bold">99.9% On-Time Performance</h4>
-                            <p class="text-neutral-accent">Our AI-driven scheduling ensures your employees never miss a
-                                shift or a meeting.</p>
+                            <h4 class="text-lg font-bold">High On-Time Reliability</h4>
+                            <p class="text-neutral-accent">
+                                Smart scheduling systems ensure punctual pickups and drop-offs, keeping your workforce
+                                on track.
+                            </p>
                         </div>
                     </li>
+
                     <li class="flex items-start gap-4">
                         <span class="material-symbols-outlined text-secondary">check_circle</span>
                         <div>
-                            <h4 class="text-xl font-bold">Customized Solutions</h4>
-                            <p class="text-neutral-accent">Scalable transportation models that grow alongside your
-                                organization.</p>
+                            <h4 class="text-lg font-bold">Flexible & Scalable Solutions</h4>
+                            <p class="text-neutral-accent">
+                                Our transport plans are designed to adapt and expand as your organization grows.
+                            </p>
                         </div>
                     </li>
+
                 </ul>
             </div>
+
+            <!-- Right Stats -->
             <div class="lg:w-1/2 grid grid-cols-2 gap-4">
+
                 <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-md">
                     <p class="text-4xl font-bold text-secondary mb-2">500+</p>
-                    <p class="text-sm font-medium uppercase tracking-wide">Vehicles in Fleet</p>
+                    <p class="text-sm font-medium uppercase tracking-wide">Fleet Vehicles</p>
                 </div>
+
                 <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-md">
-                    <p class="text-4xl font-bold text-secondary mb-2">5k+</p>
-                    <p class="text-sm font-medium uppercase tracking-wide">Daily Commuters</p>
+                    <p class="text-4xl font-bold text-secondary mb-2">5K+</p>
+                    <p class="text-sm font-medium uppercase tracking-wide">Daily Riders</p>
                 </div>
+
                 <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-md">
                     <p class="text-4xl font-bold text-secondary mb-2">15+</p>
-                    <p class="text-sm font-medium uppercase tracking-wide">Corporate Clients</p>
+                    <p class="text-sm font-medium uppercase tracking-wide">Business Clients</p>
                 </div>
+
                 <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-md">
                     <p class="text-4xl font-bold text-secondary mb-2">10+</p>
-                    <p class="text-sm font-medium uppercase tracking-wide">Years Excellence</p>
+                    <p class="text-sm font-medium uppercase tracking-wide">Years of Service</p>
                 </div>
+
             </div>
+
         </div>
     </section>
     <!-- Process Section -->
-    <section class="py-10 px-4 bg-white dark:bg-slate-900">
+    <section class="py-10 px-4 bg-white dark:bg-slate-900 mb-6">
         <div class="max-w-7xl mx-auto">
-            <h2 class="text-center text-3xl md:text-4xl font-bold mb-16 dark:text-white">Our Streamlined Process</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
+            <h2 class="text-center text-3xl md:text-3xl font-bold mb-16 dark:text-white">Our Streamlined Process</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-12 relative">
                 <!-- Line background for desktop -->
                 <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-neutral-accent/20 -translate-y-12">
                 </div>
@@ -387,14 +913,14 @@
     <section class="py-6 px-4 bg-neutral-accent/10 dark:bg-slate-800/20">
         <!-- Section Header -->
         <div class="text-center mb-12">
-            <h2 class="text-4xl font-bold text-primary mb-4">Get in Touch</h2>
-            <p class="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+            <h2 class="text-3xl font-bold text-primary mb-4">Get in Touch</h2>
+            <p class="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-6">
                 Connect with our team for personalized assistance and corporate mobility solutions
             </p>
 
             <div>
                 <a href="/contact.html"
-                    class="bg-primary hover:bg-primary/90 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition duration-300 inline-block">
+                    class="bg-primary hover:bg-primary/90 text-white font-bold py-2 px-6 rounded-lg shadow-lg transition duration-300 inline-block">
                     Request a Quote
                 </a>
             </div>

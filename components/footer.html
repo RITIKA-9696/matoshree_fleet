@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Matoshree Fleet · guaranteed overtaking</title>
+    <title>Matoshree Fleet · Guaranteed Overtaking Footer</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap"
         rel="stylesheet" />
@@ -34,12 +34,7 @@
         /* Base styles */
         body {
             font-family: "Inter", sans-serif;
-        }
-
-        .hero-pattern {
-            background-image: linear-gradient(rgba(50, 85, 125, 0.8), rgba(50, 85, 125, 0.6)), url(https://lh3.googleusercontent.com/aida-public/AB6AXuB7Ko05n4fS21dIhuMqdy6yPro09Jrd2YGuww8cstTPSJOwNzep-aCLBlz2iV8mPwhl6QqhT17818N36R_ico0_ZMV5TRqgQO4iwrtY5FnGKOjL7tFUsUnBqQiMBdlzydVH8Ekv3Qs2suOtCZ2odOnG3Xb3e1q7u1xrbbgvpb_bsH_302vY-qTVHfKnVZV-VIr1Gvs52XB8KH86fjQZg-Hyb1tFyn9L999zI3rDkwEnscz29ZDB_MnnaUTKgCDKCV5rNo0Bc3XR-wOY);
-            background-size: cover;
-            background-position: center;
+            background: white;
         }
 
         /* ===== ROAD CONTAINER ===== */
@@ -48,6 +43,7 @@
             width: 100%;
             overflow: hidden;
             line-height: 0;
+            background: #1a2a3a;
         }
 
         .image-road-container img {
@@ -58,10 +54,10 @@
 
         .cars-overlay {
             position: absolute;
-            bottom: -2px;
+            bottom: 0;
             left: 0;
             width: 100%;
-            height: 100px;
+            height: 100%;
             overflow: hidden;
             pointer-events: none;
             z-index: 10;
@@ -70,31 +66,29 @@
         /* Base car styles - ALL absolute positioned */
         .car-image {
             position: absolute;
-            
-            bottom: 0px;
+            bottom: 0%;
             height: auto;
             filter: drop-shadow(2px 4px 8px rgba(0, 0, 0, 0.4));
             object-fit: contain;
             will-change: transform;
-            max-height: 70px;
-            /* 🔥 Increased from 55px */
+            max-height: 60px;
         }
 
         /* Size variants */
         .car-image.small {
-            max-height: 80px;
+            max-height: 75px;
         }
 
         .car-image.medium {
-            max-height: 80px;
+            max-height: 75px;
         }
 
         .car-image.large {
-            max-height: 70px;
+            max-height: 75px;
         }
 
         .car-image.extra-large {
-            max-height: 70px;
+            max-height: 75px;
         }
 
         /* Opposite lane styling */
@@ -110,74 +104,69 @@
         /* Responsive */
         @media (max-width: 768px) {
             .cars-overlay {
-                bottom: -3px;
-                height: 70px;
+                bottom: 0;
             }
 
             .car-image {
-                max-height: 40px;
+                max-height: 35px;
             }
 
             .car-image.extra-large {
-                max-height: 50px;
+                max-height: 45px;
+            }
+            
+            .car-image.large {
+                max-height: 40px;
             }
         }
 
-        /* ===== ANIMATIONS - GUARANTEED TO WORK ===== */
+        /* ===== ANIMATIONS - FIXED AND GUARANTEED ===== */
 
         /* Right to left keyframes - Start far right, end far left */
         @keyframes driveRTL {
             0% {
-                transform: translateX(150vw);
+                transform: translateX(100vw);
             }
-
-            /* Start far off-screen right */
             100% {
-                transform: translateX(-150vw);
+                transform: translateX(-100%);
             }
-
-            /* End far off-screen left */
         }
 
         /* Left to right keyframes - Start far left, end far right */
         @keyframes driveLTR {
             0% {
-                transform: translateX(-150vw);
+                transform: translateX(-50%);
             }
-
-            /* Start far off-screen left */
             100% {
-                transform: translateX(150vw);
+                transform: translateX(100vw);
             }
-
-            /* End far off-screen right */
         }
 
-        /* RIGHT TO LEFT CARS - Three different speeds for overtaking */
+        /* RIGHT TO LEFT CARS - Different speeds for overtaking effect */
         .rtl-car-1 {
-            animation: driveRTL 14s linear 0s infinite;
-            /* Slow - reference car */
+            animation: driveRTL 12s linear infinite;
+            bottom: 5%;
         }
-
+        
         .rtl-car-2 {
-            animation: driveRTL 20s linear 0s infinite;
-            /* Fast - will overtake car 1 */
+            animation: driveRTL 9s linear 1s infinite;
+            bottom: 15%;
         }
-
+        
         .rtl-car-3 {
-            animation: driveRTL 30s linear 0s infinite;
-            /* Medium - will interact */
+            animation: driveRTL 15s linear 0.5s infinite;
+            bottom: 10%;
         }
 
-        /* LEFT TO RIGHT VEHICLES - Two different speeds for overtaking */
+        /* LEFT TO RIGHT VEHICLES - Different speeds */
         .ltr-car-1 {
-            animation: driveLTR 50s linear 0s infinite;
-            /* Slow car */
+            animation: driveLTR 18s linear infinite;
+            bottom: 30%;
         }
-
+        
         .ltr-car-2 {
-            animation: driveLTR 30s linear 0s infinite;
-            /* Fast bus - will overtake car */
+            animation: driveLTR 25s linear 2s infinite;
+            bottom: 40%;
         }
 
         /* New styles for Standards & Contact Section */
@@ -205,12 +194,36 @@
 
         .contact-item:hover .contact-icon {
             background: #FBBF24;
-            color: #32557D;
+        }
+        
+        .contact-item:hover .contact-icon span {
+            color: #32557D !important;
+        }
+
+        /* Custom styles for hyperlinks inside footer contact */
+        .contact-link {
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .contact-link:hover {
+            color: #FBBF24 !important;
+            text-decoration: underline;
+        }
+        
+        /* Fix for material icons */
+        .material-symbols-outlined {
+            font-size: 24px;
+        }
+        
+        /* Ensure footer background */
+        footer {
+            background: #32557D;
         }
     </style>
 </head>
 
-<body class="bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
+<body>
     <!-- ========== FOOTER ========== -->
     <footer class="bg-primary text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -229,15 +242,8 @@
                     <p class="text-[#EEF0EE] text-sm mb-6 leading-relaxed">
                         Leading corporate mobility partner with over 20 years of excellence in Pan India operations.
                     </p>
-                    <div class="flex gap-4">
-                        <a class="w-8 h-8 rounded bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors"
-                            href="#"><span class="material-symbols-outlined text-sm">public</span></a>
-                        <a class="w-8 h-8 rounded bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors"
-                            href="#"><span class="material-symbols-outlined text-sm">mail</span></a>
-                        <a class="w-8 h-8 rounded bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors"
-                            href="#"><span class="material-symbols-outlined text-sm">share</span></a>
-                    </div>
                 </div>
+                
                 <!-- services -->
                 <div class="md:col-span-2">
                     <h4 class="font-bold text-white mb-6 uppercase text-sm tracking-wider">Services</h4>
@@ -254,9 +260,10 @@
                         </li>
                     </ul>
                 </div>
-                <!-- NEW: Standards & Certifications + Contact Details (replacing branch offices) -->
+                
+                <!-- Standards & Certifications + Contact Details -->
                 <div class="md:col-span-7">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="grid grid-cols-2 md:grid-cols-2 gap-8">
                         <!-- LEFT COLUMN: Standards & Certifications -->
                         <div>
                             <h4
@@ -269,25 +276,24 @@
                                     <span class="material-symbols-outlined text-accent text-2xl">badge</span>
                                     <div>
                                         <p class="text-white font-semibold text-sm">Technology Innovation</p>
-                                       
                                     </div>
                                 </div>
                                 <div class="standard-card flex items-center gap-3 p-2 rounded-lg">
                                     <span class="material-symbols-outlined text-accent text-2xl">eco</span>
                                     <div>
-                                        <p class="text-white font-semibold text-sm">Safety</p>
-                                        
-                                        </p>
+                                        <p class="text-white font-semibold text-sm">Safety Excellence</p>
                                     </div>
                                 </div>
-                               
-                               
-                               
-                                
+                                <div class="standard-card flex items-center gap-3 p-2 rounded-lg">
+                                    <span class="material-symbols-outlined text-accent text-2xl">verified</span>
+                                    <div>
+                                        <p class="text-white font-semibold text-sm">ISO Certified</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- RIGHT COLUMN: Contact Details -->
+                        <!-- RIGHT COLUMN: Contact Details with Hyperlinks -->
                         <div>
                             <h4
                                 class="font-bold text-white mb-5 uppercase text-sm tracking-wider flex items-center gap-2">
@@ -302,10 +308,14 @@
                                     </div>
                                     <div>
                                         <p class="text-white text-sm font-medium">Corporate Headquarters</p>
-                                        <p class="text-[#EEF0EE] text-xs leading-relaxed">Matoshree House, 7th Floor,
-                                            MIDC Commercial Complex, Andheri East, Mumbai – 400093, India</p>
+                                        <p class="text-[#EEF0EE] text-xs leading-relaxed">Matoshree Fleet Solutions Pvt.
+                                            Ltd.
+                                            Sr. No.126, Flat No. 408, Lotus Garden, Manjari Bk, Pune, Maharashtra 412307
+                                        </p>
                                     </div>
                                 </div>
+                                
+                                <!-- 24/7 Customer Helpline with CLICKABLE PHONE LINK -->
                                 <div class="contact-item flex items-start gap-3 group">
                                     <div class="contact-icon flex-shrink-0 mt-0.5">
                                         <span
@@ -313,10 +323,14 @@
                                     </div>
                                     <div>
                                         <p class="text-white text-sm font-medium">24/7 Customer Helpline</p>
-                                        <p class="text-[#EEF0EE] text-xs">+91 22 4090 1122<br>+91 98700 12345
-                                            (Emergency)</p>
+                                        <a href="tel:+919527808383" 
+                                           class="contact-link text-[#EEF0EE] text-xs hover:text-accent transition-colors inline-block">
+                                            9527808383
+                                        </a>
                                     </div>
                                 </div>
+                                
+                                <!-- Email Support with CLICKABLE EMAIL LINK -->
                                 <div class="contact-item flex items-start gap-3 group">
                                     <div class="contact-icon flex-shrink-0 mt-0.5">
                                         <span
@@ -324,14 +338,13 @@
                                     </div>
                                     <div>
                                         <p class="text-white text-sm font-medium">Email Support</p>
-                                        <p class="text-[#EEF0EE] text-xs">
-                                           support@matoshreefleet.com</p>
+                                        <a href="mailto:support@matoshreefleet.com" 
+                                           class="contact-link text-[#EEF0EE] text-xs hover:text-accent transition-colors break-all">
+                                            support@matoshreefleet.com
+                                        </a>
                                     </div>
                                 </div>
-                               
-                                
                             </div>
-                           
                         </div>
                     </div>
                 </div>
@@ -340,40 +353,54 @@
 
         <!-- ===== BOTTOM ROAD WITH GUARANTEED OVERTAKING ===== -->
         <div class="image-road-container">
-            <!-- Background road image -->
+            <!-- Background road image - using solid color as fallback -->
             <img src="/assets/footer.png" alt="Road background"
-                onerror="this.src='https://placehold.co/1920x200/2C3E50/FFFFFF?text=Highway+Background';">
+                onerror="this.style.display='none'; this.parentElement.style.background='#2C3E50';"
+                style="width: 100%; height: auto; min-height: 100px;">
 
-            <!-- Overlay with absolute positioned vehicles -->
-            <div class="cars-overlay">
-                <!-- RIGHT TO LEFT - Three cars exactly as you had them -->
-                <img src="/assets/car_1.png" alt="Car 1" class="car-image  rtl-car-1"
-                    style="transform: translateX(150vw);"
-                    onerror="this.src='https://placehold.co/100x60/3498db/ffffff?text=Car1';">
-                <img src="/assets/car_2.png" alt="Car 2" class="car-image  rtl-car-2"
-                    style="transform: translateX(150vw);"
-                    onerror="this.src='https://placehold.co/110x65/e67e22/ffffff?text=Car2';">
-                <img src="/assets/car_1.png" alt="Car 3" class="car-image  rtl-car-3"
-                    style="transform: translateX(150vw);"
-                    onerror="this.src='https://placehold.co/100x60/3498db/ffffff?text=Car3';">
+           <!-- Overlay with absolute positioned vehicles at bottom -->
+<div class="cars-overlay">
+    <!-- RIGHT TO LEFT CARS - Moving left (starts from right, moves to left) -->
+    <img src="/assets/car_1.png" alt="Car 1" class="car-image medium rtl-car-1"
+        style="bottom: 0%; left: auto; right: -10%;"
+        onerror="this.src='https://placehold.co/100x50/3498db/ffffff?text=🚗';">
+        
+    <img src="/assets/car_2.png" alt="Car 2" class="car-image medium rtl-car-2"
+        style="bottom: 0%; left: auto; right: -10%;"
+        onerror="this.src='https://placehold.co/100x50/e67e22/ffffff?text=🚙';">
+        
+    <img src="/assets/car_1.png" alt="Car 3" class="car-image small rtl-car-3"
+        style="bottom: 0%; left: auto; right: -10%;"
+        onerror="this.src='https://placehold.co/90x45/2ecc71/ffffff?text=🚗';">
 
-                <!-- LEFT TO RIGHT - Your two vehicles: car5 and bus1 -->
-                <img src="/assets/car5.png" alt="Opposite car" class="car-image extra-large car-opposite ltr-car-1"
-                    style="transform: translateX(-150vw);"
-                    onerror="this.src='https://placehold.co/120x70/2ecc71/ffffff?text=Car5';">
-                <img src="/assets/bus1.png" alt="Opposite bus" class="car-image large car-opposite ltr-car-2"
-                    style="transform: translateX(-150vw);"
-                    onerror="this.src='https://placehold.co/140x75/f1c40f/ffffff?text=Bus';">
-            </div>
+    <!-- LEFT TO RIGHT VEHICLES - Moving right (starts from left, moves to right) -->
+    <img src="/assets/car5.png" alt="Opposite car" class="car-image extra-large car-opposite ltr-car-1"
+        style="bottom: 0%; left: -10%; right: auto;"
+        onerror="this.src='https://placehold.co/120x60/2ecc71/ffffff?text=🚘';">
+        
+    <img src="/assets/bus1.png" alt="Opposite bus" class="car-image large car-opposite ltr-car-2"
+        style="bottom: 0%; left: -10%; right: auto;"
+        onerror="this.src='https://placehold.co/140x70/f1c40f/ffffff?text=🚌';">
+</div>
         </div>
 
         <!-- Bottom footer bar -->
-        <div class="bg-[#1E2F40] py-2">
+        <div class="bg-[#1E2F40] py-3">
             <div
-                class="text-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center text-[10px] text-[#EEF0EE] gap-4">
-                <p>© 2024 Matoshree Fleet Solutions Pvt. Ltd. All rights reserved.</p>
-                
-                <!-- <p class="text-[#EEF0EE]">Designed for Global Mobility Excellence</p> -->
+                class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center text-xs text-[#EEF0EE] gap-2">
+                <!-- Copyright -->
+                <p class="text-center md:text-left">
+                    © 2026 Matoshree Fleet Solutions Pvt. Ltd. All rights reserved.
+                </p>
+
+                <!-- Developed By -->
+                <p class="text-center md:text-right">
+                    Developed by
+                    <a href="https://kunashmedia.com" target="_blank" rel="noopener noreferrer"
+                        class="font-semibold hover:underline hover:text-gray-300 transition">
+                        Kunash Media Solutions
+                    </a>
+                </p>
             </div>
         </div>
     </footer>
