@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Luxury Car Rental | Matoshree Fleet Solutions</title>
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -24,7 +24,6 @@
 
         .text-primary {
             color: #1e3a5f;
-            /* Deep navy */
         }
 
         .bg-primary {
@@ -33,7 +32,6 @@
 
         .text-accent {
             color: #fbbf24;
-            /* Amber/gold */
         }
 
         .border-accent {
@@ -56,6 +54,30 @@
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
         }
 
+        /* Responsive feature cards */
+        @media (max-width: 640px) {
+            .feature-card {
+                padding: 1rem !important;
+                height: auto !important;
+                min-height: 120px;
+            }
+            
+            .feature-card .bg-accent\/10 {
+                padding: 0.75rem !important;
+                margin-bottom: 0.5rem !important;
+                width: 2.5rem !important;
+                height: 2.5rem !important;
+            }
+            
+            .feature-card i {
+                font-size: 1.25rem !important;
+            }
+            
+            .feature-card span {
+                font-size: 0.875rem !important;
+            }
+        }
+
         /* City card hover effect */
         .city-card {
             transition: all 0.2s;
@@ -74,7 +96,7 @@
         }
 
         .faq-content.open {
-            max-height: 200px;
+            max-height: 300px;
         }
 
         .faq-toggle i {
@@ -84,6 +106,17 @@
         .faq-toggle.open i {
             transform: rotate(45deg);
             color: #fbbf24;
+        }
+
+        /* Responsive FAQ */
+        @media (max-width: 768px) {
+            .faq-toggle span {
+                font-size: 0.875rem !important;
+            }
+            
+            .faq-content p {
+                font-size: 0.813rem !important;
+            }
         }
 
         .feature-card {
@@ -98,7 +131,6 @@
             z-index: 10;
         }
 
-        /* Ensure cards don't overlap weirdly on hover */
         .grid {
             position: relative;
             z-index: 1;
@@ -108,7 +140,6 @@
             transition: all 0.3s ease;
         }
 
-        /* Icon container hover effect */
         .bg-accent\/10 {
             transition: all 0.3s ease;
             width: 3.5rem;
@@ -118,85 +149,11 @@
             justify-content: center;
         }
 
-        /* Text hover effect */
         .feature-card span {
             transition: color 0.3s ease;
         }
 
-        .perspective {
-            perspective: 1000px;
-        }
-
-        .preserve-3d {
-            transform-style: preserve-3d;
-        }
-
-        .backface-hidden {
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-        }
-
-        .rotate-y-180 {
-            transform: rotateY(180deg);
-        }
-
-        .group:hover .group-hover\:rotate-y-180 {
-            transform: rotateY(180deg);
-        }
-
-        /* Custom styles for form inputs */
-        input:-webkit-autofill,
-        input:-webkit-autofill:hover,
-        input:-webkit-autofill:focus,
-        textarea:-webkit-autofill,
-        textarea:-webkit-autofill:hover,
-        textarea:-webkit-autofill:focus,
-        select:-webkit-autofill,
-        select:-webkit-autofill:hover,
-        select:-webkit-autofill:focus {
-            -webkit-text-fill-color: white;
-            -webkit-box-shadow: 0 0 0px 1000px #1e3a5f inset;
-            transition: background-color 5000s ease-in-out 0s;
-        }
-
-        /* Custom select option styling */
-        select option {
-            background-color: #1e3a5f;
-            color: white;
-        }
-
-        /* Loading spinner animation */
-        @keyframes spin {
-            from {
-                transform: rotate(0deg);
-            }
-
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        .fa-spinner {
-            animation: spin 1s linear infinite;
-        }
-    </style>
-
-    <style>
-        * {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-        }
-
-        body {
-            background: #f5f7fb;
-            margin: 0;
-            padding: 0;
-        }
-
-        .container {
-            max-width: 1280px;
-        }
-
-        /* Demo overlay styles (critical - must be in main CSS) */
+        /* Demo overlay styles */
         .demo-overlay {
             position: fixed;
             inset: 0;
@@ -223,12 +180,10 @@
             box-shadow: 0 25px 50px -12px black;
             transform: scale(0.95);
             transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            /* Reduced height - make it more compact */
             max-height: 85vh;
             overflow-y: auto;
         }
 
-        /* Make the form more compact */
         .demo-modal .p-8 {
             padding: 1.5rem !important;
         }
@@ -260,26 +215,22 @@
             transform: scale(1);
         }
 
-        /* Header scroll effect */
         .header-scrolled {
             backdrop-filter: blur(10px);
             background-color: rgba(255, 255, 255, 0.95);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
         }
 
-        /* Rotate utility */
         .rotate-180 {
             transform: rotate(180deg);
         }
 
-        /* Optional: make the form scrollable if content is too tall */
         .demo-modal form {
             max-height: 60vh;
             overflow-y: auto;
             padding-right: 0.5rem;
         }
 
-        /* Style the scrollbar for better appearance */
         .demo-modal form::-webkit-scrollbar {
             width: 4px;
         }
@@ -297,121 +248,137 @@
         .demo-modal form::-webkit-scrollbar-thumb:hover {
             background: #a0aec0;
         }
+
+        /* Better touch targets for mobile */
+        @media (max-width: 768px) {
+            button, 
+            .faq-toggle,
+            a,
+            .contact-button {
+                min-height: 44px;
+            }
+        }
+
+        /* Responsive text utilities */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 1.5rem !important;
+            }
+            
+            .section-title {
+                font-size: 1.5rem !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-title {
+                font-size: 1.25rem !important;
+            }
+        }
     </style>
 </head>
 
-<body class="antialiased">
+<body class="antialiased overflow-x-hidden">
 
-    <!-- Header Placeholder (for your component loader) -->
+    <!-- Header Placeholder -->
     <div id="header"></div>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
 
-        <!-- Hero Section with Background Image -->
-        <section class="relative h-[500px] md:h-[600px] flex items-center justify-center overflow-hidden mb-16">
+        <!-- Hero Section -->
+        <section class="relative h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px] flex items-center justify-center overflow-hidden mb-8 sm:mb-12 md:mb-16 rounded-2xl">
             <!-- Background Image -->
             <div class="absolute inset-0 z-0">
                 <img src="https://images.unsplash.com/photo-1563720360172-67b8f3dce741?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
                     alt="Luxury car on road" class="w-full h-full object-cover">
-                <!-- Dark Overlay -->
                 <div class="absolute inset-0 bg-black/60"></div>
             </div>
 
-
-
             <!-- Content -->
             <div class="relative z-10 text-center px-4 max-w-7xl mx-auto">
-                <h1 class="text-3xl md:text-3xl lg:text-4xl font-extrabold text-white leading-tight drop-shadow-lg">
+                <h1 class="hero-title text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-white leading-tight drop-shadow-lg">
                     LUXURY CAR RENTAL
                 </h1>
-                <div class="w-28 h-1.5 bg-accent mx-auto my-8 rounded-full"></div>
-
-
-
+                <div class="w-20 sm:w-24 md:w-28 h-1 bg-accent mx-auto my-4 sm:my-6 md:my-8 rounded-full"></div>
             </div>
         </section>
 
-        <!-- intro section -->
-        <section class="mb-6">
-            <div class="grid grid-cols-2 lg:grid-cols-2 gap-8 items-center">
-
-                <!-- Left side - Image Grid -->
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="col-span-2 rounded-3xl">
-                        <div class="relative h-[500px] md:h-[550px] lg:h-[600px]">
-                            <img src="../assets/RENTAL.png" alt="Luxury Rental Car"
-                                class="absolute inset-0 w-full h-full object-contain p-10 md:p-14">
+        <!-- Intro Section -->
+        <section class="mb-12 sm:mb-16 md:mb-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 items-center">
+                <!-- Left side - Image -->
+                <div class="order-2 lg:order-1">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="col-span-2 rounded-2xl sm:rounded-3xl">
+                            <div class="relative h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px]">
+                                <img src="../assets/RENTAL.png" alt="Luxury Rental Car"
+                                    class="absolute inset-0 w-full h-full object-contain p-6 sm:p-10 md:p-14"
+                                    onerror="this.src='https://placehold.co/800x600/1e3a5f/white?text=Luxury+Fleet'">
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Right side - Information -->
-                <div
-                    class="bg-white p-8 md:p-10 rounded-3xl shadow-lg border-l-8 border-accent min-h-[500px] flex flex-col justify-center">
-
+                <div class="bg-white p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl shadow-lg border-l-4 sm:border-l-8 border-accent flex flex-col justify-center order-1 lg:order-2">
                     <!-- VIP Tag -->
-                    <div class="inline-flex items-center gap-2 bg-accent/10 px-4 py-2 rounded-full mb-6 w-fit">
-                        <i class="fas fa-crown text-accent"></i>
-                        <span class="text-sm font-semibold text-primary uppercase tracking-wider">
+                    <div class="inline-flex items-center gap-2 bg-accent/10 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full mb-4 sm:mb-6 w-fit">
+                        <i class="fas fa-crown text-accent text-sm sm:text-base"></i>
+                        <span class="text-xs sm:text-sm font-semibold text-primary uppercase tracking-wider">
                             Executive & Premium Services
                         </span>
                     </div>
 
-                    <h3 class="text-3xl font-bold text-primary mb-4">Luxury Travel Fleet</h3>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-primary mb-3 sm:mb-4">Luxury Travel Fleet</h3>
 
-                    <div class="space-y-4 text-gray-700">
-                        <p class="leading-relaxed text-lg">
-                            With over <span class="font-bold text-primary text-xl">10+ years</span> of industry
+                    <div class="space-y-3 sm:space-y-4 text-gray-700">
+                        <p class="leading-relaxed text-sm sm:text-base md:text-lg">
+                            With over <span class="font-bold text-primary text-lg sm:text-xl">10+ years</span> of industry
                             experience, Matoshree Fleet Solutions has become a reliable name in premium car rental
                             services across India.
                         </p>
 
-                        <p class="leading-relaxed">
+                        <p class="leading-relaxed text-sm sm:text-base">
                             Our high-end fleet is maintained to the highest standards and operated by professionally
                             trained chauffeurs, ensuring a smooth, comfortable, and hassle-free travel experience.
                         </p>
                     </div>
 
                     <!-- Contact -->
-                    <div class="mt-6 pt-6 border-t border-gray-100">
-                        <p class="text-primary font-semibold flex items-center gap-3 text-lg">
+                    <div class="mt-4 sm:mt-6 pt-4 sm:pt-6 border-t border-gray-100">
+                        <p class="text-primary font-semibold flex items-center gap-2 sm:gap-3 text-base sm:text-lg flex-wrap">
                             <i class="fas fa-phone-alt text-accent"></i> +91-9527808383
                         </p>
                         <a href="/contact.html"
-                            class="inline-block mt-4 bg-accent text-primary px-8 py-3 rounded-full font-bold hover:shadow-lg transition-all">
+                            class="inline-block mt-3 sm:mt-4 bg-accent text-primary px-6 sm:px-8 py-2.5 sm:py-3 rounded-full font-bold hover:shadow-lg transition-all text-sm sm:text-base">
                             Book Your Premium Ride
                         </a>
                     </div>
                 </div>
-
             </div>
         </section>
 
         <!-- Why Choose Us Section -->
-        <section class="mb-6">
-
-            <h2 class="text-3xl md:text-3xl font-bold text-primary mb-4 text-center pl-5">
+        <section class="mb-12 sm:mb-16 md:mb-20">
+            <h2 class="section-title text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-4 md:mb-6 text-center px-2">
                 Why Choose Matoshree Fleet for Luxury Car Rental Services?
             </h2>
 
-            <p class="text-lg text-gray-600 mb-8 max-w-7xl text-center">
+            <p class="text-base sm:text-lg text-gray-600 mb-6 sm:mb-8 max-w-7xl text-center px-2">
                 Choosing Matoshree Fleet Solutions for your luxury car rental requirements means more than just booking
-                a vehicle—it’s about partnering with a service provider that prioritizes comfort, reliability, and
-                long-term satisfaction. Here’s how we consistently deliver a superior experience:
+                a vehicle—it's about partnering with a service provider that prioritizes comfort, reliability, and
+                long-term satisfaction. Here's how we consistently deliver a superior experience:
             </p>
 
             <!-- Features Grid -->
-            <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                 <!-- Card 1 -->
                 <div class="group relative">
-                    <div
-                        class="feature-card bg-white p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30 h-48 justify-center">
-                        <div
-                            class="bg-accent/10 p-4 rounded-full mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300">
-                            <i class="fas fa-car-side text-2xl text-accent group-hover:text-white"></i>
+                    <div class="feature-card bg-white p-4 sm:p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30 min-h-[130px] sm:h-48 justify-center">
+                        <div class="bg-accent/10 p-2 sm:p-4 rounded-full mb-2 sm:mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300 w-10 h-10 sm:w-14 sm:h-14 flex items-center justify-center">
+                            <i class="fas fa-car-side text-xl sm:text-2xl text-accent group-hover:text-white"></i>
                         </div>
-                        <span class="font-semibold text-primary group-hover:text-accent transition-colors duration-300">
+                        <span class="font-semibold text-primary group-hover:text-accent transition-colors duration-300 text-sm sm:text-base">
                             Extensive Range of Luxury Vehicles
                         </span>
                     </div>
@@ -419,13 +386,11 @@
 
                 <!-- Card 2 -->
                 <div class="group relative">
-                    <div
-                        class="feature-card bg-white p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30 h-48 justify-center">
-                        <div
-                            class="bg-accent/10 p-4 rounded-full mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300">
-                            <i class="fas fa-user-tie text-2xl text-accent group-hover:text-white"></i>
+                    <div class="feature-card bg-white p-4 sm:p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30 min-h-[130px] sm:h-48 justify-center">
+                        <div class="bg-accent/10 p-2 sm:p-4 rounded-full mb-2 sm:mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300 w-10 h-10 sm:w-14 sm:h-14 flex items-center justify-center">
+                            <i class="fas fa-user-tie text-xl sm:text-2xl text-accent group-hover:text-white"></i>
                         </div>
-                        <span class="font-semibold text-primary group-hover:text-accent transition-colors duration-300">
+                        <span class="font-semibold text-primary group-hover:text-accent transition-colors duration-300 text-sm sm:text-base">
                             Experienced & Professional Chauffeurs
                         </span>
                     </div>
@@ -433,13 +398,11 @@
 
                 <!-- Card 3 -->
                 <div class="group relative">
-                    <div
-                        class="feature-card bg-white p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30 h-48 justify-center">
-                        <div
-                            class="bg-accent/10 p-4 rounded-full mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300">
-                            <i class="fas fa-headset text-2xl text-accent group-hover:text-white"></i>
+                    <div class="feature-card bg-white p-4 sm:p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30 min-h-[130px] sm:h-48 justify-center">
+                        <div class="bg-accent/10 p-2 sm:p-4 rounded-full mb-2 sm:mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300 w-10 h-10 sm:w-14 sm:h-14 flex items-center justify-center">
+                            <i class="fas fa-headset text-xl sm:text-2xl text-accent group-hover:text-white"></i>
                         </div>
-                        <span class="font-semibold text-primary group-hover:text-accent transition-colors duration-300">
+                        <span class="font-semibold text-primary group-hover:text-accent transition-colors duration-300 text-sm sm:text-base">
                             24/7 Assistance & Support
                         </span>
                     </div>
@@ -447,13 +410,11 @@
 
                 <!-- Card 4 -->
                 <div class="group relative">
-                    <div
-                        class="feature-card bg-white p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30 h-48 justify-center">
-                        <div
-                            class="bg-accent/10 p-4 rounded-full mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300">
-                            <i class="fas fa-calendar-check text-2xl text-accent group-hover:text-white"></i>
+                    <div class="feature-card bg-white p-4 sm:p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30 min-h-[130px] sm:h-48 justify-center">
+                        <div class="bg-accent/10 p-2 sm:p-4 rounded-full mb-2 sm:mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300 w-10 h-10 sm:w-14 sm:h-14 flex items-center justify-center">
+                            <i class="fas fa-calendar-check text-xl sm:text-2xl text-accent group-hover:text-white"></i>
                         </div>
-                        <span class="font-semibold text-primary group-hover:text-accent transition-colors duration-300">
+                        <span class="font-semibold text-primary group-hover:text-accent transition-colors duration-300 text-sm sm:text-base">
                             Simple & Smooth Booking Process
                         </span>
                     </div>
@@ -461,13 +422,11 @@
 
                 <!-- Card 5 -->
                 <div class="group relative">
-                    <div
-                        class="feature-card bg-white p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30 h-48 justify-center">
-                        <div
-                            class="bg-accent/10 p-4 rounded-full mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300">
-                            <i class="fas fa-map-marked-alt text-2xl text-accent group-hover:text-white"></i>
+                    <div class="feature-card bg-white p-4 sm:p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30 min-h-[130px] sm:h-48 justify-center">
+                        <div class="bg-accent/10 p-2 sm:p-4 rounded-full mb-2 sm:mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300 w-10 h-10 sm:w-14 sm:h-14 flex items-center justify-center">
+                            <i class="fas fa-map-marked-alt text-xl sm:text-2xl text-accent group-hover:text-white"></i>
                         </div>
-                        <span class="font-semibold text-primary group-hover:text-accent transition-colors duration-300">
+                        <span class="font-semibold text-primary group-hover:text-accent transition-colors duration-300 text-sm sm:text-base">
                             Live GPS Monitoring
                         </span>
                     </div>
@@ -475,184 +434,138 @@
 
                 <!-- Card 6 -->
                 <div class="group relative">
-                    <div
-                        class="feature-card bg-white p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30 h-48 justify-center">
-                        <div
-                            class="bg-accent/10 p-4 rounded-full mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300">
-                            <i class="fas fa-map text-2xl text-accent group-hover:text-white"></i>
+                    <div class="feature-card bg-white p-4 sm:p-6 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-accent/30 min-h-[130px] sm:h-48 justify-center">
+                        <div class="bg-accent/10 p-2 sm:p-4 rounded-full mb-2 sm:mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300 w-10 h-10 sm:w-14 sm:h-14 flex items-center justify-center">
+                            <i class="fas fa-map text-xl sm:text-2xl text-accent group-hover:text-white"></i>
                         </div>
-                        <span class="font-semibold text-primary group-hover:text-accent transition-colors duration-300">
+                        <span class="font-semibold text-primary group-hover:text-accent transition-colors duration-300 text-sm sm:text-base">
                             Nationwide Luxury Car Services
                         </span>
                     </div>
                 </div>
-
             </div>
 
             <!-- Info Box -->
-            <div class="mt-10 relative overflow-hidden group">
-                <div
-                    class="bg-gradient-to-r from-primary/5 to-accent/5 p-6 md:p-8 rounded-xl border-l-4 border-accent transform transition-all duration-300 group-hover:scale-[1.02] group-hover:shadow-lg">
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="bg-accent/20 p-3 rounded-full group-hover:bg-accent group-hover:text-white transition-all duration-300 flex-shrink-0">
-                            <i class="fas fa-info-circle text-accent group-hover:text-white text-xl"></i>
+            <div class="mt-8 sm:mt-10 relative overflow-hidden group">
+                <div class="bg-gradient-to-r from-primary/5 to-accent/5 p-4 sm:p-6 md:p-8 rounded-xl border-l-4 border-accent transform transition-all duration-300 group-hover:scale-[1.02] group-hover:shadow-lg">
+                    <div class="flex items-start gap-3 sm:gap-4">
+                        <div class="bg-accent/20 p-2 sm:p-3 rounded-full group-hover:bg-accent group-hover:text-white transition-all duration-300 flex-shrink-0">
+                            <i class="fas fa-info-circle text-accent group-hover:text-white text-base sm:text-xl"></i>
                         </div>
-                        <p class="text-gray-400 italic leading-relaxed">
-                            <span class="font-semibold text-white">
+                        <p class="text-gray-600 italic leading-relaxed text-sm sm:text-base">
+                            <span class="font-semibold text-primary">
                                 No matter where your business operates across India,
                             </span>
                             Matoshree Fleet Solutions is equipped to handle all your luxury travel requirements. From
                             corporate events to executive travel, we have been delivering dependable services for over
                             10+ years with consistent quality and commitment.
-                            <span class="font-bold text-white">
+                            <span class="font-bold text-primary">
                                 Experience elevated travel—every time you ride with us.
                             </span>
                         </p>
                     </div>
                 </div>
             </div>
-
         </section>
 
         <!-- Pan India Luxury Car Rental Services -->
-        <section class="mb-10 py-8" style="background-color: #99ACB9;">
-
-            <h2 class="text-3xl md:text-3xl font-bold text-primary mb-4 text-center">
-                Pan India Luxury Car Rental Services
-            </h2>
-
-            <p class="text-white text-center max-w-7xl mb-10 text-lg">
-                Matoshree Fleet Solutions proudly delivers premium luxury car rental services across India. No matter
-                where your business operates, our solutions are designed to provide comfort, safety, and reliability for
-                high-end corporate and professional travel requirements.
-            </p>
-
+        <section class="mb-12 sm:mb-16 py-6 sm:py-8 rounded-xl sm:rounded-2xl" style="background-color: #99ACB9;">
+            <div class="px-4 sm:px-6">
+                <h2 class="section-title text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-4 md:mb-6 text-center">
+                    Pan India Luxury Car Rental Services
+                </h2>
+                <p class="text-gray-700 text-center max-w-7xl mb-6 sm:mb-8 md:mb-10 text-sm sm:text-base md:text-lg leading-relaxed">
+                    Matoshree Fleet Solutions proudly delivers premium luxury car rental services across India. No matter
+                    where your business operates, our solutions are designed to provide comfort, safety, and reliability for
+                    high-end corporate and professional travel requirements.
+                </p>
+            </div>
         </section>
 
         <!-- FAQ Section -->
-        <section class="mb-10">
-            <h2 class="text-3xl md:text-3xl font-bold text-primary mb-8">
+        <section class="mb-12 sm:mb-16">
+            <h2 class="section-title text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-6 sm:mb-8">
                 Luxury Car Rental FAQs
             </h2>
 
-            <div class="bg-white rounded-2xl divide-y divide-gray-200 border border-gray-200">
-
+            <div class="bg-white rounded-xl sm:rounded-2xl divide-y divide-gray-200 border border-gray-200">
                 <!-- FAQ 1 -->
-                <div class="p-5" style="background-color: #EEF0EE;">
-                    <button
-                        class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-lg"
-                        data-faq="1">
-                        <span>What types of vehicles are available in your luxury fleet?</span>
-                        <i class="fas fa-plus-circle text-2xl text-accent"></i>
+                <div class="p-4 sm:p-5" style="background-color: #EEF0EE;">
+                    <button class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-sm sm:text-base md:text-lg gap-2" data-faq="1">
+                        <span class="flex-1">What types of vehicles are available in your luxury fleet?</span>
+                        <i class="fas fa-plus-circle text-xl sm:text-2xl text-accent flex-shrink-0"></i>
                     </button>
-                    <div class="faq-content text-gray-600 mt-2" id="faq1">
-                        <p>
-                            Our premium fleet includes a wide selection of high-end sedans and SUVs, offering comfort,
-                            style, and performance to match your travel requirements.
-                        </p>
+                    <div class="faq-content text-gray-600 mt-2 text-sm sm:text-base" id="faq1">
+                        <p>Our premium fleet includes a wide selection of high-end sedans and SUVs, offering comfort, style, and performance to match your travel requirements.</p>
                     </div>
                 </div>
 
                 <!-- FAQ 2 -->
-                <div class="p-5" style="background-color: #EEF0EE;">
-                    <button
-                        class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-lg"
-                        data-faq="2">
-                        <span>Are chauffeur services included with the rental?</span>
-                        <i class="fas fa-plus-circle text-2xl text-accent"></i>
+                <div class="p-4 sm:p-5" style="background-color: #EEF0EE;">
+                    <button class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-sm sm:text-base md:text-lg gap-2" data-faq="2">
+                        <span class="flex-1">Are chauffeur services included with the rental?</span>
+                        <i class="fas fa-plus-circle text-xl sm:text-2xl text-accent flex-shrink-0"></i>
                     </button>
-                    <div class="faq-content text-gray-600 mt-2" id="faq2">
-                        <p>
-                            Yes, every booking comes with professionally trained chauffeurs to ensure a smooth, safe,
-                            and comfortable journey.
-                        </p>
+                    <div class="faq-content text-gray-600 mt-2 text-sm sm:text-base" id="faq2">
+                        <p>Yes, every booking comes with professionally trained chauffeurs to ensure a smooth, safe, and comfortable journey.</p>
                     </div>
                 </div>
 
                 <!-- FAQ 3 -->
-                <div class="p-5" style="background-color: #EEF0EE;">
-                    <button
-                        class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-lg"
-                        data-faq="3">
-                        <span>Can I book a luxury car for corporate events or special occasions?</span>
-                        <i class="fas fa-plus-circle text-2xl text-accent"></i>
+                <div class="p-4 sm:p-5" style="background-color: #EEF0EE;">
+                    <button class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-sm sm:text-base md:text-lg gap-2" data-faq="3">
+                        <span class="flex-1">Can I book a luxury car for corporate events or special occasions?</span>
+                        <i class="fas fa-plus-circle text-xl sm:text-2xl text-accent flex-shrink-0"></i>
                     </button>
-                    <div class="faq-content text-gray-600 mt-2" id="faq3">
-                        <p>
-                            Absolutely. We offer flexible rental solutions tailored for business meetings, VIP events,
-                            and special occasions to ensure a premium experience.
-                        </p>
+                    <div class="faq-content text-gray-600 mt-2 text-sm sm:text-base" id="faq3">
+                        <p>Absolutely. We offer flexible rental solutions tailored for business meetings, VIP events, and special occasions to ensure a premium experience.</p>
                     </div>
                 </div>
 
                 <!-- FAQ 4 -->
-                <div class="p-5" style="background-color: #EEF0EE;">
-                    <button
-                        class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-lg"
-                        data-faq="4">
-                        <span>Do you provide both short-term and long-term rental plans?</span>
-                        <i class="fas fa-plus-circle text-2xl text-accent"></i>
+                <div class="p-4 sm:p-5" style="background-color: #EEF0EE;">
+                    <button class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-sm sm:text-base md:text-lg gap-2" data-faq="4">
+                        <span class="flex-1">Do you provide both short-term and long-term rental plans?</span>
+                        <i class="fas fa-plus-circle text-xl sm:text-2xl text-accent flex-shrink-0"></i>
                     </button>
-                    <div class="faq-content text-gray-600 mt-2" id="faq4">
-                        <p>
-                            Yes, we offer flexible rental options for both short-term requirements such as transfers and
-                            events, as well as long-term arrangements for regular corporate travel. Our plans are
-                            customized to suit your needs and budget.
-                        </p>
+                    <div class="faq-content text-gray-600 mt-2 text-sm sm:text-base" id="faq4">
+                        <p>Yes, we offer flexible rental options for both short-term requirements such as transfers and events, as well as long-term arrangements for regular corporate travel. Our plans are customized to suit your needs and budget.</p>
                     </div>
                 </div>
 
                 <!-- FAQ 5 -->
-                <div class="p-5" style="background-color: #EEF0EE;">
-                    <button
-                        class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-lg"
-                        data-faq="5">
-                        <span>Do you provide services across India?</span>
-                        <i class="fas fa-plus-circle text-2xl text-accent"></i>
+                <div class="p-4 sm:p-5" style="background-color: #EEF0EE;">
+                    <button class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-sm sm:text-base md:text-lg gap-2" data-faq="5">
+                        <span class="flex-1">Do you provide services across India?</span>
+                        <i class="fas fa-plus-circle text-xl sm:text-2xl text-accent flex-shrink-0"></i>
                     </button>
-                    <div class="faq-content text-gray-600 mt-2" id="faq5">
-                        <p>
-                            Yes, our luxury car rental services are available nationwide, ensuring seamless travel
-                            support wherever your business operates.
-                        </p>
+                    <div class="faq-content text-gray-600 mt-2 text-sm sm:text-base" id="faq5">
+                        <p>Yes, our luxury car rental services are available nationwide, ensuring seamless travel support wherever your business operates.</p>
                     </div>
                 </div>
 
                 <!-- FAQ 6 -->
-                <div class="p-5" style="background-color: #EEF0EE;">
-                    <button
-                        class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-lg"
-                        data-faq="6">
-                        <span>How can I make a booking?</span>
-                        <i class="fas fa-plus-circle text-2xl text-accent"></i>
+                <div class="p-4 sm:p-5" style="background-color: #EEF0EE;">
+                    <button class="faq-toggle flex w-full justify-between items-center text-left font-semibold text-primary text-sm sm:text-base md:text-lg gap-2" data-faq="6">
+                        <span class="flex-1">How can I make a booking?</span>
+                        <i class="fas fa-plus-circle text-xl sm:text-2xl text-accent flex-shrink-0"></i>
                     </button>
-                    <div class="faq-content text-gray-600 mt-2" id="faq6">
-                        <p>
-                            You can get in touch with us through our website contact form, call our support team at
-                            <strong>+91-9527808383</strong>, or email us at
-                            <strong>support@matoshreefleet.com</strong>. Our team will assist you with the booking
-                            process.
-                        </p>
+                    <div class="faq-content text-gray-600 mt-2 text-sm sm:text-base" id="faq6">
+                        <p>You can get in touch with us through our website contact form, call our support team at <strong>+91-9527808383</strong>, or email us at <strong>support@matoshreefleet.com</strong>. Our team will assist you with the booking process.</p>
                     </div>
                 </div>
-
             </div>
         </section>
 
-        <!-- Call to Action Banner with Contact Form -->
-        <section class="bg-primary text-white p-8 md:p-12 rounded-3xl mb-6"
-            style="background: linear-gradient(105deg, #1e3a5f 0%, #2d4b75 100%);">
-
+        <!-- Call to Action Banner -->
+        <section class="bg-primary text-white p-6 sm:p-8 md:p-12 rounded-2xl sm:rounded-3xl mb-6 sm:mb-8" style="background: linear-gradient(105deg, #1e3a5f 0%, #2d4b75 100%);">
             <div class="max-w-7xl mx-auto text-center">
-                <h2 class="text-3xl md:text-3xl font-bold mb-4">Ready to Experience Luxury on Wheels?</h2>
-                <p class="text-lg mb-8">Contact us today to book your luxury car rental and elevate your travel
-                    experience with Matoshree Fleet
-                    Solutions.</p>
-                <button
-                    class="bg-white text-primary hover:bg-accent-soft font-bold py-3 px-6 rounded-full transition duration-300">
-                    <a href="/contact.html">Book Now</a>
-                </button>
+                <h2 class="text-xl sm:text-2xl md:text-3xl font-bold mb-3 sm:mb-4">Ready to Experience Luxury on Wheels?</h2>
+                <p class="text-sm sm:text-base md:text-lg mb-6 sm:mb-8 px-2">Contact us today to book your luxury car rental and elevate your travel experience with Matoshree Fleet Solutions.</p>
+                <a href="/contact.html" class="bg-white text-primary hover:bg-accent-soft font-bold py-2.5 sm:py-3 px-6 sm:px-8 rounded-full transition duration-300 inline-block text-sm sm:text-base">
+                    Book Now
+                </a>
+            </div>
         </section>
 
     </main>
@@ -672,7 +585,6 @@
                     const content = this.nextElementSibling;
                     const icon = this.querySelector('i');
 
-                    // Close others
                     faqToggles.forEach(otherToggle => {
                         if (otherToggle !== toggle) {
                             otherToggle.nextElementSibling.classList.remove('open');
@@ -685,7 +597,6 @@
                         }
                     });
 
-                    // Toggle current
                     content.classList.toggle('open');
                     this.classList.toggle('open');
 
@@ -698,73 +609,6 @@
                     }
                 });
             });
-        });
-    </script>
-
-    <script>
-        function handleSubmit(event) {
-            event.preventDefault();
-
-            // Get form data
-            const formData = {
-                firstName: document.getElementById('firstName').value,
-                lastName: document.getElementById('lastName').value,
-                email: document.getElementById('email').value,
-                phone: document.getElementById('phone').value,
-                service: document.getElementById('service').value,
-                city: document.getElementById('city').value,
-                message: document.getElementById('message').value,
-                timestamp: new Date().toISOString()
-            };
-
-            // Log form data (for testing)
-            console.log('Form submitted:', formData);
-
-            // Show loading state
-            const submitBtn = document.getElementById('submitBtn');
-            const originalText = submitBtn.innerHTML;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-            submitBtn.disabled = true;
-
-            // Simulate API call (replace with actual API endpoint)
-            setTimeout(() => {
-                // Hide loading state
-                submitBtn.innerHTML = originalText;
-                submitBtn.disabled = false;
-
-                // Show success message
-                const successMsg = document.getElementById('successMessage');
-                successMsg.classList.remove('hidden');
-
-                // Reset form
-                document.getElementById('contactForm').reset();
-
-                // Hide success message after 5 seconds
-                setTimeout(() => {
-                    successMsg.classList.add('hidden');
-                }, 5000);
-
-                // Here you would typically send the data to your backend
-                // fetch('your-api-endpoint', {
-                //     method: 'POST',
-                //     headers: {
-                //         'Content-Type': 'application/json',
-                //     },
-                //     body: JSON.stringify(formData)
-                // })
-                // .then(response => response.json())
-                // .then(data => {
-                //     console.log('Success:', data);
-                // })
-                // .catch(error => {
-                //     console.error('Error:', error);
-                // });
-            }, 1500);
-        }
-
-        // Optional: Add phone number validation
-        document.getElementById('phone').addEventListener('input', function (e) {
-            this.value = this.value.replace(/[^0-9+]/g, '');
         });
     </script>
 
